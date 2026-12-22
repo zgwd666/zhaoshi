@@ -30,11 +30,14 @@ jobs:
       - name: 安装依赖
         run: pip install --quiet beautifulsoup4
 
-      - name: 采集与编排（先写临时文件）
-        run: python collector/fetch.py
+      - name: 采集与编排（只写 data/real.json.tmp）
+        run: ZHAOSHI_FINALIZE=0 python collector/fetch.py
 
-      - name: 校验闸门（失败则不覆盖、不提交）
-        run: python collector/validate.py data/real.json
+      - name: 校验闸门（校验 tmp，失败则不覆盖、不提交）
+        run: python collector/validate.py data/real.json.tmp
+
+      - name: 通过后才替换正式数据
+        run: mv data/real.json.tmp data/real.json
 
       - name: 提交并推送
         shell: bash

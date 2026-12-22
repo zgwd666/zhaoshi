@@ -4,6 +4,7 @@
     "tiers": ["stable", "fragile", "dead"],
     "emptyRetries": 3,
     "staleDays": 7,
+    "freshDays": 7,
     "intervalSec": 1.5,
     "note": "fragile 连续 3 次空返回降级到官网 HTML 摘要；连续 7 天无更新移出活跃池；降级后用同组同角色另一家补位，不静默放宽门槛。"
   },

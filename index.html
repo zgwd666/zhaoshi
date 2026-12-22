@@ -105,6 +105,10 @@
   .src{display:inline-flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .src-badge{font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);padding:0 1px}
   .flag{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:4px}
+  .flag.pending{color:var(--gold);border:1px solid var(--gold);padding:0 4px;font-weight:600;letter-spacing:.02em}
+  .item.filled{border-left:2px solid var(--gold);padding-left:11px;margin-left:-13px}
+  .item.filled .item-grow p{color:var(--muted)}
+  .cover-note{font-family:var(--mono);font-size:10px;color:var(--gold);margin-left:8px}
   .divergence{margin:7px 0 0;font-size:11px;color:var(--navy)}
   .candidate-list .item{padding:10px 0;opacity:.78}
   .candidate-list .item p{font-size:14px}
@@ -285,6 +289,8 @@
 </aside>
 
 <script>
+/* 资料库镜像可注入内联真实数据，脱离 GitHub 也能打开；线上站点不注入，走 fetch。 */
+const EMBEDDED_REAL = window.EMBEDDED_REAL || null;
 /* ---------- 信源配置（§C 内嵌版，可导出，与内容数据分开） ---------- */
 const SOURCE_CONFIG = {
   project:{name:"朝拾", en:"Dawn Gleanings", code:"zhaoshi"},
@@ -347,10 +353,10 @@ const DEFAULT_COLUMNS = [
   },
   {
     id:"world", code:"D2", name:"国内外大事", segment:"now", enabled:true,
-    criterion:"国内外各 TOP10 每条须 ≥2 独立源；单源簇进「候补 · 待核」，不占 TOP10。",
-    sources:"新华社｜中新社｜澎湃｜第一财经｜财新｜界面｜Reuters/AP｜BBC｜Guardian｜Al Jazeera｜联合国/欧盟/NASA（双维度判独立）",
+    criterion:"国内外各 TOP10 每条须 ≥2 独立源且首发锚点可定时；不足时候补补位并标单源待核。",
+    sources:"新华社｜中新社｜澎湃｜第一财经｜财新｜界面｜央视｜国务院公告｜Reuters/AP｜BBC｜Guardian｜Al Jazeera｜France 24｜DW｜联合国/欧盟/NASA（双维度判独立）",
     blocks:[
-      {layer:"scan", kind:"brief", title:"国内 · TOP 10", coverage:{top:10,target:10,candidates:2}, items:[
+      {layer:"scan", kind:"brief", title:"国内 · TOP 10", coverage:{verified:10,top:10,filled:0,target:10,candidates:2}, items:[
         {id:"cn1", text:"京津冀等地今天有雷雨，气象部门发布雷电蓝色预警，局部伴短时大风。", sources:["中央气象台","中国天气网"], independent_count:2},
         {id:"cn2", text:"京广高铁部分车次因天气调整运行，铁路部门提示出行前查询实时信息。", sources:["中国铁路","澎湃新闻"], independent_count:2},
         {id:"cn3", text:"中汽协发布前十个月数据，新能源汽车产销同比保持增长，出口增速快于内销。", sources:["中汽协","第一财经"], independent_count:2, divergence:"事实冲突：同比 12.4% / 11.8%（并列两家数据，时间：前十个月）"},
@@ -362,11 +368,11 @@ const DEFAULT_COLUMNS = [
         {id:"cn9", text:"城市地铁新增两条换乘线路，早高峰部分站点客流下降约 8%。", sources:["交通部门","财新"], independent_count:2},
         {id:"cn10", text:"冬季流感监测显示，南方省份就诊比例略高于去年同期，建议按需接种。", sources:["中国疾控中心","健康报"], independent_count:2}
       ]},
-      {layer:"scan", kind:"candidate", title:"国内 · 候补 · 待核", coverage:{top:10,target:10,candidates:2}, items:[
+      {layer:"scan", kind:"candidate", title:"国内 · 候补 · 待核", coverage:{verified:10,top:10,filled:0,target:10,candidates:2}, items:[
         {id:"cn-c1", text:"某县城公交线路调整，首末班时间有变，另一家媒体尚未跟进。", sources:["当地融媒体"], independent_count:1, flag:"单源待核"},
         {id:"cn-c2", text:"一场地方赛事延期，主办方称因场地原因，暂无第二家确认。", sources:["赛事公众号"], independent_count:1, flag:"单源待核"}
       ]},
-      {layer:"scan", kind:"brief", title:"国外 · TOP 10", coverage:{top:10,target:10,candidates:2}, items:[
+      {layer:"scan", kind:"brief", title:"国外 · TOP 10", coverage:{verified:10,top:10,filled:0,target:10,candidates:2}, items:[
         {id:"intl1", text:"欧盟公布新一轮海上风电招标计划，目标装机容量较上一轮提高约 30%。", sources:["欧盟机构","Reuters"], independent_count:2},
         {id:"intl2", text:"日本东北部海域发生 5.4 级地震，当地铁路一度停运，未接到重大伤亡报告。", sources:["JMA","BBC World"], independent_count:2, divergence:"归因冲突：各方说法不一。"},
         {id:"intl3", text:"巴西雨林监测机构发布年度数据，森林覆盖率下降速度较前一年放缓。", sources:["INPE","The Guardian"], independent_count:2, divergence:"口径冲突：两家对统计口径的说法不一。"},
@@ -378,7 +384,7 @@ const DEFAULT_COLUMNS = [
         {id:"intl9", text:"非洲东部一国启动数字身份证试点，首批覆盖三个行政区。", sources:["当地媒体","Al Jazeera"], independent_count:2},
         {id:"intl10", text:"网球年终总决赛小组赛结束，两位选手提前锁定四强席位。", sources:["赛事官网","ESPN"], independent_count:2}
       ]},
-      {layer:"scan", kind:"candidate", title:"国外 · 候补 · 待核", coverage:{top:10,target:10,candidates:2}, items:[
+      {layer:"scan", kind:"candidate", title:"国外 · 候补 · 待核", coverage:{verified:10,top:10,filled:0,target:10,candidates:2}, items:[
         {id:"intl-c1", text:"某岛国宣布增设一处气象观测站，仅见官方通报。", sources:["当地气象机构"], independent_count:1, flag:"单源待核"},
         {id:"intl-c2", text:"一家区域航空公司恢复两条支线，暂无第二家报道。", sources:["航司公告"], independent_count:1, flag:"单源待核"}
       ]}
@@ -447,7 +453,7 @@ function actions(item){return `<div style="display:flex;gap:7px;flex:none">${sav
 /* ---------- 渲染 ---------- */
 function renderNav(){["now","ever"].forEach(seg=>{$("#nav-"+seg).innerHTML=columns.filter(c=>c.enabled&&c.segment===seg).map(c=>`<a class="rail-link" href="#col-${esc(c.id)}-${esc(c.blocks[0]?c.blocks[0].layer:"deep")}-0"><span class="num">${esc(c.code)}</span>${esc(c.name)}</a>`).join("");});}
 
-function renderBrief(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条${block.coverage?` · 独立源覆盖 ${block.coverage.top}/${block.coverage.target}`:""}</span></div>`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");return `<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0;font-size:15px;line-height:1.75">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag">${esc(i.flag)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div>`;}
+function renderBrief(block){const cov=block.coverage||null;const note=cov&&cov.filled?`<span class="cover-note">已验证 ${cov.verified}/${cov.target} · 其余待核</span>`:"";return `<div class="block"><div class="block-hd"><span>${esc(block.title)}${note}</span><span class="tag">${block.items.length} 条${cov?` · 独立源覆盖 ${cov.top}/${cov.target}`:""}</span></div>`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");const pend=!!i.fill;return `<div class="item${pend?" filled":""}" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0;font-size:15px;line-height:1.75">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag${pend?" pending":""}">${esc(i.flag)}</span>`:""}${i.fillReason?`<span class="flag">${esc(i.fillReason)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div>`;}
 
 function renderRank(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.threshold||""}</span></div><div class="rank-list">`+block.items.map((i,n)=>`<div class="rank-row" id="item-${esc(i.id)}"><span class="rank-no">${String(n+1).padStart(2,"0")}</span><a class="rank-name" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a><span class="rank-desc">${esc(i.desc)}</span><span class="rank-star">${esc(i.star)}</span>${saveBtn(i)}</div>`).join("")+`</div><div class="foot">来源：<a href="${esc(block.items[0]?block.items[0].url:"#")}" target="_blank" rel="noopener">GitHub Trending</a> · 榜单与详读并列，不互相绑死</div></div>`;}
 
@@ -459,7 +465,7 @@ function renderConcept(block){return `<div class="block"><div class="block-hd"><
 
 function renderDeepread(block){return `<div class="block deepread"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">1 条</span></div>`+block.items.map(i=>`<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><div class="item-title"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div><div class="reading">${i.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</div><div class="foot">${esc(i.source)}　<a href="${esc(i.url)}" target="_blank" rel="noopener">出处</a></div></div>${actions(i)}</div></div>`).join("")+`</div>`;}
 
-function renderCandidate(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条${block.coverage?" · 覆盖 "+block.coverage.top+"/"+block.coverage.target:""}</span></div><div class="candidate-list">`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");return `<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag">${esc(i.flag)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div></div>`;}
+function renderCandidate(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条${block.coverage?" · 已验证 "+block.coverage.verified+"/"+block.coverage.target:""}</span></div><div class="candidate-list">`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");const pend=i.flag==="单源待核";return `<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag${pend?" pending":""}">${esc(i.flag)}</span>`:""}${i.fillReason?`<span class="flag">${esc(i.fillReason)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div></div>`;}
 
 function renderBlock(block){switch(block.kind){case"brief":return renderBrief(block);case"rank":return renderRank(block);case"detail":return renderDetail(block);case"daily":return renderDaily(block);case"concept":return renderConcept(block);case"deepread":return renderDeepread(block);case"candidate":return renderCandidate(block);default:return `<div class="empty-hint">本栏今天没有条目。</div>`;}}
 
@@ -496,9 +502,13 @@ async function setMode(m){
     if(!realColumns){
       setStatus("真实数据加载中…");
       try{
-        const r=await fetch("data/real.json?t="+Date.now(),{cache:"no-store"});
-        if(!r.ok)throw new Error("HTTP "+r.status);
-        const j=await r.json();
+        let j;
+        if(EMBEDDED_REAL){j=EMBEDDED_REAL;}
+        else{
+          const r=await fetch("data/real.json?t="+Date.now(),{cache:"no-store"});
+          if(!r.ok)throw new Error("HTTP "+r.status);
+          j=await r.json();
+        }
         if(!Array.isArray(j.columns))throw new Error("数据格式异常");
         realColumns=j.columns;realMeta=j;
       }catch(e){
@@ -511,12 +521,13 @@ async function setMode(m){
     mockColumns.filter(c=>!realColumns.some(r=>r.id===c.id)).forEach(c=>realColumns.push(c));
     columns=realColumns;
     const ok=(realMeta.sourceHealth||[]).filter(s=>s.status==="ok").length;
-    const bad=(realMeta.sourceHealth||[]).filter(s=>s.status==="degraded"||s.status==="stale").length;
+    const deg=(realMeta.sourceHealth||[]).filter(s=>s.status==="degraded").length;
+    const sta=(realMeta.sourceHealth||[]).filter(s=>s.status==="stale").length;
     const cov=realMeta.coverage||{};
-    setStatus("真实数据 · "+realMeta.generatedAt+" · 可用源 "+ok+" / 降级 "+bad+(cov.domestic?" · 独立源覆盖 国内 "+cov.domestic.top+"/10 · 国外 "+(cov.global?cov.global.top:0)+"/10":""));
+    setStatus("真实数据 · "+realMeta.generatedAt+" · 可用源 "+ok+" / 存档 "+sta+" / 降级 "+deg+(cov.domestic?" · 已验证 国内 "+cov.domestic.verified+"/10 · 国外 "+(cov.global?cov.global.verified:0)+"/10":""));
   }else{
     columns=JSON.parse(JSON.stringify(mockColumns));
-    setStatus("mock 数据 · 版式验收稿");
+    setStatus("mock 数据 · 版式验收稿（覆盖 10/10 仅作版式演示）");
   }
   save(LS.mode,mode);rebuildIndex();updateModeButtons();renderPage();renderSettings();
 }
@@ -553,7 +564,7 @@ $("#open-settings").onclick=()=>{renderSettings();$("#settings").hidden=false;};
 $("#close-settings").onclick=()=>$("#settings").hidden=true;
 $("#export-notes").onclick=()=>download("zhaoshi-notes-"+todayKey()+".json",JSON.stringify(notes,null,2));
 $("#export-config").onclick=()=>download("zhaoshi-columns.json",JSON.stringify(columns,null,2));
-$("#export-sources").onclick=async()=>{try{const r=await fetch("config/sources.json?t="+Date.now(),{cache:"no-store"});const t=await r.text();download("zhaoshi-sources.json",t);}catch(e){setStatus("信源配置读取失败："+e.message);}};
+$("#export-sources").onclick=async()=>{try{let t;if(window.EMBEDDED_SOURCES){t=JSON.stringify(window.EMBEDDED_SOURCES,null,2);}else{const r=await fetch("config/sources.json?t="+Date.now(),{cache:"no-store"});t=await r.text();}download("zhaoshi-sources.json",t);}catch(e){setStatus("信源配置读取失败："+e.message);}};
 $("#reset-config").onclick=()=>{mockColumns=JSON.parse(JSON.stringify(DEFAULT_COLUMNS));columns=JSON.parse(JSON.stringify(mockColumns));save(LS.mock,mockColumns);renderSettings();renderPage();};
 $("#add-column").onclick=()=>{
   const code=$("#new-code").value.trim()||"D"+(columns.length+1),name=$("#new-name").value.trim()||"新栏目",seg=$("#new-seg").value,criterion=$("#new-criterion").value.trim()||"待补充判据。",sources=$("#new-sources").value.trim()||"未配置";
@@ -564,7 +575,7 @@ $("#add-column").onclick=()=>{
 
 const d=new Date(),wk="日一二三四五六"[d.getDay()];
 $("#today-date").textContent=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 · 星期"+wk;
-updateModeButtons();setStatus(mode==="mock"?"mock 数据 · 版式验收稿":"真实数据");
+updateModeButtons();setStatus(mode==="mock"?"mock 数据 · 版式验收稿（覆盖 10/10 仅作版式演示）":"真实数据");
 renderPage();renderSettings();
 if(mode==="real")setMode("real");
 </script>
