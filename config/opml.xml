@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>朝拾 · Dawn Gleanings · 源清单</title>
+    <dateCreated>2026-12-22</dateCreated>
+    <ownerName>zhaoshi</ownerName>
+  </head>
+  <body>
+    <outline text="D1 · AI 趋势">
+      <outline text="GitHub Trending（自建采集，无官方 API）" type="html" xmlUrl="https://github.com/trending?since=daily" role="radar" tier="fragile"/>
+      <outline text="Hacker News frontpage" type="rss" xmlUrl="https://news.ycombinator.com/rss" role="radar" tier="stable"/>
+      <outline text="arXiv cs.AI" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.AI" role="radar" tier="stable"/>
+      <outline text="OpenAI Blog" type="rss" xmlUrl="https://openai.com/blog/rss.xml" role="radar" tier="fragile"/>
+      <outline text="TLDR AI" type="rss" xmlUrl="https://tldr.tech/rss/ai" role="judgment" tier="fragile"/>
+      <outline text="Import AI" type="rss" xmlUrl="https://importai.substack.com/feed" role="judgment" tier="fragile"/>
+      <outline text="One Useful Thing" type="rss" xmlUrl="https://www.oneusefulthing.org/feed" role="judgment" tier="fragile"/>
+    </outline>
+    <outline text="D2 · 国内外大事">
+      <outline text="新华网 · 国际" type="rss" xmlUrl="http://www.xinhuanet.com/world/news_world.xml" role="domestic" tier="stable"/>
+      <outline text="新华网 · 时政" type="rss" xmlUrl="http://www.xinhuanet.com/politics/news_politics.xml" role="domestic" tier="stable"/>
+      <outline text="BBC World" type="rss" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" role="international" tier="stable"/>
+      <outline text="The Guardian · World" type="rss" xmlUrl="https://www.theguardian.com/world/rss" role="international" tier="stable"/>
+    </outline>
+    <outline text="D3 · 经典历史文化日课（静态池）">
+      <outline text="CText 中国哲学书电子化计划" type="html" xmlUrl="https://ctext.org/zhs" role="static" tier="stable"/>
+      <outline text="识典古籍" type="html" xmlUrl="https://www.shidianguji.com/" role="static" tier="fragile"/>
+      <outline text="中华书局点校本（人工核对）" type="html" xmlUrl="https://www.zhbc.com.cn/" role="static" tier="fragile"/>
+    </outline>
+    <outline text="D5 · 知识边界拓展（静态池）">
+      <outline text="Stanford Encyclopedia of Philosophy" type="html" xmlUrl="https://plato.stanford.edu/" role="static" tier="stable"/>
+      <outline text="维基百科中文" type="html" xmlUrl="https://zh.wikipedia.org/" role="static" tier="stable"/>
+      <outline text="中国大百科全书网络版" type="html" xmlUrl="https://www.zgbk.com/" role="static" tier="fragile"/>
+    </outline>
+    <outline text="D4 · 今日深读（静态池）">
+      <outline text="自建经典书单表" type="html" xmlUrl="https://example.com/zhaoshi/booklist" role="static" tier="stable"/>
+      <outline text="上海书评" type="rss" xmlUrl="https://www.shanghaibao.com/blog/bookreview/" role="static" tier="fragile"/>
+    </outline>
+  </body>
+</opml>

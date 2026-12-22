@@ -1,0 +1,77 @@
+{
+  "project": { "name": "朝拾", "en": "Dawn Gleanings", "code": "zhaoshi" },
+  "deployment": {
+    "tiers": ["stable", "fragile", "dead"],
+    "emptyRetries": 3,
+    "staleDays": 7,
+    "intervalSec": 1.5,
+    "note": "fragile（需 Cookie / 签名 / 登录态）连续 3 次空返回即降级到官网 HTML 摘要；连续 7 天无更新移出活跃池。"
+  },
+  "groups": [
+    {
+      "column": "D1",
+      "role": "radar",
+      "note": "只进榜单卡与事实锚点，不单独成详细介绍；只保留标题/链接/一句话/热度。",
+      "sources": ["GitHub Trending（自建采集，无官方 API）", "Hacker News frontpage feed", "arXiv cs.AI / cs.CL（标题+摘要首句）", "OpenAI 官方博客", "Anthropic 官方博客", "Google DeepMind 博客", "Hugging Face Papers", "Product Hunt"]
+    },
+    {
+      "column": "D1",
+      "role": "judgment",
+      "note": "承担 5–8 条详细介绍；每期不少于 4 条，须能回答「影响了谁、改变了什么决策」。",
+      "sources": ["Import AI", "One Useful Thing", "Stratechery", "Platformer", "The Information", "Big Technology", "Benedict Evans", "Exponential View", "The Diff", "AI as Normal Technology", "Transformer", "TLDR AI", "The Rundown AI", "增长黑客 AI 周报", "阮一峰科技爱好者周刊"]
+    },
+    {
+      "column": "D1",
+      "role": "radar-only",
+      "note": "技术浓度高，只进雷达库。",
+      "sources": ["AlphaSignal", "Ahead of AI", "Interconnects", "Latent Space", "Simon Willison"]
+    },
+    {
+      "column": "D2",
+      "role": "domestic",
+      "note": "国内建议三角：新华社 + 澎湃 + 第一财经/财新；官方公告为政策类最终出处。",
+      "sources": ["新华网 RSS", "央视新闻（同口径二次确认，不计独立源）", "澎湃新闻", "第一财经", "国务院/部委/地方官网公告"]
+    },
+    {
+      "column": "D2",
+      "role": "international",
+      "note": "国外建议三角：路透/AP 通稿锚点 + 立场不同的独立源；NYT/WP/WSJ 只作背景。",
+      "sources": ["Reuters", "AP News", "BBC World RSS", "The Guardian RSS", "Al Jazeera", "France 24", "DW"]
+    },
+    {
+      "column": "D3",
+      "role": "static",
+      "note": "按篇目+段落轮播，同一段一年内不重复，连续两条尽量不同语区；中译自行校订。",
+      "sources": ["中国哲学书电子化计划 CText", "识典古籍", "中华书局点校本"]
+    },
+    {
+      "column": "D3",
+      "role": "external-pack",
+      "note": "可选扩容；影印回查。",
+      "sources": ["Perseus Digital Library", "MIT Internet Classics Archive", "Fordham Internet History Sourcebooks", "Avalon Project", "Gallica / Europeana / Internet Archive / LoC"]
+    },
+    {
+      "column": "D5",
+      "role": "static",
+      "note": "去重键 = 标准化概念名；池容量 ≥120，每日 2–3 条尽量跨学科，同概念隔 3–8 周换角度重现。",
+      "sources": ["Stanford Encyclopedia of Philosophy", "维基百科中英", "中国大百科全书网络版"]
+    },
+    {
+      "column": "D4",
+      "role": "static",
+      "note": "三条闸口：明确出处、不依赖发布日期、读完能说出「原以为是 X，现在知道是 Y」。",
+      "sources": ["自建经典书单表", "上海书评 / 纽约书评类长评源"]
+    }
+  ],
+  "dedup": {
+    "D2": "事件指纹 = 主体 + 动作 + 时间窗（不是 URL），同一事件合并、出处并列",
+    "D5": "标准化后的概念名（不是 URL）"
+  },
+  "retired": [
+    "Bing Search / News Search API（2025-08-11 退役）",
+    "微信公众号批量订阅接口（不存在通用接口）",
+    "商业搜索 API 与公众号批量采集（不得作承重源）",
+    "GDELT / Media Cloud（只给元数据与热度线索）"
+  ],
+  "personalUse": "只存标题、链接、摘要与合理长度摘录；不存全文、不二次分发、不绕付费墙；需 Cookie 的路由只用自己账号且只在自建实例；采集间隔 ≥ 1–2 秒/请求。"
+}

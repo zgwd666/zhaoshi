@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>朝拾 · Dawn Gleanings</title>
+<style>
+  :root{
+    --navy:#16283F;
+    --cool:#FAFBFD;
+    --gold:#B08D57;
+    --ink:#1C2430;
+    --muted:#6B7787;
+    --line:#DDE3EA;
+    --soft:#F2F5F9;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong",serif;
+    --sans:Inter,"Noto Sans SC","Source Han Sans SC","PingFang SC",system-ui,sans-serif;
+    --mono:"SF Mono",ui-monospace,"JetBrains Mono","Menlo","Consolas",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--cool);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+  a:hover{border-bottom-color:var(--muted)}
+  button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img,svg,canvas,iframe{max-width:100%}
+
+  .topbar{
+    height:60px;background:var(--navy);color:var(--cool);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 40px;position:sticky;top:0;z-index:10;
+  }
+  .topbar .brand-wrap{display:flex;align-items:baseline;gap:12px}
+  .topbar .brand{font-family:var(--serif);font-size:15px;letter-spacing:.18em}
+  .topbar .brand-en{font-size:9px;letter-spacing:.16em;opacity:.62}
+  .topbar .meta{font-family:var(--mono);font-size:10px;opacity:.72;letter-spacing:.04em}
+
+  .layout{
+    display:grid;grid-template-columns:150px minmax(0,1080px) 190px;
+    gap:38px;max-width:1500px;margin:0 auto;padding:34px 40px 110px;align-items:start;
+  }
+  .rail,.side{position:sticky;top:94px;align-self:start}
+  .rail{border-right:1px solid var(--line);padding-right:20px;min-height:400px}
+  .rail-label{font-size:10px;color:var(--muted);letter-spacing:.16em;margin-bottom:16px}
+  .rail-seg{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--muted);margin:20px 0 8px}
+  .rail-seg.now{color:var(--navy)}
+  .rail-seg.ever{color:var(--navy)}
+  .rail-link{display:block;padding:5px 0 5px 11px;border-left:1px solid transparent;color:var(--muted);font-size:12.5px}
+  .rail-link:hover{color:var(--navy);border-left-color:var(--gold)}
+  .rail-link .num{font-family:var(--mono);font-size:10px;color:var(--gold);margin-right:8px}
+  .progress{margin-top:30px;padding-top:15px;border-top:1px solid var(--line)}
+  .progress-label{font-size:10px;color:var(--muted);letter-spacing:.1em}
+  .progress-num{font-family:var(--mono);font-size:21px;margin-top:4px;color:var(--navy)}
+  .progress-bar{height:2px;background:var(--line);margin-top:8px}
+  .progress-bar i{display:block;height:2px;background:var(--navy);width:0%;transition:width .25s}
+  .rail-tools{margin-top:22px;font-size:11.5px;color:var(--muted)}
+  .rail-tools button{border-bottom:1px solid var(--line);padding-bottom:1px}
+  .rail-tools button:hover{color:var(--navy)}
+
+  .source-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+  .source-bar button{font-family:var(--mono);font-size:10px;border:1px solid var(--line);padding:2px 9px;letter-spacing:.06em}
+  .source-bar button.active{background:var(--navy);border-color:var(--navy);color:var(--cool)}
+  .source-status{margin-left:auto;font-size:10.5px;color:var(--muted)}
+
+  .seg{margin-bottom:12px}
+  .seg-hd{display:flex;align-items:baseline;gap:16px;padding-top:34px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .seg-name{font-family:var(--serif);font-size:28px;letter-spacing:.15em;color:var(--navy);line-height:1.35}
+  .seg-sub{font-size:11px;color:var(--muted)}
+  .seg-note{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+
+  .seg-divider{display:flex;align-items:center;gap:16px;margin:46px 0 4px;color:var(--muted);font-size:11px;letter-spacing:.08em}
+  .seg-divider::before,.seg-divider::after{content:"";height:1px;background:var(--gold);opacity:.55;flex:1}
+
+  .layer{margin-top:22px}
+  .layer-hd{display:flex;align-items:center;gap:9px;width:100%;padding:6px 0;font-size:11px;color:var(--muted);letter-spacing:.1em;text-align:left}
+  .layer-hd:hover{color:var(--navy)}
+  .caret{font-family:var(--mono);font-size:10px;width:12px;color:var(--gold)}
+  .layer-count{font-family:var(--mono);letter-spacing:0}
+  .layer-body{padding-top:4px;animation:fade .22s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+
+  .col{margin-top:18px;scroll-margin-top:78px}
+  .col-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .col-code{font-family:var(--mono);font-size:10px;color:var(--gold)}
+  .col-name{font-family:var(--serif);font-size:17px;color:var(--navy);letter-spacing:.06em}
+  .col-criterion{font-size:11px;color:var(--muted)}
+
+  .block{margin-top:12px}
+  .block-hd{font-size:11.5px;color:var(--muted);padding:8px 0 7px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+  .block-hd .tag{font-family:var(--mono);font-size:10px;color:var(--gold)}
+
+  .item{position:relative;padding:13px 0;border-bottom:1px solid var(--line)}
+  .item:last-child{border-bottom:0}
+  .item-head{display:flex;align-items:flex-start;gap:14px}
+  .item-grow{flex:1;min-width:0}
+  .item-title{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink)}
+  .item-title a{border-bottom:1px solid var(--line)}
+  .save-btn,.read-btn{flex:none;font-size:10.5px;border:1px solid var(--navy);color:var(--navy);padding:2px 9px;line-height:1.6;white-space:nowrap}
+  .save-btn:hover{background:var(--navy);color:var(--cool)}
+  .save-btn.saved{color:var(--muted);border-color:var(--line)}
+  .read-btn{color:var(--muted);border-color:transparent;opacity:0}
+  .item:hover .read-btn{opacity:1}
+  .read-btn.is-read{opacity:1;color:var(--muted)}
+  .item.is-read{opacity:.66}
+
+  .src{display:inline-flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .src-badge{font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);padding:0 1px}
+  .flag{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:4px}
+  .divergence{margin:7px 0 0;font-size:11px;color:var(--navy)}
+
+  .rank-row{display:grid;grid-template-columns:34px 150px minmax(0,1fr) 68px 40px;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+  .rank-row:last-child{border-bottom:0}
+  .rank-no{font-family:var(--mono);font-size:12px;color:var(--gold)}
+  .rank-name{font-family:var(--mono);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rank-desc{font-size:14px;line-height:1.7}
+  .rank-star{font-family:var(--mono);font-size:11px;color:var(--gold);text-align:right}
+  .rank-row .save-btn{justify-self:end;padding:1px 6px;font-size:10px}
+  .rank-row .note-reason{grid-column:1 / -1}
+
+  .so-what{background:var(--soft);border-left:2px solid var(--gold);padding:11px 16px;margin:11px 0;font-size:15px;line-height:1.8}
+  .so-what b{font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:var(--muted);font-weight:400;margin-right:10px}
+  .context{font-size:15px;line-height:1.8;margin:10px 0 0}
+  .foot{margin-top:9px;font-size:10.5px;color:var(--muted)}
+
+  .daily .item{background:var(--soft);padding:20px 22px;border-bottom:0}
+  .daily .original{font-family:var(--serif);font-size:17px;line-height:1.95;letter-spacing:.02em;margin:10px 0 16px;padding:0 0 0 16px;border-left:2px solid var(--gold)}
+  .translation{margin:12px 0;font-size:14px}
+  .translation summary{font-size:11px;color:var(--muted);cursor:pointer;outline:none}
+  .translation p{line-height:1.85;margin:10px 0 0}
+  .annotation{border-left:1px solid var(--gold);padding-left:14px;margin-top:16px}
+  .annotation .anno-label{display:block;font-family:var(--serif);font-size:11px;color:var(--navy);letter-spacing:.14em;margin-bottom:5px}
+  .annotation p{font-size:14px;line-height:1.85;margin:0}
+
+  .concept-name{font-family:var(--serif);font-size:21px;letter-spacing:.04em;color:var(--navy);line-height:1.5}
+  .concept-name small{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:9px;letter-spacing:0}
+  .concept p{font-size:15px;line-height:1.85;margin:7px 0 8px}
+  .concept-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+
+  .reading{font-family:var(--serif);font-size:17px;line-height:1.95;letter-spacing:.01em}
+  .reading p{margin:0 0 20px}
+  .deepread .item-title{font-size:18px}
+
+  .empty-hint{font-size:12px;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--line)}
+
+  .note-reason{margin-top:9px;padding:9px 12px;border:1px solid var(--line);background:var(--soft);font-size:11px;animation:fade .18s ease}
+  .note-reason input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:4px 0;font-family:inherit;font-size:12px;color:var(--ink);outline:none}
+  .note-reason .nr-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:7px;color:var(--muted)}
+  .note-reason .nr-actions button:hover{color:var(--navy)}
+
+  .side-inner{border-left:1px solid var(--line);padding-left:18px}
+  .side-title{font-family:var(--serif);font-size:13px;letter-spacing:.12em;color:var(--navy)}
+  .side-count{font-family:var(--mono);font-size:24px;margin:6px 0 15px;color:var(--navy)}
+  .side-list{margin:0;padding:0;list-style:none}
+  .side-list li{padding:9px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.6}
+  .side-list a{border:0;color:var(--ink)}
+  .side-list .n-src{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+  .side-empty{font-size:11px;color:var(--muted)}
+  .side-foot{margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-size:10.5px;color:var(--muted)}
+  .side-foot button{border-bottom:1px solid var(--line)}
+
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,94vw);background:var(--cool);border-left:1px solid var(--line);box-shadow:-10px 0 28px rgba(22,40,63,.06);padding:30px 28px 70px;overflow:auto;z-index:20;animation:fade .2s ease}
+  .drawer[hidden]{display:none}
+  .drawer-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--navy);padding-bottom:13px}
+  .drawer-hd h2{font-family:var(--serif);font-size:18px;letter-spacing:.12em;margin:0;font-weight:400;color:var(--navy)}
+  .drawer-note{font-size:11px;color:var(--muted);margin:14px 0 22px;line-height:1.75}
+  .about{border-left:2px solid var(--gold);padding-left:14px;margin:0 0 24px}
+  .about p{margin:4px 0;font-size:12px;color:var(--muted)}
+  .about .about-name{font-family:var(--serif);font-size:15px;color:var(--navy)}
+  .col-setting{padding:15px 0;border-bottom:1px solid var(--line)}
+  .cs-hd{display:flex;align-items:center;gap:10px}
+  .cs-code{font-family:var(--mono);font-size:10px;color:var(--gold)}
+  .cs-name{font-family:var(--serif);font-size:15px;color:var(--navy);flex:1}
+  .switch{position:relative;width:32px;height:17px;border:1px solid var(--line);cursor:pointer;flex:none}
+  .switch i{position:absolute;top:2px;left:2px;width:11px;height:11px;background:var(--line);transition:left .18s,background .18s}
+  .switch.on{border-color:var(--navy)}
+  .switch.on i{left:17px;background:var(--navy)}
+  .cs-line{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+  .cs-line b{font-weight:400}
+  .cs-del{font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);margin-top:10px}
+  .cs-del:hover{color:var(--navy);border-color:var(--navy)}
+  .drawer-add{margin-top:26px;padding-top:20px;border-top:2px solid var(--navy)}
+  .drawer-add h3{font-family:var(--serif);font-size:14px;font-weight:400;margin:0 0 14px;color:var(--navy)}
+  .add-form label{display:block;font-size:10.5px;color:var(--muted);margin:11px 0 4px}
+  .add-form input,.add-form select{width:100%;border:1px solid var(--line);background:transparent;padding:8px 9px;font-family:inherit;font-size:12px;color:var(--ink);outline:none}
+  .add-form input:focus,.add-form select:focus{border-color:var(--navy)}
+  .add-submit{margin-top:18px;border:1px solid var(--navy);color:var(--navy);padding:7px 16px;font-size:11.5px}
+  .add-submit:hover{background:var(--navy);color:var(--cool)}
+  .drawer-bottom{margin-top:32px;display:flex;gap:20px;font-size:10.5px;color:var(--muted)}
+  .drawer-bottom button{border-bottom:1px solid var(--line)}
+
+  @media (max-width:1240px){
+    .layout{grid-template-columns:140px minmax(0,900px);gap:32px;max-width:1120px}
+    .side{display:none}
+  }
+  @media (max-width:820px){
+    .topbar{padding:0 18px}
+    .layout{display:block;padding:22px 18px 80px;max-width:820px}
+    .rail{position:static;border-right:0;border-bottom:1px solid var(--line);padding:0 0 14px;min-height:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+    .rail-label{width:100%;margin-bottom:0}
+    .rail-nav{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px;width:100%}
+    .rail-seg{margin:0;width:100%}
+    .rail-link{display:inline-block;border-left:0;padding:2px 0;margin-right:14px}
+    .progress,.rail-tools{margin-top:8px;padding-top:0;border-top:0}
+    .progress-label,.progress-num{display:none}
+    .progress-bar{width:90px}
+    .seg{margin-top:26px}
+    .seg-name{font-size:24px}
+    .rank-row{grid-template-columns:28px minmax(0,1fr) 56px 36px;gap:8px}
+    .rank-desc{grid-column:2 / -1;grid-row:2}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand-wrap"><span class="brand">朝拾</span><span class="brand-en">DAWN GLEANINGS</span></div>
+  <div class="meta"><span id="today-date"></span>　·　今日 <span id="total-count">0</span> 条 · 扫读约 <span id="scan-minutes">0</span> 分钟</div>
+</div>
+
+<div class="layout">
+  <aside class="rail">
+    <div class="rail-label">目录</div>
+    <nav class="rail-nav">
+      <div class="rail-seg now">此刻 · NOW</div>
+      <div id="nav-now"></div>
+      <div class="rail-seg ever">常青 · TIMELESS</div>
+      <div id="nav-ever"></div>
+    </nav>
+    <div class="progress">
+      <div class="progress-label">今日已存</div>
+      <div class="progress-num" id="progress-num">0</div>
+      <div class="progress-bar"><i id="progress-bar"></i></div>
+    </div>
+    <div class="rail-tools"><button id="open-settings">栏目设置</button></div>
+  </aside>
+
+  <main class="main">
+    <div class="source-bar">
+      <span>数据源</span>
+      <button data-mode="mock">mock</button>
+      <button data-mode="real">真实</button>
+      <span class="source-status" id="source-status"></span>
+    </div>
+    <div id="page"></div>
+  </main>
+
+  <aside class="side">
+    <div class="side-inner">
+      <div class="side-title">今日已存</div>
+      <div class="side-count" id="side-count">0</div>
+      <ul class="side-list" id="side-list"></ul>
+      <div class="side-empty" id="side-empty">今天还没有存下条目。</div>
+      <div class="side-foot"><button id="export-notes">导出笔记 JSON</button></div>
+    </div>
+  </aside>
+</div>
+
+<aside class="drawer" id="settings" hidden>
+  <div class="drawer-hd"><h2>栏目设置</h2><button id="close-settings" aria-label="关闭">×</button></div>
+  <p class="drawer-note">每栏 = 一句判据 + 一组信源 + 一个开关。开关、移除、新增只影响本栏。</p>
+  <div class="about">
+    <p class="about-name">朝拾 · Dawn Gleanings</p>
+    <p>清晨拾起今天的变化，也拾起不会过期的东西。</p>
+    <p>项目代号 zhaoshi · 一天一次，先看世界变了什么，再读一段不会过期的东西。</p>
+  </div>
+  <div id="settings-list"></div>
+  <div class="drawer-add">
+    <h3>＋ 新增栏目</h3>
+    <div class="add-form">
+      <label>代号</label><input id="new-code" placeholder="如 D6" maxlength="4">
+      <label>名称</label><input id="new-name" placeholder="栏目名">
+      <label>所属段</label><select id="new-seg"><option value="now">此刻</option><option value="ever">常青</option></select>
+      <label>判据</label><input id="new-criterion" placeholder="一句说清这栏收什么">
+      <label>信源组（逗号分隔）</label><input id="new-sources" placeholder="信源 A，信源 B">
+      <button class="add-submit" id="add-column">挂上这一栏</button>
+    </div>
+  </div>
+  <div class="drawer-bottom">
+    <button id="export-config">导出栏目配置</button>
+    <button id="export-sources">导出信源配置</button>
+    <button id="reset-config">恢复默认</button>
+  </div>
+</aside>
+
+<script>
+/* ---------- 信源配置（§C 内嵌版，可导出，与内容数据分开） ---------- */
+const SOURCE_CONFIG = {
+  project:{name:"朝拾", en:"Dawn Gleanings", code:"zhaoshi"},
+  deployment:{tiers:["stable","fragile","dead"], emptyRetries:3, staleDays:7, intervalSec:1.5},
+  groups:[
+    {column:"D1", role:"radar", note:"只进榜单卡与事实锚点，不单独成详细介绍；只保留标题/链接/一句话/热度。",
+     sources:["GitHub Trending（自建采集，无官方 API）","Hacker News frontpage feed","arXiv cs.AI / cs.CL（标题+摘要首句）","OpenAI 官方博客","Anthropic 官方博客","Google DeepMind 博客","Hugging Face Papers","Product Hunt"]},
+    {column:"D1", role:"judgment", note:"承担 5–8 条详细介绍；每期不少于 4 条，须能回答「影响了谁、改变了什么决策」。",
+     sources:["Import AI","One Useful Thing","Stratechery","Platformer","The Information","Big Technology","Benedict Evans","Exponential View","The Diff","AI as Normal Technology","Transformer","TLDR AI","The Rundown AI","增长黑客 AI 周报","阮一峰科技爱好者周刊"]},
+    {column:"D1", role:"radar-only", note:"技术浓度高，只进雷达库。",
+     sources:["AlphaSignal","Ahead of AI","Interconnects","Latent Space","Simon Willison"]},
+    {column:"D2", role:"domestic", note:"国内建议三角：新华社 + 澎湃 + 第一财经/财新；官方公告为政策类最终出处。",
+     sources:["新华网 RSS","央视新闻（同口径二次确认，不计独立源）","澎湃新闻","第一财经","国务院/部委/地方官网公告"]},
+    {column:"D2", role:"international", note:"国外建议三角：路透/AP 通稿锚点 + 立场不同的独立源；NYT/WP/WSJ 只作背景。",
+     sources:["Reuters","AP News","BBC World RSS","The Guardian RSS","Al Jazeera","France 24","DW"]},
+    {column:"D3", role:"static", note:"按篇目+段落轮播，同一段一年内不重复，连续两条尽量不同语区；中译自行校订。",
+     sources:["中国哲学书电子化计划 CText","识典古籍","中华书局点校本"]},
+    {column:"D3", role:"external-pack", note:"可选扩容；影印回查。",
+     sources:["Perseus Digital Library","MIT Internet Classics Archive","Fordham Internet History Sourcebooks","Avalon Project","Gallica / Europeana / Internet Archive / LoC"]},
+    {column:"D5", role:"static", note:"去重键 = 标准化概念名；池容量 ≥120，每日 2–3 条尽量跨学科，同概念隔 3–8 周换角度重现。",
+     sources:["Stanford Encyclopedia of Philosophy","维基百科中英","中国大百科全书网络版"]},
+    {column:"D4", role:"static", note:"三条闸口：明确出处、不依赖发布日期、读完能说出「原以为是 X，现在知道是 Y」。",
+     sources:["自建经典书单表","上海书评 / 纽约书评类长评源"]}
+  ],
+  dedup:{D2:"事件指纹 = 主体 + 动作 + 时间窗（不是 URL），同一事件合并、出处并列", D5:"标准化后的概念名（不是 URL）"},
+  retired:["Bing Search / News Search API（2025-08-11 退役）","微信公众号批量订阅接口（不存在通用接口）","商业搜索 API 与公众号批量采集（不得作承重源）","GDELT / Media Cloud（只给元数据与热度线索）"],
+  personalUse:"只存标题、链接、摘要与合理长度摘录；不存全文、不二次分发、不绕付费墙；需 Cookie 的路由只用自己账号且只在自建实例；采集间隔 ≥ 1–2 秒/请求。"
+};
+
+/* ---------- mock 数据：栏目数量、判据、信源、开关全部由数据驱动 ---------- */
+const DEFAULT_COLUMNS = [
+  {
+    id:"ai", code:"D1", name:"AI 趋势", segment:"now", enabled:true,
+    criterion:"只想看最新的 AI trends，而不是枯燥的 AI 技术和代码。",
+    sources:"GitHub Trending｜Import AI｜One Useful Thing｜公司官方博客｜HN（雷达型，不单独成详读）",
+    blocks:[
+      {layer:"scan", kind:"rank", title:"GitHub Trending · TOP 10", source:"GitHub Trending", threshold:"阈值 ≥ 200 star/日，连续上榜天数加权",
+       items:[
+        {id:"ai-r1", name:"nebula/agentfs", desc:"给 agent 一个可回滚的工作目录，把上下文与临时产物放在同一层；今天因作者一篇复盘长文被大量转发。", star:"+3.1k", url:"https://example.com/trending/agentfs"},
+        {id:"ai-r2", name:"kite-labs/llm-proxy", desc:"本地一行命令的模型网关，按成本与延迟自动选模型；维护者的一条 issue 回复引发讨论。", star:"+2.4k", url:"https://example.com/trending/llm-proxy"},
+        {id:"ai-r3", name:"openocr/quickpaper", desc:"把扫描件转成可检索的结构化文本，主打不联云；被一个学术工作流帖带动。", star:"+1.9k", url:"https://example.com/trending/quickpaper"},
+        {id:"ai-r4", name:"foldspace/context-tree", desc:"把长对话压成一棵可追溯的树而不是截断；接上了昨天的上下文工程讨论。", star:"+1.6k", url:"https://example.com/trending/context-tree"},
+        {id:"ai-r5", name:"harbor/evalkit", desc:"给小团队用的评测脚手架，只做三件事；HN 首页讨论带来增量。", star:"+1.3k", url:"https://example.com/trending/evalkit"},
+        {id:"ai-r6", name:"quietvm/sandbox-run", desc:"一次性沙箱，跑完即弃；被一篇讲 agent 安全边界的文章引用。", star:"+1.1k", url:"https://example.com/trending/sandbox-run"},
+        {id:"ai-r7", name:"paperclip/annotate", desc:"在 PDF 上做可导出批注，输出 JSON；一位研究者分享工作流后上榜。", star:"+980", url:"https://example.com/trending/annotate"},
+        {id:"ai-r8", name:"lumen/serve-local", desc:"单机多模型热切换，专注低配机器；连续 5 天上榜。", star:"+870", url:"https://example.com/trending/serve-local"},
+        {id:"ai-r9", name:"mosslang/tiny-rag", desc:"极简检索增强示例，代码不到 500 行；被当作教学样本传播。", star:"+740", url:"https://example.com/trending/tiny-rag"},
+        {id:"ai-r10", name:"redshift/vis-table", desc:"把表格问答结果直接画成图；一位数据记者的演示帖带来增量。", star:"+620", url:"https://example.com/trending/vis-table"}
+       ]},
+      {layer:"deep", kind:"detail", title:"详细介绍", collapsed:true,
+       items:[
+        {id:"ai-d1", title:"小模型开始吃掉「路由」这一层", source:"Import AI", url:"https://example.com/ai/routing", why:"模型选型正从「选一个最大的」变成「选一组够用的」。", context:"过去一年，苹果、谷歌和几家开源权重团队相继把 3B 以下的模型塞进端侧；变化不只是体积，而是调用链——先由一个廉价模型判断任务难度，再决定要不要叫大模型。谁在动：做推理网关的团队；动给谁看：为每次调用付费的应用方。它把「省钱」这条路推宽了，也把评测从比分数推向比「什么时候不用大模型」。"},
+        {id:"ai-d2", title:"AI 助手正在从聊天框搬进工单系统", source:"Stratechery", url:"https://example.com/ai/ticketing", why:"真正决定用不用得上的，是权限边界，不是模型能力。", context:"三家 SaaS 公司本月把 agent 接进客服工单与内部 IT 请求，共同做法是只读起步、写操作需人工确认。变化前是「另开一个聊天窗口问一问」，变化后是「在原来的流程里多一步自动草稿」。谁在动：工作流软件商；动给谁看：担心责任归属的中层。它把「人机协作」从一个口号推成了一个权限设计问题。"},
+        {id:"ai-d3", title:"一份从业者手记：demo 到生产的距离没变短", source:"一位工程师的个人博客", url:"https://example.com/ai/handbook", why:"变短的是做出 demo 的时间，变长的是把它稳住的清单。", context:"一位在电商做推荐系统的工程师写了长文，列出上线前必须补的七件事：冷启动、降级、日志、回滚、权限、审计、成本上限。他的结论不是「模型不够强」，而是「我们终于开始认真做工程了」。这类一手观点比跑分更值得看，因为它说明组织在学什么。"},
+        {id:"ai-d4", title:"开源权重许可出现新的折中写法", source:"Benedict Evans", url:"https://example.com/ai/licensing", why:"「开源」与「可用」之间，正在长出一类带使用门槛的中间许可。", context:"两家团队把权重公开，但对训练数据用途和月活上限加了条件。变化前是「全开或全闭」，变化后是「给你用，但限定场景」。谁在动：既想拿生态又想留商业空间的公司；动给谁看：把权重当基础设施的下游。它推宽的是「可商用但可追溯」这条路。"},
+        {id:"ai-d5", title:"政策侧：生成内容标识落到具体产品形态", source:"政策文本 + 两家媒体", url:"https://example.com/ai/labeling", why:"标识从「原则」走到「水印在导出文件里」这一步，前端团队要开始改代码了。", context:"一份地方细则把标识责任落到发布平台，要求导出图片与音频带可校验元数据。争议不在该不该标，而在元数据能否被二次转存抹掉。说法有出入：一份行业反馈认为技术已就绪，另一份认为移动端压缩会破坏水印。"},
+        {id:"ai-d6", title:"今天榜上也在冒同类项目", source:"GitHub Trending", url:"https://example.com/trending", why:"上面几条的「变化」在榜单上有对应的小项目在试。", context:"今天榜上出现两个做本地沙箱与评测脚手架的仓库，正好对应第 2、3 条的方向；它们还太小，先记名字，不写进详读。"}
+       ]}
+    ]
+  },
+  {
+    id:"world", code:"D2", name:"国内外大事", segment:"now", enabled:true,
+    criterion:"快速了解世界变化，简讯 1–2 行封顶；多源交叉验证顺手做。",
+    sources:"新华社｜澎湃新闻｜第一财经｜Reuters｜BBC World｜The Guardian（双维度判独立）",
+    blocks:[
+      {layer:"scan", kind:"brief", title:"国内 · TOP 10", items:[
+        {id:"cn1", text:"京津冀等地今天有雷雨，气象部门发布雷电蓝色预警，局部伴短时大风。", sources:["中央气象台","中国天气网"]},
+        {id:"cn2", text:"京广高铁部分车次因天气调整运行，铁路部门提示出行前查询实时信息。", sources:["中国铁路"], flag:"单源待核"},
+        {id:"cn3", text:"中汽协发布前十个月数据，新能源汽车产销同比保持增长，出口增速快于内销。", sources:["中汽协","经济日报"]},
+        {id:"cn4", text:"某省会城市公布 15 分钟便民生活圈第二批名单，新增社区服务点 120 个。", sources:["当地政府公报"]},
+        {id:"cn5", text:"多地将图书馆夜间开放时间延长至 21 时，年内计划覆盖 200 家场馆。", sources:["文化和旅游部","新华社"]},
+        {id:"cn6", text:"老旧小区加装电梯的地方标准征求意见，补偿方案细节仍有讨论。", sources:["地方媒体 A","地方媒体 B"], divergence:"分歧：两家媒体对补偿方案的表述与征求意见稿不一致。"},
+        {id:"cn7", text:"全国秋粮收购进度过半，主产区收购价总体平稳。", sources:["国家粮食和物资储备局","农民日报"]},
+        {id:"cn8", text:"某博物馆新展开放，展出 140 件馆藏书画，其中 30 件为首次展出。", sources:["博物馆官网","本地媒体"]},
+        {id:"cn9", text:"城市地铁新增两条换乘线路，早高峰部分站点客流下降约 8%。", sources:["交通部门"], flag:"单源待核"},
+        {id:"cn10", text:"冬季流感监测显示，南方省份就诊比例略高于去年同期，建议按需接种。", sources:["中国疾控中心","健康报"]}
+      ]},
+      {layer:"scan", kind:"brief", title:"国外 · TOP 10", items:[
+        {id:"intl1", text:"欧盟公布新一轮海上风电招标计划，目标装机容量较上一轮提高约 30%。", sources:["Reuters","AP"]},
+        {id:"intl2", text:"日本东北部海域发生 5.4 级地震，当地铁路一度停运，未接到重大伤亡报告。", sources:["JMA","Reuters"]},
+        {id:"intl3", text:"巴西雨林监测机构发布年度数据，森林覆盖率下降速度较前一年放缓。", sources:["INPE","独立媒体"], divergence:"分歧：两家对统计口径的说法不一。"},
+        {id:"intl4", text:"国际空间站完成一次电池更换作业，由两名宇航员用时约 6 小时。", sources:["NASA"]},
+        {id:"intl5", text:"某国央行维持基准利率不变，声明强调通胀回落仍需观察。", sources:["央行公告","Reuters"]},
+        {id:"intl6", text:"全球航班数据显示，本年度国际航线恢复至疫情前约 92%。", sources:["行业数据商"], flag:"单源待核"},
+        {id:"intl7", text:"一项跨国海洋保护协定新增 6 个签署方，覆盖海域面积扩大。", sources:["联合国新闻","环保媒体"]},
+        {id:"intl8", text:"某国际电影节公布入围名单，来自 40 个国家的影片入选主竞赛单元。", sources:["电影节官网"]},
+        {id:"intl9", text:"非洲东部一国启动数字身份证试点，首批覆盖三个行政区。", sources:["当地媒体","一家通讯社"]},
+        {id:"intl10", text:"网球年终总决赛小组赛结束，两位选手提前锁定四强席位。", sources:["赛事官网","ESPN"]}
+      ]}
+    ]
+  },
+  {
+    id:"classic", code:"D3", name:"经典历史文化日课", segment:"ever", enabled:true,
+    criterion:"每日一条原典：原文 + 中译 + 短解读，按篇目轮播，一年内不重复。",
+    sources:"中国哲学书电子化计划 CText｜识典古籍｜中华书局点校本",
+    blocks:[{layer:"deep", kind:"daily", title:"今日一条", items:[{
+      id:"ls-1", title:"王蓝田食鸡子 · 《世说新语·忿狷》", source:"《世说新语校笺》（徐震堮），中华书局，1984", url:"https://example.com/text/shishuo",
+      original:"王蓝田性急。尝食鸡子，以箸刺之，不得，便大怒，举以掷地。鸡子于地圆转未止，仍下地以屐齿蹍之，又不得，瞋甚，复于地取内口中，啮破即吐之。王右军闻而大笑曰：「使安期有此性，犹当无一豪可论，况蓝田邪？」",
+      translation:"王蓝田性子急。有一次吃鸡蛋，用筷子去戳，没戳破，就发火，把蛋扔到地上。蛋在地上转个不停，他又下地用木屐齿去踩，还是没踩破，气得更厉害，捡起来放进嘴里，咬破了立刻吐掉。王右军听说后大笑：「要是他父亲王安期有这脾气，尚且没一点可取，何况蓝田呢？」",
+      annotation:"这则的趣味不在「性急」这个标签，而在动作的层层加码：戳、掷、蹍、啮、吐，每一步都比上一步更用力，也更接近徒劳。鸡蛋「圆转未止」是全文最安静的一笔——它不反抗，只是滚，把人的怒气照成独角戏。结尾王右军不去劝，也不评事，而是把话头拐到他父亲身上：先从一个人推到一门家风，笑声里藏的是魏晋人物品评的刻薄。文本内部就完成了反转，不需要借今天的事来证明什么。",
+      meta:"底本：《世说新语校笺》（徐震堮），中华书局，1984 · 篇名：忿狷第三十一 · 语区：中文（南朝宋·刘义庆）"
+    }]}]
+  },
+  {
+    id:"concept", code:"D5", name:"知识边界拓展", segment:"ever", enabled:true,
+    criterion:"低相关但高密度，跨学科；排除「最新研究」「榜单」「10 个你必须知道」。",
+    sources:"Stanford Encyclopedia of Philosophy｜维基百科中英｜中国大百科全书网络版",
+    blocks:[{layer:"deep", kind:"concept", title:"今日二至三条", items:[
+      {id:"cx1", name:"响度战争", en:"Loudness War", text:"把整张录音推到接近满刻度，峰值没变，动态却被压平——「更响」常常等于「更平」。", url:"https://example.com/concept/loudness-war"},
+      {id:"cx2", name:"巴纳姆效应", en:"Barnum Effect", text:"足够模糊的描述，加上一句「这说的就是你」，会让几乎所有人认领同一段性格。", url:"https://example.com/concept/barnum-effect"},
+      {id:"cx3", name:"双语体", en:"Diglossia", text:"同一种语言里，书面体和口语体各管各的场合；使用者从小就知道见谁说哪一套。", url:"https://example.com/concept/diglossia"}
+    ]}]
+  },
+  {
+    id:"deepread", code:"D4", name:"今日深读", segment:"ever", enabled:true,
+    criterion:"有人把厚的讲薄；读完能说出「我原以为是 X，现在知道是 Y」；宁可空着不凑数。",
+    sources:"自建经典书单表｜上海书评 / 纽约书评类长评源",
+    blocks:[{layer:"deep", kind:"deepread", title:"今日一篇", items:[{
+      id:"dr1", title:"《思考，快与慢》· 第 11 章「锚定效应」", source:"丹尼尔·卡尼曼 著，胡晓姣、李爱民、何子梦 译，中信出版社，2012", url:"https://example.com/book/thinking-fast-slow",
+      paragraphs:[
+        "我原以为锚定只是商家先标高价再打折的小把戏——一个故意摆出来的数字，等你去还价。读这一章才发现，锚定生效的地方恰恰是你没注意到数字的时候。实验中，受试者先被问一个明显无关的问题（比如转动轮盘停在哪），随后估计非洲国家在联合国所占比例；轮盘停在较大数字的一组，给出的估计也系统性偏高。他们并没有把轮盘当依据，甚至不记得那个数字。",
+        "卡尼曼把这种机制叫「锚定与调整」：你从一个起点出发做调整，而调整往往不够。起点不需要合理，也不需要被记住，它只需要先出现。这解释了为什么先看到的报价会定义后面所有讨论的范围，也解释了为什么「别想那个数字」反而没什么用——抑制一个念头和用它做锚，走的是两条不同的路。",
+        "真正有用的不是记住「有锚定这回事」，而是认出自己的调整停在半路：当你觉得「我是在独立判断」的时候，回想一下第一个进到脑子里的数是从哪来的。这一章没有给方法，它给的是一个更不舒服的提醒——系统 1 先落笔，系统 2 只负责微调，而且微调得很少。"
+      ]
+    }]}]
+  }
+];
+
+/* ---------- 状态 ---------- */
+const LS={mock:"zhaoshi.mock.v1", notes:"zhaoshi.notes.v1", read:"zhaoshi.read.v1", mode:"zhaoshi.mode.v1", metrics:"zhaoshi.metrics.v1"};
+function load(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+let mockColumns=load(LS.mock,DEFAULT_COLUMNS);
+let columns=JSON.parse(JSON.stringify(mockColumns));
+let realColumns=null, realMeta=null;
+let mode=load(LS.mode,"mock");
+let notes=load(LS.notes,[]);
+let readSet=new Set(load(LS.read,[]));
+let metrics=load(LS.metrics,{});
+const ITEM_INDEX={};
+function rebuildIndex(){Object.keys(ITEM_INDEX).forEach(k=>delete ITEM_INDEX[k]);columns.forEach(c=>c.blocks.forEach(b=>b.items.forEach(i=>{ITEM_INDEX[i.id]={id:i.id,title:i.name||i.title||i.text||i.id,source:b.source||i.source||(i.sources||[]).join(" · ")||c.name,url:i.url||""};})));}
+rebuildIndex();
+
+/* ---------- 工具 ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function todayKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function saveBtn(item){const saved=notes.some(n=>n.id===item.id&&n.date===todayKey());return `<button class="save-btn${saved?" saved":""}" data-save="${esc(item.id)}" aria-label="存入笔记">${saved?"已存":"存"}</button>`;}
+function readBtn(item){return `<button class="read-btn${readSet.has(item.id)?" is-read":""}" data-read="${esc(item.id)}" aria-label="标为已读">已读</button>`;}
+function actions(item){return `<div style="display:flex;gap:7px;flex:none">${saveBtn(item)}${readBtn(item)}</div>`;}
+
+/* ---------- 渲染 ---------- */
+function renderNav(){["now","ever"].forEach(seg=>{$("#nav-"+seg).innerHTML=columns.filter(c=>c.enabled&&c.segment===seg).map(c=>`<a class="rail-link" href="#col-${esc(c.id)}-${esc(c.blocks[0]?c.blocks[0].layer:"deep")}-0"><span class="num">${esc(c.code)}</span>${esc(c.name)}</a>`).join("");});}
+
+function renderBrief(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条</span></div>`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");return `<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0;font-size:15px;line-height:1.75">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag">${esc(i.flag)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div>`;}
+
+function renderRank(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.threshold||""}</span></div><div class="rank-list">`+block.items.map((i,n)=>`<div class="rank-row" id="item-${esc(i.id)}"><span class="rank-no">${String(n+1).padStart(2,"0")}</span><a class="rank-name" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a><span class="rank-desc">${esc(i.desc)}</span><span class="rank-star">${esc(i.star)}</span>${saveBtn(i)}</div>`).join("")+`</div><div class="foot">来源：<a href="${esc(block.items[0]?block.items[0].url:"#")}" target="_blank" rel="noopener">GitHub Trending</a> · 榜单与详读并列，不互相绑死</div></div>`;}
+
+function renderDetail(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条</span></div>`+block.items.map(i=>`<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><div class="item-title"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div><div class="so-what"><b>所以呢</b>${esc(i.why)}</div><p class="context">${esc(i.context)}</p><div class="foot"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.source)}</a></div></div>${actions(i)}</div></div>`).join("")+`</div>`;}
+
+function renderDaily(block){return `<div class="block daily"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">1 条</span></div>`+block.items.map(i=>`<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><div class="item-title"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div><blockquote class="original">${esc(i.original)}</blockquote><details class="translation"><summary>中译 / 白话（点开）</summary><p>${esc(i.translation)}</p></details><div class="annotation"><span class="anno-label">短解读</span><p>${esc(i.annotation)}</p></div><div class="foot">${esc(i.meta)}　<a href="${esc(i.url)}" target="_blank" rel="noopener">出处</a></div></div>${actions(i)}</div></div>`).join("")+`</div>`;}
+
+function renderConcept(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条</span></div>`+block.items.map(i=>`<div class="item concept" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><div class="concept-name">${esc(i.name)}<small>${esc(i.en)}</small></div><p>${esc(i.text)}</p><div class="concept-foot"><a href="${esc(i.url)}" target="_blank" rel="noopener">延伸阅读</a></div></div>${saveBtn(i)}</div></div>`).join("")+`</div>`;}
+
+function renderDeepread(block){return `<div class="block deepread"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">1 条</span></div>`+block.items.map(i=>`<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><div class="item-title"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div><div class="reading">${i.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</div><div class="foot">${esc(i.source)}　<a href="${esc(i.url)}" target="_blank" rel="noopener">出处</a></div></div>${actions(i)}</div></div>`).join("")+`</div>`;}
+
+function renderBlock(block){switch(block.kind){case"brief":return renderBrief(block);case"rank":return renderRank(block);case"detail":return renderDetail(block);case"daily":return renderDaily(block);case"concept":return renderConcept(block);case"deepread":return renderDeepread(block);default:return `<div class="empty-hint">本栏今天没有条目。</div>`;}}
+
+function renderLayer(seg,layer,entries){if(!entries.length)return"";const collapsed=seg==="now"&&layer==="deep";const count=entries.reduce((n,e)=>n+e.block.items.length,0);const label=layer==="scan"?"扫读层 · 十秒扫完":"坐下来读层 · 展开细看";return `<section class="layer"><button class="layer-hd" data-toggle-layer><span class="caret">${collapsed?"▸":"▾"}</span><span>${label}</span><span class="layer-count">${count} 条</span></button><div class="layer-body"${collapsed?" hidden":""}>${entries.map(({col,block,idx})=>`<div class="col" id="col-${esc(col.id)}-${esc(block.layer)}-${idx}"><div class="col-hd"><span class="col-code">${esc(col.code)}</span><span class="col-name">${esc(col.name)}</span><span class="col-criterion">${esc(col.criterion)}</span></div>${renderBlock(block)}</div>`).join("")}</div></section>`;}
+
+function renderSeg(seg){const cols=columns.filter(c=>c.enabled&&c.segment===seg);const groups={scan:[],deep:[]};cols.forEach(col=>col.blocks.forEach((block,idx)=>groups[block.layer].push({col,block,idx})));const name=seg==="now"?"此刻":"常青";const sub=seg==="now"?"求新 · 带时间戳的变化项":"按池轮播 · 不按时间排序";return `<section class="seg" id="seg-${seg}"><div class="seg-hd ${seg}"><span class="seg-name">${name}</span><span class="seg-sub">${sub}</span></div><p class="seg-note">${seg==="now"?"先看世界变了什么。":"以下不按时间排序，看完即弃或被消化。"}</p>${renderLayer(seg,"scan",groups.scan)}${renderLayer(seg,"deep",groups.deep)}${cols.length?"":`<div class="empty-hint">本段今日无启用栏目。</div>`}</section>`;}
+
+function renderPage(){
+  $("#page").innerHTML=renderSeg("now")+`<div class="seg-divider"><span>以下不按时间排序</span></div>`+renderSeg("ever");
+  const scan=columns.filter(c=>c.enabled).reduce((n,c)=>n+c.blocks.filter(b=>b.layer==="scan").reduce((m,b)=>m+b.items.length,0),0);
+  const total=columns.filter(c=>c.enabled).reduce((n,c)=>n+c.blocks.reduce((m,b)=>m+b.items.length,0),0);
+  $("#total-count").textContent=total;$("#scan-minutes").textContent=Math.max(1,Math.round(scan*0.2));
+  renderNav();renderNotes();
+}
+function renderNotes(){
+  const todays=notes.filter(n=>n.date===todayKey());
+  $("#side-count").textContent=todays.length;$("#progress-num").textContent=todays.length;
+  const all=columns.reduce((n,c)=>n+c.blocks.reduce((m,b)=>m+b.items.length,0),0);
+  $("#progress-bar").style.width=Math.min(100,todays.length/Math.max(1,all)*100)+"%";
+  $("#side-empty").hidden=todays.length>0;
+  $("#side-list").innerHTML=todays.map(n=>`<li><a href="#item-${esc(n.id)}">${esc(n.title)}</a><span class="n-src">${esc(n.source)} · ${esc(n.date)}${n.reason?" · "+esc(n.reason):""}</span></li>`).join("");
+  document.querySelectorAll("[data-save]").forEach(b=>{const saved=todays.some(n=>n.id===b.dataset.save);b.classList.toggle("saved",saved);b.textContent=saved?"已存":"存";});
+}
+function renderSettings(){
+  $("#settings-list").innerHTML=columns.map(c=>`<div class="col-setting"><div class="cs-hd"><span class="cs-code">${esc(c.code)}</span><span class="cs-name">${esc(c.name)}</span><button class="switch${c.enabled?" on":""}" data-toggle-col="${esc(c.id)}" aria-label="开关"><i></i></button></div><div class="cs-line"><b>判据：</b>${esc(c.criterion)}</div><div class="cs-line"><b>信源：</b>${esc(c.sources||"未配置")}</div><button class="cs-del" data-del-col="${esc(c.id)}">移除本栏</button></div>`).join("");
+}
+function download(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json;charset=utf-8"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+
+/* ---------- mock / 真实 切换 ---------- */
+function setStatus(t){$("#source-status").textContent=t;}
+function updateModeButtons(){document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));}
+async function setMode(m){
+  if(m==="real"){
+    if(!realColumns){
+      setStatus("真实数据加载中…");
+      try{
+        const r=await fetch("data/real.json",{cache:"no-store"});
+        if(!r.ok)throw new Error("HTTP "+r.status);
+        const j=await r.json();
+        if(!Array.isArray(j.columns))throw new Error("数据格式异常");
+        realColumns=j.columns;realMeta=j;
+      }catch(e){
+        setStatus("真实数据不可用（"+e.message+"），已保留 mock");
+        mode="mock";updateModeButtons();return;
+      }
+    }
+    const enabledMap=Object.fromEntries(mockColumns.map(c=>[c.id,c.enabled]));
+    realColumns.forEach(c=>{if(enabledMap[c.id]!==undefined)c.enabled=enabledMap[c.id];});
+    mockColumns.filter(c=>!realColumns.some(r=>r.id===c.id)).forEach(c=>realColumns.push(c));
+    columns=realColumns;
+    const ok=(realMeta.sourceHealth||[]).filter(s=>s.status==="ok").length;
+    const bad=(realMeta.sourceHealth||[]).length-ok;
+    setStatus("真实数据 · "+realMeta.generatedAt+" · 可用源 "+ok+" / 降级 "+bad);
+  }else{
+    columns=JSON.parse(JSON.stringify(mockColumns));
+    setStatus("mock 数据 · 版式验收稿");
+  }
+  save(LS.mode,mode);rebuildIndex();updateModeButtons();renderPage();renderSettings();
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener("click",e=>{
+  const mb=e.target.closest("[data-mode]");if(mb){mode=mb.dataset.mode;setMode(mode);return;}
+  const sw=e.target.closest("[data-toggle-col]");if(sw){const c=columns.find(x=>x.id===sw.dataset.toggleCol);if(c){c.enabled=!c.enabled;if(mode==="mock"){mockColumns=columns;save(LS.mock,mockColumns);}save(LS.mode,mode);renderSettings();renderPage();}return;}
+  const del=e.target.closest("[data-del-col]");if(del){columns=columns.filter(x=>x.id!==del.dataset.delCol);if(mode==="mock"){mockColumns=columns;save(LS.mock,mockColumns);}renderSettings();renderPage();return;}
+  const lay=e.target.closest("[data-toggle-layer]");if(lay){const body=lay.nextElementSibling;body.hidden=!body.hidden;lay.querySelector(".caret").textContent=body.hidden?"▸":"▾";return;}
+  const sv=e.target.closest("[data-save]");
+  if(sv){
+    const id=sv.dataset.save,meta=ITEM_INDEX[id]||{id,title:id,source:"",url:""};
+    const exists=notes.find(n=>n.id===id&&n.date===todayKey());
+    const item=document.getElementById("item-"+id);
+    if(exists){
+      const box=item&&item.querySelector(".note-reason");
+      if(box){box.remove();notes=notes.filter(n=>n!==exists);save(LS.notes,notes);renderNotes();}
+      else if(item){
+        const d=document.createElement("div");d.className="note-reason";d.innerHTML=`<input placeholder="为什么存（可留空）" value="${esc(exists.reason||"")}"><div class="nr-actions"><button data-cancel>取消</button><button data-confirm>保存</button></div>`;item.appendChild(d);d.querySelector("input").focus();
+        d.querySelector("[data-cancel]").onclick=()=>d.remove();
+        d.querySelector("[data-confirm]").onclick=()=>{exists.reason=d.querySelector("input").value.trim();save(LS.notes,notes);d.remove();renderNotes();};
+      }
+      return;
+    }
+    notes.push({id,title:meta.title,source:meta.source,url:meta.url,date:todayKey(),reason:"",savedAt:new Date().toISOString()});save(LS.notes,notes);
+    if(item){const d=document.createElement("div");d.className="note-reason";d.innerHTML=`<input placeholder="为什么存（可留空）"><div class="nr-actions"><button data-cancel>收起</button><button data-confirm>保存</button></div>`;item.appendChild(d);d.querySelector("input").focus();d.querySelector("[data-cancel]").onclick=()=>d.remove();d.querySelector("[data-confirm]").onclick=()=>{const n=notes.find(x=>x.id===id&&x.date===todayKey());if(n){n.reason=d.querySelector("input").value.trim();save(LS.notes,notes);}d.remove();renderNotes();};}
+    renderNotes();return;
+  }
+  const rd=e.target.closest("[data-read]");if(rd){const id=rd.dataset.read;if(readSet.has(id))readSet.delete(id);else readSet.add(id);save(LS.read,[...readSet]);const item=document.getElementById("item-"+id);if(item){item.classList.toggle("is-read");rd.classList.toggle("is-read");}return;}
+  const openItem=e.target.closest("[id^='item-']");if(openItem&&!e.target.closest("button")){const id=openItem.id.replace(/^item-/,"");metrics[id]={opens:((metrics[id]&&metrics[id].opens)||0)+1,saves:notes.filter(n=>n.id===id).length,lastOpenedAt:new Date().toISOString()};save(LS.metrics,metrics);}
+});
+$("#open-settings").onclick=()=>{renderSettings();$("#settings").hidden=false;};
+$("#close-settings").onclick=()=>$("#settings").hidden=true;
+$("#export-notes").onclick=()=>download("zhaoshi-notes-"+todayKey()+".json",JSON.stringify(notes,null,2));
+$("#export-config").onclick=()=>download("zhaoshi-columns.json",JSON.stringify(columns,null,2));
+$("#export-sources").onclick=()=>download("zhaoshi-sources.json",JSON.stringify(SOURCE_CONFIG,null,2));
+$("#reset-config").onclick=()=>{mockColumns=JSON.parse(JSON.stringify(DEFAULT_COLUMNS));columns=JSON.parse(JSON.stringify(mockColumns));save(LS.mock,mockColumns);renderSettings();renderPage();};
+$("#add-column").onclick=()=>{
+  const code=$("#new-code").value.trim()||"D"+(columns.length+1),name=$("#new-name").value.trim()||"新栏目",seg=$("#new-seg").value,criterion=$("#new-criterion").value.trim()||"待补充判据。",sources=$("#new-sources").value.trim()||"未配置";
+  const col={id:"c"+Date.now(),code,name,segment:seg,enabled:true,criterion,sources,blocks:[{layer:"deep",kind:"empty",title:"今日条目",items:[{id:"empty-"+Date.now()}]}]};
+  columns.push(col);if(mode==="mock"){mockColumns=columns;save(LS.mock,mockColumns);}
+  renderSettings();renderPage();["new-code","new-name","new-criterion","new-sources"].forEach(id=>$("#"+id).value="");
+};
+
+const d=new Date(),wk="日一二三四五六"[d.getDay()];
+$("#today-date").textContent=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 · 星期"+wk;
+updateModeButtons();setStatus(mode==="mock"?"mock 数据 · 版式验收稿":"真实数据");
+renderPage();renderSettings();
+if(mode==="real")setMode("real");
+</script>
+</body>
+</html>
