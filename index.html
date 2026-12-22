@@ -347,32 +347,40 @@ const DEFAULT_COLUMNS = [
   },
   {
     id:"world", code:"D2", name:"国内外大事", segment:"now", enabled:true,
-    criterion:"快速了解世界变化，简讯 1–2 行封顶；多源交叉验证顺手做。",
-    sources:"新华社｜澎湃新闻｜第一财经｜Reuters｜BBC World｜The Guardian（双维度判独立）",
+    criterion:"国内外各 TOP10 每条须 ≥2 独立源；单源簇进「候补 · 待核」，不占 TOP10。",
+    sources:"新华社｜中新社｜澎湃｜第一财经｜财新｜界面｜Reuters/AP｜BBC｜Guardian｜Al Jazeera｜联合国/欧盟/NASA（双维度判独立）",
     blocks:[
-      {layer:"scan", kind:"brief", title:"国内 · TOP 10", items:[
-        {id:"cn1", text:"京津冀等地今天有雷雨，气象部门发布雷电蓝色预警，局部伴短时大风。", sources:["中央气象台","中国天气网"]},
-        {id:"cn2", text:"京广高铁部分车次因天气调整运行，铁路部门提示出行前查询实时信息。", sources:["中国铁路"], flag:"单源待核"},
-        {id:"cn3", text:"中汽协发布前十个月数据，新能源汽车产销同比保持增长，出口增速快于内销。", sources:["中汽协","经济日报"]},
-        {id:"cn4", text:"某省会城市公布 15 分钟便民生活圈第二批名单，新增社区服务点 120 个。", sources:["当地政府公报"]},
-        {id:"cn5", text:"多地将图书馆夜间开放时间延长至 21 时，年内计划覆盖 200 家场馆。", sources:["文化和旅游部","新华社"]},
-        {id:"cn6", text:"老旧小区加装电梯的地方标准征求意见，补偿方案细节仍有讨论。", sources:["地方媒体 A","地方媒体 B"], divergence:"分歧：两家媒体对补偿方案的表述与征求意见稿不一致。"},
-        {id:"cn7", text:"全国秋粮收购进度过半，主产区收购价总体平稳。", sources:["国家粮食和物资储备局","农民日报"]},
-        {id:"cn8", text:"某博物馆新展开放，展出 140 件馆藏书画，其中 30 件为首次展出。", sources:["博物馆官网","本地媒体"]},
-        {id:"cn9", text:"城市地铁新增两条换乘线路，早高峰部分站点客流下降约 8%。", sources:["交通部门"], flag:"单源待核"},
-        {id:"cn10", text:"冬季流感监测显示，南方省份就诊比例略高于去年同期，建议按需接种。", sources:["中国疾控中心","健康报"]}
+      {layer:"scan", kind:"brief", title:"国内 · TOP 10", coverage:{top:10,target:10,candidates:2}, items:[
+        {id:"cn1", text:"京津冀等地今天有雷雨，气象部门发布雷电蓝色预警，局部伴短时大风。", sources:["中央气象台","中国天气网"], independent_count:2},
+        {id:"cn2", text:"京广高铁部分车次因天气调整运行，铁路部门提示出行前查询实时信息。", sources:["中国铁路","澎湃新闻"], independent_count:2},
+        {id:"cn3", text:"中汽协发布前十个月数据，新能源汽车产销同比保持增长，出口增速快于内销。", sources:["中汽协","第一财经"], independent_count:2, divergence:"事实冲突：同比 12.4% / 11.8%（并列两家数据，时间：前十个月）"},
+        {id:"cn4", text:"某省会城市公布 15 分钟便民生活圈第二批名单，新增社区服务点 120 个。", sources:["当地政府公报","界面新闻"], independent_count:2},
+        {id:"cn5", text:"多地将图书馆夜间开放时间延长至 21 时，年内计划覆盖 200 家场馆。", sources:["文化和旅游部","新华社"], independent_count:2},
+        {id:"cn6", text:"老旧小区加装电梯的地方标准征求意见，补偿方案细节仍有讨论。", sources:["新华社","地方媒体"], independent_count:2, divergence:"口径冲突：两家对补偿方案的统计口径说法不一。"},
+        {id:"cn7", text:"全国秋粮收购进度过半，主产区收购价总体平稳。", sources:["国家粮食和物资储备局","农民日报"], independent_count:2},
+        {id:"cn8", text:"某博物馆新展开放，展出 140 件馆藏书画，其中 30 件为首次展出。", sources:["博物馆官网","三联生活周刊"], independent_count:2},
+        {id:"cn9", text:"城市地铁新增两条换乘线路，早高峰部分站点客流下降约 8%。", sources:["交通部门","财新"], independent_count:2},
+        {id:"cn10", text:"冬季流感监测显示，南方省份就诊比例略高于去年同期，建议按需接种。", sources:["中国疾控中心","健康报"], independent_count:2}
       ]},
-      {layer:"scan", kind:"brief", title:"国外 · TOP 10", items:[
-        {id:"intl1", text:"欧盟公布新一轮海上风电招标计划，目标装机容量较上一轮提高约 30%。", sources:["Reuters","AP"]},
-        {id:"intl2", text:"日本东北部海域发生 5.4 级地震，当地铁路一度停运，未接到重大伤亡报告。", sources:["JMA","Reuters"]},
-        {id:"intl3", text:"巴西雨林监测机构发布年度数据，森林覆盖率下降速度较前一年放缓。", sources:["INPE","独立媒体"], divergence:"分歧：两家对统计口径的说法不一。"},
-        {id:"intl4", text:"国际空间站完成一次电池更换作业，由两名宇航员用时约 6 小时。", sources:["NASA"]},
-        {id:"intl5", text:"某国央行维持基准利率不变，声明强调通胀回落仍需观察。", sources:["央行公告","Reuters"]},
-        {id:"intl6", text:"全球航班数据显示，本年度国际航线恢复至疫情前约 92%。", sources:["行业数据商"], flag:"单源待核"},
-        {id:"intl7", text:"一项跨国海洋保护协定新增 6 个签署方，覆盖海域面积扩大。", sources:["联合国新闻","环保媒体"]},
-        {id:"intl8", text:"某国际电影节公布入围名单，来自 40 个国家的影片入选主竞赛单元。", sources:["电影节官网"]},
-        {id:"intl9", text:"非洲东部一国启动数字身份证试点，首批覆盖三个行政区。", sources:["当地媒体","一家通讯社"]},
-        {id:"intl10", text:"网球年终总决赛小组赛结束，两位选手提前锁定四强席位。", sources:["赛事官网","ESPN"]}
+      {layer:"scan", kind:"candidate", title:"国内 · 候补 · 待核", coverage:{top:10,target:10,candidates:2}, items:[
+        {id:"cn-c1", text:"某县城公交线路调整，首末班时间有变，另一家媒体尚未跟进。", sources:["当地融媒体"], independent_count:1, flag:"单源待核"},
+        {id:"cn-c2", text:"一场地方赛事延期，主办方称因场地原因，暂无第二家确认。", sources:["赛事公众号"], independent_count:1, flag:"单源待核"}
+      ]},
+      {layer:"scan", kind:"brief", title:"国外 · TOP 10", coverage:{top:10,target:10,candidates:2}, items:[
+        {id:"intl1", text:"欧盟公布新一轮海上风电招标计划，目标装机容量较上一轮提高约 30%。", sources:["欧盟机构","Reuters"], independent_count:2},
+        {id:"intl2", text:"日本东北部海域发生 5.4 级地震，当地铁路一度停运，未接到重大伤亡报告。", sources:["JMA","BBC World"], independent_count:2, divergence:"归因冲突：各方说法不一。"},
+        {id:"intl3", text:"巴西雨林监测机构发布年度数据，森林覆盖率下降速度较前一年放缓。", sources:["INPE","The Guardian"], independent_count:2, divergence:"口径冲突：两家对统计口径的说法不一。"},
+        {id:"intl4", text:"国际空间站完成一次电池更换作业，由两名宇航员用时约 6 小时。", sources:["NASA","AP News"], independent_count:2},
+        {id:"intl5", text:"某国央行维持基准利率不变，声明强调通胀回落仍需观察。", sources:["央行公告","France 24"], independent_count:2},
+        {id:"intl6", text:"全球航班数据显示，本年度国际航线恢复至疫情前约 92%。", sources:["行业数据商","Al Jazeera"], independent_count:2},
+        {id:"intl7", text:"一项跨国海洋保护协定新增 6 个签署方，覆盖海域面积扩大。", sources:["联合国新闻","DW"], independent_count:2},
+        {id:"intl8", text:"某国际电影节公布入围名单，来自 40 个国家的影片入选主竞赛单元。", sources:["电影节官网","AP News"], independent_count:2},
+        {id:"intl9", text:"非洲东部一国启动数字身份证试点，首批覆盖三个行政区。", sources:["当地媒体","Al Jazeera"], independent_count:2},
+        {id:"intl10", text:"网球年终总决赛小组赛结束，两位选手提前锁定四强席位。", sources:["赛事官网","ESPN"], independent_count:2}
+      ]},
+      {layer:"scan", kind:"candidate", title:"国外 · 候补 · 待核", coverage:{top:10,target:10,candidates:2}, items:[
+        {id:"intl-c1", text:"某岛国宣布增设一处气象观测站，仅见官方通报。", sources:["当地气象机构"], independent_count:1, flag:"单源待核"},
+        {id:"intl-c2", text:"一家区域航空公司恢复两条支线，暂无第二家报道。", sources:["航司公告"], independent_count:1, flag:"单源待核"}
       ]}
     ]
   },
@@ -503,7 +511,7 @@ async function setMode(m){
     mockColumns.filter(c=>!realColumns.some(r=>r.id===c.id)).forEach(c=>realColumns.push(c));
     columns=realColumns;
     const ok=(realMeta.sourceHealth||[]).filter(s=>s.status==="ok").length;
-    const bad=(realMeta.sourceHealth||[]).length-ok;
+    const bad=(realMeta.sourceHealth||[]).filter(s=>s.status==="degraded"||s.status==="stale").length;
     const cov=realMeta.coverage||{};
     setStatus("真实数据 · "+realMeta.generatedAt+" · 可用源 "+ok+" / 降级 "+bad+(cov.domestic?" · 独立源覆盖 国内 "+cov.domestic.top+"/10 · 国外 "+(cov.global?cov.global.top:0)+"/10":""));
   }else{

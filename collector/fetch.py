@@ -151,12 +151,38 @@ def conflict_of(items):
     return ""
 
 
+def tokens_of(text):
+    """中文按二元切分 + 英文词 + 数字，作为跨媒体同事件的相似度特征。"""
+    segs = re.findall(r"[\u4e00-\u9fff]+", text)
+    toks = set()
+    for seg in segs:
+        for i in range(len(seg) - 1):
+            toks.add(seg[i:i + 2])
+    toks.update(w.lower() for w in re.findall(r"[A-Za-z]{3,}", text))
+    toks.update(re.findall(r"\d+", text)[:6])
+    return toks
+
+
 def cluster_and_gate(items, limit=10):
-    buckets = {}
+    # 同一事件在不同媒体标题措辞不同，不能只用标题前缀做键；用 token 相似度聚簇。
+    raw_clusters = []
     for it in items:
-        buckets.setdefault(fingerprint(it["text"]), []).append(it)
+        toks = tokens_of(it["text"])
+        best, best_score = None, 0.0
+        for c in raw_clusters:
+            inter = len(toks & c["_tokens"])
+            union = len(toks | c["_tokens"]) or 1
+            score = inter / union
+            if inter >= 3 and score >= 0.25 and score > best_score:
+                best, best_score = c, score
+        if best:
+            best["_members"].append(it)
+            best["_tokens"] |= toks
+        else:
+            raw_clusters.append({"_members": [it], "_tokens": set(toks)})
+    buckets = [c["_members"] for c in raw_clusters]
     clusters = []
-    for members in buckets.values():
+    for members in buckets:
         groups = {m["group"] for m in members}
         independent = len(groups)
         roles = {m["role"] for m in members}
