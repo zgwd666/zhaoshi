@@ -152,11 +152,13 @@ def _base_item(src: dict, title: str, link: str, desc: str, anchor: str,
         "sources": [src["display_name"]],
         "source_meta": [{"name": src["display_name"], "role": src["role"],
                          "group": src["independence_group"], "stale": not fresh,
-                         "dateFlag": date_flag, "anchor": anchor_note}],
+                         "dateFlag": date_flag, "anchor": anchor_note,
+                         "bloc": src.get("bloc", "")}],
         "url": safe_url(link),
         "role": src["role"],
         "group": src["independence_group"],
         "group_name": src.get("group", ""),
+        "bloc": src.get("bloc", ""),
         "stale": not fresh,
         "dateFlag": date_flag,
         "dateAnchor": anchor or find_date(pubdate),
@@ -271,11 +273,17 @@ def cluster_and_gate(items, limit=TOP_N):
         slug = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff\u3040-\u30ff]", "", members[0]["text"])[:18]
         if not slug:  # 空 slug（如纯假名/符号）用稳定哈希兜底，避免重复空 id
             slug = "x" + hashlib.md5(members[0]["text"].encode("utf-8")).hexdigest()[:10]
+        blocs = list(dict.fromkeys(s["bloc"] for s in sources if s.get("bloc")))
+        # 主分类取首发锚点的 bloc，其次取覆盖最广的一类，用于「混排 + 五类标注」。
+        primary_bloc = (next((s["bloc"] for s in sources if s["bloc"] and not s["stale"]), "")
+                        or (blocs[0] if blocs else ""))
         cluster = {
             "id": "d2-" + slug,
             "text": members[0]["text"],
             "sources": [s["name"] for s in sources],
             "url": members[0]["url"],
+            "bloc": primary_bloc,
+            "blocs": blocs,
             "independent_count": len(groups),
             "roles": sorted(roles),
             "divergence": conflict_of(members),
@@ -339,8 +347,8 @@ def validate(obj):
                     assert it.get("independent_count", 0) >= INDEPENDENCE_THRESHOLD, "TOP10 中出现未达门槛的已验证条目"
                     assert it.get("fresh_anchor"), "TOP10 已验证条目缺可定时首发锚点"
     cov = obj.get("coverage") or {}
-    for g in ("domestic", "global"):
-        assert cov.get(g, {}).get("verified", 0) == cov.get(g, {}).get("top", 0), f"{g} coverage Verified 不一致"
+    assert cov.get("verified", 0) == cov.get("top", 0), "coverage verified/top 不一致"
+    assert isinstance(cov.get("blocs", []), list), "coverage 缺 blocs 分类"
     return True
 
 
@@ -426,38 +434,30 @@ def main():
     else:
         ai_blocks.append({"layer": "deep", "kind": "empty", "title": "详细介绍（判断型源不可达，本期空缺）", "items": []})
 
-    domestic_items = [i for i in d2_items if i.get("group_name") == "domestic"]
-    global_items = [i for i in d2_items if i.get("group_name") == "global"]
-    d_top, d_rest, d_ver, d_fill = cluster_and_gate(domestic_items)
-    g_top, g_rest, g_ver, g_fill = cluster_and_gate(global_items)
+    # 国内外混排：不再分组，统一聚簇后出一个 TOP10 + 一个候补区。
+    top_items, rest_items, ver, fill = cluster_and_gate(d2_items)
 
     def brief_block(title, items, kind, coverage):
         return {"layer": "scan", "kind": kind, "title": title, "items": items, "coverage": coverage}
 
-    def cov(group):
-        return {"verified": (d_ver if group == "domestic" else g_ver),
-                "top": (d_ver if group == "domestic" else g_ver),
-                "filled": (d_fill if group == "domestic" else g_fill),
-                "target": TOP_N,
-                "candidates": len(d_rest if group == "domestic" else g_rest),
-                "degradedRoles": sorted({h["role"] for h in health
-                                         if h.get("group") == group and h["status"] == "degraded"})}
-
-    world_coverage = {"domestic": cov("domestic"), "global": cov("global")}
+    world_coverage = {
+        "verified": ver, "top": ver, "filled": fill, "target": TOP_N,
+        "candidates": len(rest_items),
+        "blocs": CONFIG.get("d2Blocs", []),
+        "degradedRoles": sorted({h["role"] for h in health if h["status"] == "degraded"}),
+    }
     world_blocks = [
-        brief_block("国内 · TOP 10", d_top, "brief" if d_top else "empty", world_coverage["domestic"]),
-        brief_block("国内 · 候补 · 待核", d_rest, "candidate" if d_rest else "empty", world_coverage["domestic"]),
-        brief_block("国外 · TOP 10", g_top, "brief" if g_top else "empty", world_coverage["global"]),
-        brief_block("国外 · 候补 · 待核", g_rest, "candidate" if g_rest else "empty", world_coverage["global"]),
+        brief_block("今日天下 · TOP 10", top_items, "brief" if top_items else "empty", world_coverage),
+        brief_block("候补 · 待核", rest_items, "candidate" if rest_items else "empty", world_coverage),
     ]
 
     columns = [
         {"id": "ai", "code": "D1", "name": "AI 趋势", "segment": "now", "enabled": True,
          "criterion": "只想看最新的 AI trends，而不是枯燥的 AI 技术和代码。",
          "sources": "GitHub Trending（雷达）｜Import AI / TLDR AI / One Useful Thing（判断型）", "blocks": ai_blocks},
-        {"id": "world", "code": "D2", "name": "国内外大事", "segment": "now", "enabled": True,
-         "criterion": "国内外各 TOP10 每条须 ≥2 独立源且首发锚点可定时；不足时候补补位并标单源待核。",
-         "sources": "新华社｜中新社｜澎湃｜第一财经｜财新｜界面｜三联｜央视｜国务院公告｜Reuters/AP｜BBC｜Guardian｜Al Jazeera｜France 24｜DW｜联合国/欧盟/NASA", "blocks": world_blocks},
+        {"id": "world", "code": "D2", "name": "天下大事", "segment": "now", "enabled": True,
+         "criterion": "国内外混排一个 TOP10：每条须 ≥2 独立源且首发锚点可定时；不足时候补补位并标单源待核。",
+         "sources": "国内｜外媒国内版｜国际通稿｜官方公告｜其他（按五类标注出处，双维度判独立）", "blocks": world_blocks},
     ] + STATIC_POOLS
 
     ok = sum(1 for h in health if h["status"] == "ok")
@@ -467,9 +467,9 @@ def main():
     out = {
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "mode": "real",
-        "configVersion": "zhaoshi-sources/3",
+        "configVersion": "zhaoshi-sources/4",
         "metricsFields": ["opens", "saves", "lastOpenedAt", "savedAt"],
-        "notes": "D2 已按事件指纹聚类 + 独立源计数 + 可定时首发锚点产出；不足 10 条时候补补位并标单源待核，coverage 仍记真实已验证数。stale 源只作第二独立源，不静默放宽门槛。",
+        "notes": "D2 国内外混排为一个 TOP10，出处按国内/外媒国内版/国际/官方/其他五类标注；按事件指纹聚类 + 独立源双维度计数 + 可定时首发锚点产出。不足 10 条时候补补位并标单源待核，coverage 仍记真实已验证数。stale 源只作第二独立源，不静默放宽门槛。",
         "coverage": world_coverage,
         "sourceHealth": health,
         "columns": columns,
@@ -484,10 +484,10 @@ def main():
         print(f"VALIDATION FAILED: {exc}；保留上一版 real.json")
         raise SystemExit(1)
     if os.environ.get("ZHAOSHI_FINALIZE", "1") == "0":
-        print(f"TMP OK {out['generatedAt']} | sources ok={ok} stale={stale} degraded={degraded} registered={registered} | D1 rank={len(rank)} judgment={len(judgment_items)} | D2 verified {d_ver}/{g_ver} filled {d_fill}/{g_fill} candidates {len(d_rest)}/{len(g_rest)} | 等待 workflow 校验后 mv")
+        print(f"TMP OK {out['generatedAt']} | sources ok={ok} stale={stale} degraded={degraded} registered={registered} | D1 rank={len(rank)} judgment={len(judgment_items)} | D2 verified {ver} filled {fill} candidates {len(rest_items)} | 等待 workflow 校验后 mv")
         return
     os.replace(tmp, ROOT / "data" / "real.json")
-    print(f"OK {out['generatedAt']} | sources ok={ok} stale={stale} degraded={degraded} registered={registered} | D1 rank={len(rank)} judgment={len(judgment_items)} | D2 verified {d_ver}/{g_ver} filled {d_fill}/{g_fill} candidates {len(d_rest)}/{len(g_rest)}")
+    print(f"OK {out['generatedAt']} | sources ok={ok} stale={stale} degraded={degraded} registered={registered} | D1 rank={len(rank)} judgment={len(judgment_items)} | D2 verified {ver} filled {fill} candidates {len(rest_items)}")
 
 
 if __name__ == "__main__":

@@ -56,6 +56,7 @@
     <outline text="D2 · global">
       <outline text="Reuters" type="page" xmlUrl="https://www.reuters.com/world/" role="wire" independence_group="wire" tier="fragile" />
       <outline text="AP News" type="page" xmlUrl="https://apnews.com/" role="wire" independence_group="wire" tier="fragile" />
+      <outline text="Reuters 中文网" type="page" xmlUrl="https://cn.reuters.com/" role="independent" independence_group="wire-cn" tier="fragile" />
       <outline text="BBC World" type="rss" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" role="independent" independence_group="bbc" tier="stable" />
       <outline text="The Guardian" type="rss" xmlUrl="https://www.theguardian.com/world/rss" role="independent" independence_group="guardian" tier="stable" />
       <outline text="Al Jazeera" type="rss" xmlUrl="https://www.aljazeera.com/xml/rss/all.xml" role="independent" independence_group="aljazeera" tier="stable" />

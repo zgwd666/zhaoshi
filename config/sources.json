@@ -1,7 +1,15 @@
 {
-  "project": { "name": "朝拾", "en": "Dawn Gleanings", "code": "zhaoshi" },
+  "project": {
+    "name": "朝拾",
+    "en": "Dawn Gleanings",
+    "code": "zhaoshi"
+  },
   "deployment": {
-    "tiers": ["stable", "fragile", "dead"],
+    "tiers": [
+      "stable",
+      "fragile",
+      "dead"
+    ],
     "emptyRetries": 3,
     "staleDays": 7,
     "freshDays": 7,
@@ -10,77 +18,485 @@
   },
   "groups": [
     {
-      "column": "D1", "role": "radar",
+      "column": "D1",
+      "role": "radar",
       "note": "只进榜单卡与事实锚点，不单独成详细介绍；只保留标题/链接/一句话/热度。",
-      "sources": ["GitHub Trending（自建采集，无官方 API）", "Hacker News frontpage feed", "arXiv cs.AI / cs.CL", "OpenAI 官方博客", "Anthropic 官方博客", "Google DeepMind 博客", "Hugging Face Papers", "Product Hunt"]
+      "sources": [
+        "GitHub Trending（自建采集，无官方 API）",
+        "Hacker News frontpage feed",
+        "arXiv cs.AI / cs.CL",
+        "OpenAI 官方博客",
+        "Anthropic 官方博客",
+        "Google DeepMind 博客",
+        "Hugging Face Papers",
+        "Product Hunt"
+      ]
     },
     {
-      "column": "D1", "role": "judgment",
+      "column": "D1",
+      "role": "judgment",
       "note": "承担 5–8 条详细介绍；每期不少于 4 条，须能回答「影响了谁、改变了什么决策」。",
-      "sources": ["Import AI", "One Useful Thing", "Stratechery", "Platformer", "The Information", "Big Technology", "Benedict Evans", "Exponential View", "The Diff", "AI as Normal Technology", "Transformer", "TLDR AI", "The Rundown AI", "增长黑客 AI 周报", "阮一峰科技爱好者周刊"]
+      "sources": [
+        "Import AI",
+        "One Useful Thing",
+        "Stratechery",
+        "Platformer",
+        "The Information",
+        "Big Technology",
+        "Benedict Evans",
+        "Exponential View",
+        "The Diff",
+        "AI as Normal Technology",
+        "Transformer",
+        "TLDR AI",
+        "The Rundown AI",
+        "增长黑客 AI 周报",
+        "阮一峰科技爱好者周刊"
+      ]
     },
     {
-      "column": "D1", "role": "radar-only",
+      "column": "D1",
+      "role": "radar-only",
       "note": "技术浓度高，只进雷达库。",
-      "sources": ["AlphaSignal", "Ahead of AI", "Interconnects", "Latent Space", "Simon Willison"]
-    },
-    {
-      "column": "D2", "group": "domestic", "note": "国内组：官方锚点 + 不同机构通讯社 + 三家独立源 + 政策原文 + 垂直专题。",
       "sources": [
-        {"id":"xinhua-politics","display_name":"新华社 / 新华网·时政","group":"domestic","role":"anchor","independence_group":"official-cn","url":"http://www.xinhuanet.com/politics/news_politics.xml","type":"rss","tier":"stable","degrade_to":"新华网官网 HTML 摘要","rights_note":"官方公开 RSS，事实锚点；与央视同口径，不计两个独立源"},
-        {"id":"xinhua-world","display_name":"新华社 / 新华网·国际","group":"domestic","role":"anchor","independence_group":"official-cn","url":"http://www.xinhuanet.com/world/news_world.xml","type":"rss","tier":"stable","degrade_to":"新华网官网 HTML 摘要","rights_note":"官方公开 RSS；存档型源需核对 pubDate"},
-        {"id":"cctv","display_name":"央视新闻","group":"domestic","role":"anchor","independence_group":"official-cn","url":"https://news.cctv.com/","type":"page","tier":"fragile","degrade_to":"RSSHub 路由","rights_note":"同口径二次确认，不计独立源"},
-        {"id":"chinanews","display_name":"中国新闻网","group":"domestic","role":"wire","independence_group":"cn-wire","url":"https://www.chinanews.com.cn/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"另一家通讯社，与新华社不同机构但同偏官方口径"},
-        {"id":"thepaper","display_name":"澎湃新闻","group":"domestic","role":"independent","independence_group":"thepaper","url":"https://rsshub.app/thepaper/featured","type":"rss","tier":"fragile","degrade_to":"澎湃官网 HTML 摘要","rights_note":"公共 RSSHub 实例只作临时回退"},
-        {"id":"yicai","display_name":"第一财经","group":"domestic","role":"independent","independence_group":"yicai","url":"https://www.yicai.com/rss/news.xml","type":"rss","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"财经与政策落地视角"},
-        {"id":"caixin","display_name":"财新","group":"domestic","role":"independent","independence_group":"caixin","url":"https://www.caixin.com/","type":"page","tier":"fragile","degrade_to":"官网标题列表","rights_note":"部分付费墙，只取公开标题与摘要，不绕墙"},
-        {"id":"jiemian","display_name":"界面新闻","group":"domestic","role":"independent","independence_group":"jiemian","url":"https://www.jiemian.com/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"社会与民生视角"},
-        {"id":"sanlian","display_name":"三联生活周刊","group":"domestic","role":"independent","independence_group":"sanlian","url":"https://www.lifeweek.com.cn/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"社会与民生视角"},
-        {"id":"gov","display_name":"国务院 / 部委 / 地方官网公告","group":"domestic","role":"official","independence_group":"official-cn","url":"https://www.gov.cn/zhengce/zuixin/","type":"page","tier":"stable","degrade_to":"自建公告页采集","rights_note":"政策、法规、数据类最终出处"},
-        {"id":"vertical-cn","display_name":"中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心","group":"domestic","role":"vertical","independence_group":"vertical-cn","url":"https://www.cma.gov.cn/","type":"page","tier":"stable","degrade_to":"自建公告页采集","rights_note":"垂直专题事实核验锚点"}
+        "AlphaSignal",
+        "Ahead of AI",
+        "Interconnects",
+        "Latent Space",
+        "Simon Willison"
       ]
     },
     {
-      "column": "D2", "group": "global", "note": "国外组：通稿锚点 + 立场不同的独立媒体 + 非盎格鲁视角 + 区域补位 + 官方原文 + 背景雷达。",
+      "column": "D2",
+      "group": "domestic",
+      "note": "国内组（国内/官方/外媒国内版）：官方锚点 + 不同机构通讯社 + 三家独立源 + 政策原文 + 垂直专题。",
       "sources": [
-        {"id":"reuters","display_name":"Reuters","group":"global","role":"wire","independence_group":"wire","url":"https://www.reuters.com/world/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"通稿型；与 AP 可作双通稿校验，但不算两个独立源"},
-        {"id":"ap","display_name":"AP News","group":"global","role":"wire","independence_group":"wire","url":"https://apnews.com/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"通稿型；与 Reuters 同组"},
-        {"id":"bbc","display_name":"BBC World","group":"global","role":"independent","independence_group":"bbc","url":"https://feeds.bbci.co.uk/news/world/rss.xml","type":"rss","tier":"stable","degrade_to":"BBC 官网 HTML 摘要","rights_note":"不与 BBC 各语种站重复计独立源"},
-        {"id":"guardian","display_name":"The Guardian","group":"global","role":"independent","independence_group":"guardian","url":"https://www.theguardian.com/world/rss","type":"rss","tier":"stable","degrade_to":"官网 HTML 摘要","rights_note":"用于标分歧"},
-        {"id":"aljazeera","display_name":"Al Jazeera","group":"global","role":"independent","independence_group":"aljazeera","url":"https://www.aljazeera.com/xml/rss/all.xml","type":"rss","tier":"stable","degrade_to":"官网 HTML 摘要","rights_note":"非盎格鲁视角，中东与非洲议题"},
-        {"id":"france24","display_name":"France 24","group":"global","role":"independent","independence_group":"france24","url":"https://www.france24.com/en/rss","type":"rss","tier":"stable","degrade_to":"官网 HTML 摘要","rights_note":"欧洲视角"},
-        {"id":"dw","display_name":"DW","group":"global","role":"independent","independence_group":"dw","url":"https://rss.dw.com/rdf/rss-en-all","type":"rss","tier":"stable","degrade_to":"官网 HTML 摘要","rights_note":"欧洲视角"},
-        {"id":"kyodo","display_name":"共同社","group":"global","role":"wire","independence_group":"asia-wire","url":"https://www.kyodonews.net/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"亚洲区域补位"},
-        {"id":"jiji","display_name":"时事通信社","group":"global","role":"wire","independence_group":"asia-wire","url":"https://www.jiji.com/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"亚洲区域补位"},
-        {"id":"yna","display_name":"韩联社","group":"global","role":"wire","independence_group":"asia-wire","url":"https://en.yna.co.kr/","type":"page","tier":"fragile","degrade_to":"官网 HTML 摘要","rights_note":"亚洲区域补位"},
-        {"id":"nyt","display_name":"NYT","group":"global","role":"background","independence_group":"nyt","url":"https://rss.nytimes.com/services/xml/rss/nyt/World.xml","type":"rss","tier":"fragile","degrade_to":"官网标题列表","rights_note":"付费墙，只作背景与分歧对照，不作快讯主源"},
-        {"id":"wp","display_name":"Washington Post","group":"global","role":"background","independence_group":"wp","url":"https://feeds.washingtonpost.com/rss/world","type":"rss","tier":"fragile","degrade_to":"官网标题列表","rights_note":"付费墙，只作背景"},
-        {"id":"wsj","display_name":"WSJ","group":"global","role":"background","independence_group":"wsj","url":"https://feeds.a.dj.com/rss/RSSWorldNews.xml","type":"rss","tier":"fragile","degrade_to":"官网标题列表","rights_note":"付费墙，只作背景"},
-        {"id":"un","display_name":"联合国新闻","group":"global","role":"official","independence_group":"official-global","url":"https://news.un.org/feed/subscribe/en/news/all/rss.xml","type":"rss","tier":"stable","degrade_to":"官网公告页","rights_note":"官方原始源"},
-        {"id":"eu","display_name":"欧盟机构","group":"global","role":"official","independence_group":"official-global","url":"https://ec.europa.eu/commission/presscorner/api/rss?language=en","type":"rss","tier":"stable","degrade_to":"官网公告页","rights_note":"官方原始源"},
-        {"id":"nasa","display_name":"NASA","group":"global","role":"official","independence_group":"official-global","url":"https://www.nasa.gov/rss/dyn/breaking_news.rss","type":"rss","tier":"stable","degrade_to":"官网公告页","rights_note":"官方原始源"},
-        {"id":"gdelt","display_name":"GDELT 2.0","group":"global","role":"background","independence_group":"radar","url":"https://api.gdeltproject.org/api/v2/doc/doc","type":"api","tier":"stable","degrade_to":"不降级，仅作雷达","rights_note":"只给标题与元数据，绝不直接产出简讯"}
+        {
+          "id": "xinhua-politics",
+          "display_name": "新华社 / 新华网·时政",
+          "group": "domestic",
+          "role": "anchor",
+          "independence_group": "official-cn",
+          "url": "http://www.xinhuanet.com/politics/news_politics.xml",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "新华网官网 HTML 摘要",
+          "rights_note": "官方公开 RSS，事实锚点；与央视同口径，不计两个独立源",
+          "bloc": "官方"
+        },
+        {
+          "id": "xinhua-world",
+          "display_name": "新华社 / 新华网·国际",
+          "group": "domestic",
+          "role": "anchor",
+          "independence_group": "official-cn",
+          "url": "http://www.xinhuanet.com/world/news_world.xml",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "新华网官网 HTML 摘要",
+          "rights_note": "官方公开 RSS；存档型源需核对 pubDate",
+          "bloc": "官方"
+        },
+        {
+          "id": "cctv",
+          "display_name": "央视新闻",
+          "group": "domestic",
+          "role": "anchor",
+          "independence_group": "official-cn",
+          "url": "https://news.cctv.com/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "RSSHub 路由",
+          "rights_note": "同口径二次确认，不计独立源",
+          "bloc": "官方"
+        },
+        {
+          "id": "chinanews",
+          "display_name": "中国新闻网",
+          "group": "domestic",
+          "role": "wire",
+          "independence_group": "cn-wire",
+          "url": "https://www.chinanews.com.cn/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "另一家通讯社，与新华社不同机构但同偏官方口径",
+          "bloc": "官方"
+        },
+        {
+          "id": "thepaper",
+          "display_name": "澎湃新闻",
+          "group": "domestic",
+          "role": "independent",
+          "independence_group": "thepaper",
+          "url": "https://rsshub.app/thepaper/featured",
+          "type": "rss",
+          "tier": "fragile",
+          "degrade_to": "澎湃官网 HTML 摘要",
+          "rights_note": "公共 RSSHub 实例只作临时回退",
+          "bloc": "国内"
+        },
+        {
+          "id": "yicai",
+          "display_name": "第一财经",
+          "group": "domestic",
+          "role": "independent",
+          "independence_group": "yicai",
+          "url": "https://www.yicai.com/rss/news.xml",
+          "type": "rss",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "财经与政策落地视角",
+          "bloc": "国内"
+        },
+        {
+          "id": "caixin",
+          "display_name": "财新",
+          "group": "domestic",
+          "role": "independent",
+          "independence_group": "caixin",
+          "url": "https://www.caixin.com/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网标题列表",
+          "rights_note": "部分付费墙，只取公开标题与摘要，不绕墙",
+          "bloc": "国内"
+        },
+        {
+          "id": "jiemian",
+          "display_name": "界面新闻",
+          "group": "domestic",
+          "role": "independent",
+          "independence_group": "jiemian",
+          "url": "https://www.jiemian.com/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "社会与民生视角",
+          "bloc": "国内"
+        },
+        {
+          "id": "sanlian",
+          "display_name": "三联生活周刊",
+          "group": "domestic",
+          "role": "independent",
+          "independence_group": "sanlian",
+          "url": "https://www.lifeweek.com.cn/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "社会与民生视角",
+          "bloc": "国内"
+        },
+        {
+          "id": "gov",
+          "display_name": "国务院 / 部委 / 地方官网公告",
+          "group": "domestic",
+          "role": "official",
+          "independence_group": "official-cn",
+          "url": "https://www.gov.cn/zhengce/zuixin/",
+          "type": "page",
+          "tier": "stable",
+          "degrade_to": "自建公告页采集",
+          "rights_note": "政策、法规、数据类最终出处",
+          "bloc": "官方"
+        },
+        {
+          "id": "vertical-cn",
+          "display_name": "中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心",
+          "group": "domestic",
+          "role": "vertical",
+          "independence_group": "vertical-cn",
+          "url": "https://www.cma.gov.cn/",
+          "type": "page",
+          "tier": "stable",
+          "degrade_to": "自建公告页采集",
+          "rights_note": "垂直专题事实核验锚点",
+          "bloc": "官方"
+        }
       ]
     },
     {
-      "column": "D3", "role": "static",
+      "column": "D2",
+      "group": "global",
+      "note": "国外组（国际通稿/官方/其他）：通稿锚点 + 立场不同的独立媒体 + 非盎格鲁视角 + 区域补位 + 官方原文 + 背景雷达。",
+      "sources": [
+        {
+          "id": "reuters",
+          "display_name": "Reuters",
+          "group": "global",
+          "role": "wire",
+          "independence_group": "wire",
+          "url": "https://www.reuters.com/world/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "通稿型；与 AP 可作双通稿校验，但不算两个独立源",
+          "bloc": "国际"
+        },
+        {
+          "id": "ap",
+          "display_name": "AP News",
+          "group": "global",
+          "role": "wire",
+          "independence_group": "wire",
+          "url": "https://apnews.com/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "通稿型；与 Reuters 同组",
+          "bloc": "国际"
+        },
+        {
+          "id": "reuters-cn",
+          "display_name": "Reuters 中文网",
+          "group": "global",
+          "role": "independent",
+          "independence_group": "wire-cn",
+          "url": "https://cn.reuters.com/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "Reuters 官网 HTML 摘要",
+          "rights_note": "外媒国内版；与 Reuters 英文同机构，作中文视角补充不另计独立源",
+          "bloc": "外媒国内版"
+        },
+        {
+          "id": "bbc",
+          "display_name": "BBC World",
+          "group": "global",
+          "role": "independent",
+          "independence_group": "bbc",
+          "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "BBC 官网 HTML 摘要",
+          "rights_note": "不与 BBC 各语种站重复计独立源",
+          "bloc": "国际"
+        },
+        {
+          "id": "guardian",
+          "display_name": "The Guardian",
+          "group": "global",
+          "role": "independent",
+          "independence_group": "guardian",
+          "url": "https://www.theguardian.com/world/rss",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "用于标分歧",
+          "bloc": "国际"
+        },
+        {
+          "id": "aljazeera",
+          "display_name": "Al Jazeera",
+          "group": "global",
+          "role": "independent",
+          "independence_group": "aljazeera",
+          "url": "https://www.aljazeera.com/xml/rss/all.xml",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "非盎格鲁视角，中东与非洲议题",
+          "bloc": "国际"
+        },
+        {
+          "id": "france24",
+          "display_name": "France 24",
+          "group": "global",
+          "role": "independent",
+          "independence_group": "france24",
+          "url": "https://www.france24.com/en/rss",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "欧洲视角",
+          "bloc": "国际"
+        },
+        {
+          "id": "dw",
+          "display_name": "DW",
+          "group": "global",
+          "role": "independent",
+          "independence_group": "dw",
+          "url": "https://rss.dw.com/rdf/rss-en-all",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "欧洲视角",
+          "bloc": "国际"
+        },
+        {
+          "id": "kyodo",
+          "display_name": "共同社",
+          "group": "global",
+          "role": "wire",
+          "independence_group": "asia-wire",
+          "url": "https://www.kyodonews.net/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "亚洲区域补位",
+          "bloc": "国际"
+        },
+        {
+          "id": "jiji",
+          "display_name": "时事通信社",
+          "group": "global",
+          "role": "wire",
+          "independence_group": "asia-wire",
+          "url": "https://www.jiji.com/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "亚洲区域补位",
+          "bloc": "国际"
+        },
+        {
+          "id": "yna",
+          "display_name": "韩联社",
+          "group": "global",
+          "role": "wire",
+          "independence_group": "asia-wire",
+          "url": "https://en.yna.co.kr/",
+          "type": "page",
+          "tier": "fragile",
+          "degrade_to": "官网 HTML 摘要",
+          "rights_note": "亚洲区域补位",
+          "bloc": "国际"
+        },
+        {
+          "id": "nyt",
+          "display_name": "NYT",
+          "group": "global",
+          "role": "background",
+          "independence_group": "nyt",
+          "url": "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+          "type": "rss",
+          "tier": "fragile",
+          "degrade_to": "官网标题列表",
+          "rights_note": "付费墙，只作背景与分歧对照，不作快讯主源",
+          "bloc": "其他"
+        },
+        {
+          "id": "wp",
+          "display_name": "Washington Post",
+          "group": "global",
+          "role": "background",
+          "independence_group": "wp",
+          "url": "https://feeds.washingtonpost.com/rss/world",
+          "type": "rss",
+          "tier": "fragile",
+          "degrade_to": "官网标题列表",
+          "rights_note": "付费墙，只作背景",
+          "bloc": "其他"
+        },
+        {
+          "id": "wsj",
+          "display_name": "WSJ",
+          "group": "global",
+          "role": "background",
+          "independence_group": "wsj",
+          "url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml",
+          "type": "rss",
+          "tier": "fragile",
+          "degrade_to": "官网标题列表",
+          "rights_note": "付费墙，只作背景",
+          "bloc": "其他"
+        },
+        {
+          "id": "un",
+          "display_name": "联合国新闻",
+          "group": "global",
+          "role": "official",
+          "independence_group": "official-global",
+          "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "官网公告页",
+          "rights_note": "官方原始源",
+          "bloc": "官方"
+        },
+        {
+          "id": "eu",
+          "display_name": "欧盟机构",
+          "group": "global",
+          "role": "official",
+          "independence_group": "official-global",
+          "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=en",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "官网公告页",
+          "rights_note": "官方原始源",
+          "bloc": "官方"
+        },
+        {
+          "id": "nasa",
+          "display_name": "NASA",
+          "group": "global",
+          "role": "official",
+          "independence_group": "official-global",
+          "url": "https://www.nasa.gov/rss/dyn/breaking_news.rss",
+          "type": "rss",
+          "tier": "stable",
+          "degrade_to": "官网公告页",
+          "rights_note": "官方原始源",
+          "bloc": "官方"
+        },
+        {
+          "id": "gdelt",
+          "display_name": "GDELT 2.0",
+          "group": "global",
+          "role": "background",
+          "independence_group": "radar",
+          "url": "https://api.gdeltproject.org/api/v2/doc/doc",
+          "type": "api",
+          "tier": "stable",
+          "degrade_to": "不降级，仅作雷达",
+          "rights_note": "只给标题与元数据，绝不直接产出简讯",
+          "bloc": "其他"
+        }
+      ]
+    },
+    {
+      "column": "D3",
+      "role": "static",
       "note": "按篇目+段落轮播，同一段一年内不重复，连续两条尽量不同语区；中译自行校订。",
-      "sources": ["中国哲学书电子化计划 CText", "识典古籍", "中华书局点校本"]
+      "sources": [
+        "中国哲学书电子化计划 CText",
+        "识典古籍",
+        "中华书局点校本"
+      ]
     },
     {
-      "column": "D3", "role": "external-pack",
+      "column": "D3",
+      "role": "external-pack",
       "note": "可选扩容；影印回查。",
-      "sources": ["Perseus Digital Library", "MIT Internet Classics Archive", "Fordham Internet History Sourcebooks", "Avalon Project", "Gallica / Europeana / Internet Archive / LoC"]
+      "sources": [
+        "Perseus Digital Library",
+        "MIT Internet Classics Archive",
+        "Fordham Internet History Sourcebooks",
+        "Avalon Project",
+        "Gallica / Europeana / Internet Archive / LoC"
+      ]
     },
     {
-      "column": "D5", "role": "static",
+      "column": "D5",
+      "role": "static",
       "note": "去重键 = 标准化概念名；池容量 ≥120，每日 2–3 条尽量跨学科，同概念隔 3–8 周换角度重现。",
-      "sources": ["Stanford Encyclopedia of Philosophy", "维基百科中英", "中国大百科全书网络版"]
+      "sources": [
+        "Stanford Encyclopedia of Philosophy",
+        "维基百科中英",
+        "中国大百科全书网络版"
+      ]
     },
     {
-      "column": "D4", "role": "static",
+      "column": "D4",
+      "role": "static",
       "note": "三条闸口：明确出处、不依赖发布日期、读完能说出「原以为是 X，现在知道是 Y」。",
-      "sources": ["自建经典书单表", "上海书评 / 纽约书评类长评源"]
+      "sources": [
+        "自建经典书单表",
+        "上海书评 / 纽约书评类长评源"
+      ]
     }
   ],
   "dedup": {
@@ -88,16 +504,34 @@
     "D5": "标准化后的概念名（不是 URL）"
   },
   "independence": {
-    "notIndependent": ["新华社与央视", "人民日报与环球时报", "新华社与参考消息", "BBC 与各语种站", "聚合/转载/据某某报道二次搬运/早报号（只作线索）"],
+    "notIndependent": [
+      "新华社与央视",
+      "人民日报与环球时报",
+      "新华社与参考消息",
+      "BBC 与各语种站",
+      "聚合/转载/据某某报道二次搬运/早报号（只作线索）"
+    ],
     "wirePair": "Reuters 与 AP 同为通稿型但不同机构，可作双通稿校验，只计 1 个独立源组",
     "threshold": 2
   },
-  "conflictTypes": ["事实冲突：并列两家数据 + 时间", "归因冲突：各方说法不一", "口径冲突：两家对统计口径的说法不一"],
+  "conflictTypes": [
+    "事实冲突：并列两家数据 + 时间",
+    "归因冲突：各方说法不一",
+    "口径冲突：两家对统计口径的说法不一"
+  ],
   "retired": [
     "Bing Search / News Search API（2025-08-11 退役）",
     "微信公众号批量订阅接口（不存在通用接口）",
     "商业搜索 API 与公众号批量采集（不得作承重源）",
     "GDELT / Media Cloud（只给元数据与热度线索，不直接产出简讯）"
   ],
-  "personalUse": "只存标题、链接、摘要与合理长度摘录；不存全文、不二次分发、不绕付费墙；需 Cookie 的路由只用自己账号且只在自建实例；采集间隔 ≥ 1–2 秒/请求。"
+  "personalUse": "只存标题、链接、摘要与合理长度摘录；不存全文、不二次分发、不绕付费墙；需 Cookie 的路由只用自己账号且只在自建实例；采集间隔 ≥ 1–2 秒/请求。",
+  "d2Blocs": [
+    "国内",
+    "外媒国内版",
+    "国际",
+    "官方",
+    "其他"
+  ],
+  "d2Layout": "国内外混排一个 TOP10；出处按五类 bloc 标注，独立源按所有权+采编权双维度计数，≥2 独立源且有可定时首发锚点才进 TOP10。"
 }

@@ -28,45 +28,6 @@
     ]
   },
   {
-    "id": "concept",
-    "code": "D5",
-    "name": "知识边界拓展",
-    "segment": "ever",
-    "enabled": true,
-    "criterion": "低相关但高密度，跨学科；排除「最新研究」「榜单」「10 个你必须知道」。",
-    "sources": "Stanford Encyclopedia of Philosophy｜维基百科中英｜中国大百科全书网络版",
-    "blocks": [
-      {
-        "layer": "deep",
-        "kind": "concept",
-        "title": "今日二至三条（静态概念池）",
-        "items": [
-          {
-            "id": "cx1",
-            "name": "响度战争",
-            "en": "Loudness War",
-            "text": "把整张录音推到接近满刻度，峰值没变，动态却被压平——「更响」常常等于「更平」。",
-            "url": "https://plato.stanford.edu/"
-          },
-          {
-            "id": "cx2",
-            "name": "巴纳姆效应",
-            "en": "Barnum Effect",
-            "text": "足够模糊的描述，加上一句「这说的就是你」，会让几乎所有人认领同一段性格。",
-            "url": "https://zh.wikipedia.org/wiki/巴纳姆效应"
-          },
-          {
-            "id": "cx3",
-            "name": "双语体",
-            "en": "Diglossia",
-            "text": "同一种语言里，书面体和口语体各管各的场合；使用者从小就知道见谁说哪一套。",
-            "url": "https://zh.wikipedia.org/wiki/双语体"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "deepread",
     "code": "D4",
     "name": "今日深读",
@@ -90,6 +51,48 @@
               "卡尼曼把这种机制叫「锚定与调整」：你从一个起点出发做调整，而调整往往不够。起点不需要合理，也不需要被记住，它只需要先出现。这解释了为什么先看到的报价会定义后面所有讨论的范围，也解释了为什么「别想那个数字」反而没什么用——抑制一个念头和用它做锚，走的是两条不同的路。",
               "真正有用的不是记住「有锚定这回事」，而是认出自己的调整停在半路：当你觉得「我是在独立判断」的时候，回想一下第一个进到脑子里的数是从哪来的。这一章没有给方法，它给的是一个更不舒服的提醒——系统 1 先落笔，系统 2 只负责微调，而且微调得很少。"
             ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "concept",
+    "code": "D5",
+    "name": "知识边界拓展",
+    "segment": "ever",
+    "enabled": true,
+    "criterion": "低相关但高密度，跨学科；排除「最新研究」「榜单」「10 个你必须知道」。",
+    "sources": "Stanford Encyclopedia of Philosophy｜维基百科中英｜中国大百科全书网络版",
+    "blocks": [
+      {
+        "layer": "deep",
+        "kind": "concept",
+        "title": "今日二至三条（静态概念池）",
+        "items": [
+          {
+            "id": "cx1",
+            "name": "响度战争",
+            "en": "Loudness War",
+            "text": "把整张录音推到接近满刻度，峰值没变，动态却被压平——「更响」常常等于「更平」。",
+            "url": "https://en.wikipedia.org/wiki/Loudness_war",
+            "altUrl": "https://zh.wikipedia.org/wiki/响度战争"
+          },
+          {
+            "id": "cx2",
+            "name": "巴纳姆效应",
+            "en": "Barnum Effect",
+            "text": "足够模糊的描述，加上一句「这说的就是你」，会让几乎所有人认领同一段性格。",
+            "url": "https://en.wikipedia.org/wiki/Barnum_effect",
+            "altUrl": "https://zh.wikipedia.org/wiki/巴纳姆效应"
+          },
+          {
+            "id": "cx3",
+            "name": "双语体",
+            "en": "Diglossia",
+            "text": "同一种语言里，书面体和口语体各管各的场合；使用者从小就知道见谁说哪一套。",
+            "url": "https://en.wikipedia.org/wiki/Diglossia",
+            "altUrl": "https://zh.wikipedia.org/wiki/双语体"
           }
         ]
       }
