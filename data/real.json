@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22 08:20",
+  "generatedAt": "2026-12-22 08:23",
   "mode": "real",
   "configVersion": "zhaoshi-sources/2",
   "metricsFields": [
@@ -19,13 +19,10 @@
       ]
     },
     "global": {
-      "top": 0,
+      "top": 3,
       "target": 10,
       "candidates": 10,
-      "degradedRoles": [
-        "background",
-        "official"
-      ]
+      "degradedRoles": []
     }
   },
   "sourceHealth": [
@@ -176,10 +173,10 @@
       "role": "background",
       "independence_group": "wp",
       "tier": "fragile",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "The read operation timed out",
-      "degrade_to": "官网标题列表"
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网标题列表",
+      "rights_note": "付费墙，只作背景"
     },
     {
       "id": "wsj",
@@ -202,10 +199,10 @@
       "role": "official",
       "independence_group": "official-global",
       "tier": "stable",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "not well-formed (invalid token): line 1, column 0",
-      "degrade_to": "官网公告页"
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网公告页",
+      "rights_note": "官方原始源"
     },
     {
       "id": "eu",
@@ -408,9 +405,8 @@
       "column": "D1",
       "role": "judgment",
       "tier": "fragile",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "HTTP Error 403: Forbidden"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "id": "tldrai",
@@ -520,6 +516,30 @@
           "collapsed": true,
           "items": [
             {
+              "id": "importai-ImportAI484Sem",
+              "title": "Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI",
+              "source": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI。Who decides about the moon?"
+            },
+            {
+              "id": "importai-ImportAI483Goo",
+              "title": "Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method",
+              "source": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-483-googles-self-healing",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Import AI 483: Google's self-healing datacenter; autonomous electrical engineering; AI and the scientific method。What else reaches back in time besides AI?"
+            },
+            {
+              "id": "importai-ImportAI482Hua",
+              "title": "Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab's AI science benchmark",
+              "source": "Import AI",
+              "url": "https://importai.substack.com/p/import-ai-482-huawei-kernel-benchmarks",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Import AI 482: Huawei kernel benchmarks; airborne drone detection; and a national lab's AI science benchmark。Could the scientific method be emergent?"
+            },
+            {
               "id": "tldrai-Claudeblocksre",
               "title": "Claude blocks research 🛑, OpenAI experimental models 🤖, building hardware in Shenzhen 🛠️",
               "source": "TLDR AI",
@@ -558,14 +578,6 @@
               "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
               "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
               "context": "The Organizational AI Gap。Single-player AIs in a multiplayer world"
-            },
-            {
-              "id": "oneusefulthing-Fable52andJagg",
-              "title": "Fable 5.2 and Jagged AGI",
-              "source": "One Useful Thing",
-              "url": "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi",
-              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
-              "context": "Fable 5.2 and Jagged AGI。General, often expert, and sometimes jagged"
             }
           ]
         }
@@ -752,17 +764,62 @@
         },
         {
           "layer": "scan",
-          "kind": "empty",
+          "kind": "brief",
           "title": "国外 · TOP 10",
-          "items": [],
+          "items": [
+            {
+              "id": "d2-SecurityCouncilpic",
+              "text": "Security Council picks top official Pollard as interim UN chief。The United Nations Security Council voted Monday to name Catherine Pollard, a top UN official, as the world body's interim leader after the Council wa",
+              "sources": [
+                "France 24",
+                "NYT"
+              ],
+              "url": "https://www.france24.com/en/video/20261221-security-council-picks-top-official-pollard-as-interim-un-chief",
+              "independent_count": 2,
+              "roles": [
+                "background",
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "日期待核"
+            },
+            {
+              "id": "d2-UNagreestotemporar",
+              "text": "U.N. agrees to temporarily appoint Guyana’s Catherine Pollard as ‘caretaker’ chief。The Security Council named a temporary secretary general after its unprecedented failure to agree on who should next get the job.",
+              "sources": [
+                "联合国新闻",
+                "Washington Post"
+              ],
+              "url": "https://www.washingtonpost.com/world/2026/12/21/un-agrees-temporarily-appoint-guyanas-catherine-powell-caretaker-chief/",
+              "independent_count": 2,
+              "roles": [
+                "background",
+                "official"
+              ],
+              "divergence": "",
+              "flag": "日期待核"
+            },
+            {
+              "id": "d2-Chinaconfirmsfirst",
+              "text": "China confirms first Mers virus cases since 2015, including one death。Virus infected three people over 50 with underlying medical conditions in Urumqi, the WHO saysChina has confirmed three cases of Middle East respirato",
+              "sources": [
+                "The Guardian",
+                "Al Jazeera"
+              ],
+              "url": "https://www.theguardian.com/world/2026/dec/21/china-confirms-mers-virus-cases-one-death",
+              "independent_count": 2,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "日期待核"
+            }
+          ],
           "coverage": {
-            "top": 0,
+            "top": 3,
             "target": 10,
             "candidates": 10,
-            "degradedRoles": [
-              "background",
-              "official"
-            ]
+            "degradedRoles": []
           }
         },
         {
@@ -912,13 +969,10 @@
             }
           ],
           "coverage": {
-            "top": 0,
+            "top": 3,
             "target": 10,
             "candidates": 10,
-            "degradedRoles": [
-              "background",
-              "official"
-            ]
+            "degradedRoles": []
           }
         }
       ]
