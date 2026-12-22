@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22 16:13",
+  "generatedAt": "2026-12-22 08:15",
   "mode": "real",
   "configVersion": "zhaoshi-sources/2",
   "metricsFields": [
@@ -24,7 +24,6 @@
       "candidates": 10,
       "degradedRoles": [
         "background",
-        "independent",
         "official"
       ]
     }
@@ -75,7 +74,7 @@
       "tier": "fragile",
       "status": "degraded",
       "attempts": 3,
-      "lastError": "The read operation timed out",
+      "lastError": "HTTP Error 403: Forbidden",
       "degrade_to": "澎湃官网 HTML 摘要"
     },
     {
@@ -99,10 +98,10 @@
       "role": "independent",
       "independence_group": "bbc",
       "tier": "stable",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "The read operation timed out",
-      "degrade_to": "BBC 官网 HTML 摘要"
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "BBC 官网 HTML 摘要",
+      "rights_note": "不与 BBC 各语种站重复计独立源"
     },
     {
       "id": "guardian",
@@ -112,10 +111,10 @@
       "role": "independent",
       "independence_group": "guardian",
       "tier": "stable",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "The read operation timed out",
-      "degrade_to": "官网 HTML 摘要"
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网 HTML 摘要",
+      "rights_note": "用于标分歧"
     },
     {
       "id": "aljazeera",
@@ -125,10 +124,10 @@
       "role": "independent",
       "independence_group": "aljazeera",
       "tier": "stable",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "The read operation timed out",
-      "degrade_to": "官网 HTML 摘要"
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网 HTML 摘要",
+      "rights_note": "非盎格鲁视角，中东与非洲议题"
     },
     {
       "id": "france24",
@@ -151,10 +150,10 @@
       "role": "independent",
       "independence_group": "dw",
       "tier": "stable",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "The read operation timed out",
-      "degrade_to": "官网 HTML 摘要"
+      "status": "ok",
+      "attempts": 1,
+      "degrade_to": "官网 HTML 摘要",
+      "rights_note": "欧洲视角"
     },
     {
       "id": "nyt",
@@ -164,10 +163,10 @@
       "role": "background",
       "independence_group": "nyt",
       "tier": "fragile",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "The read operation timed out",
-      "degrade_to": "官网标题列表"
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网标题列表",
+      "rights_note": "付费墙，只作背景与分歧对照，不作快讯主源"
     },
     {
       "id": "wp",
@@ -205,7 +204,7 @@
       "tier": "stable",
       "status": "degraded",
       "attempts": 3,
-      "lastError": "The read operation timed out",
+      "lastError": "not well-formed (invalid token): line 1, column 0",
       "degrade_to": "官网公告页"
     },
     {
@@ -411,7 +410,7 @@
       "tier": "fragile",
       "status": "degraded",
       "attempts": 3,
-      "lastError": "HTTP Error 502: Bad Gateway"
+      "lastError": "HTTP Error 403: Forbidden"
     },
     {
       "id": "tldrai",
@@ -419,9 +418,8 @@
       "column": "D1",
       "role": "judgment",
       "tier": "fragile",
-      "status": "degraded",
-      "attempts": 3,
-      "lastError": "The read operation timed out"
+      "status": "ok",
+      "attempts": 1
     },
     {
       "id": "oneusefulthing",
@@ -521,6 +519,30 @@
           "title": "详细介绍（判断型源）",
           "collapsed": true,
           "items": [
+            {
+              "id": "tldrai-Claudeblocksre",
+              "title": "Claude blocks research 🛑, OpenAI experimental models 🤖, building hardware in Shenzhen 🛠️",
+              "source": "TLDR AI",
+              "url": "https://tldr.tech/tech/2026-12-21",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Claude blocks research 🛑, OpenAI experimental models 🤖, building hardware in Shenzhen 🛠️"
+            },
+            {
+              "id": "tldrai-Nvidiarevshare",
+              "title": "Nvidia rev share 💰, NYC vs Amazon 🚚, reinventing SWEs 🧑‍💻",
+              "source": "TLDR AI",
+              "url": "https://tldr.tech/tech/2026-12-18",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Nvidia rev share 💰, NYC vs Amazon 🚚, reinventing SWEs 🧑‍💻"
+            },
+            {
+              "id": "tldrai-Anthropichardw",
+              "title": "Anthropic hardware standard 🤖, Uber credit card 💳, LLM lossless compression 👨‍💻",
+              "source": "TLDR AI",
+              "url": "https://tldr.tech/tech/2026-12-17",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Anthropic hardware standard 🤖, Uber credit card 💳, LLM lossless compression 👨‍💻"
+            },
             {
               "id": "oneusefulthing-MachinesIBuilt",
               "title": "Machines I Built in My Sleep",
@@ -739,7 +761,6 @@
             "candidates": 10,
             "degradedRoles": [
               "background",
-              "independent",
               "official"
             ]
           }
@@ -778,12 +799,82 @@
               "flag": "单源待核"
             },
             {
+              "id": "d2-AngloAmericanmines",
+              "text": "Anglo American mine’s toxic spill into Chilean river creates environmental crisis。Miner says it has halted discharges it blamed on Andes snowmelt and is working to stop more spillage, while president demands ‘exemplary sanctions’The",
+              "sources": [
+                "The Guardian"
+              ],
+              "url": "https://www.theguardian.com/world/2026/dec/21/anglo-american-copper-mine-mapocho-river-chile",
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-AreIsraelsfarright",
+              "text": "Are Israel’s far-right media outlets and Nation State Law under attack?。PM Eisenkot denies plans to repeal the law or shut down far-right media outlets following accusations by Netanyahu.",
+              "sources": [
+                "Al Jazeera"
+              ],
+              "url": "https://www.aljazeera.com/news/2026/12/22/are-israels-far-right-media-outlets-and-nation-state-law-under-attack?traffic_source=rss",
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
               "id": "d2-Argentinecourttoru",
               "text": "Argentine court to rule if Maradona killed by negligent doctors。The high-intensity six-month trial of Diego Maradona's medical team will come to a climax in Buenos Aires Tuesday as judges rule whether the three doc",
               "sources": [
                 "France 24"
               ],
               "url": "https://www.france24.com/en/americas/20261222-argentine-court-to-rule-if-maradona-killed-by-negligent-doctors",
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-AstheAfDenterspowe",
+              "text": "As the AfD enters power, some in eastern Germany organise to resist。After a far-right triumph in east Germany, local politicians and activists resist by building on community engagement.",
+              "sources": [
+                "Al Jazeera"
+              ],
+              "url": "https://www.aljazeera.com/news/2026/12/22/as-the-afd-enters-power-some-in-eastern-germany-organise-to-resist?traffic_source=rss",
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Atleast12deadinEcu",
+              "text": "At least 12 dead in Ecuador after catastrophic rains fuelled by El Niño。Coastal town of San Vicente and other regions hit by continuous downpours and flash flooding that have destroyed communitiesRescuers are searching for",
+              "sources": [
+                "The Guardian"
+              ],
+              "url": "https://www.theguardian.com/world/2026/dec/19/many-dead-ecuador-catastrophic-rains-el-nino",
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Australiasspyagenc",
+              "text": "Australia’s spy agency blames ‘opportunistic’ criminals for cyberattacks。Prime Minister Anthony Albanese vows to protect consumers and businesses, keep supply chains running.",
+              "sources": [
+                "Al Jazeera"
+              ],
+              "url": "https://www.aljazeera.com/news/2026/12/22/australias-spy-agency-blames-opportunistic-criminals-for-cyberattacks?traffic_source=rss",
               "independent_count": 1,
               "roles": [
                 "independent"
@@ -806,87 +897,17 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-CocaineFundedGangs",
-              "text": "Cocaine-Funded Gangs Shake Colombia Years After Peace Pact。Attacks by powerful militias against civilians reflect the state’s inaction eight years after a peace accord removed a powerful rebel group from the f",
+              "id": "d2-Beirutportblastjud",
+              "text": "Beirut port blast judge issues new arrest warrants for former senior officials。Thirty people, including a former prime minister, have already been summoned to appear before a judge.",
               "sources": [
-                "WSJ"
+                "BBC World"
               ],
-              "url": "https://www.wsj.com/articles/cocaine-funded-gangs-shake-colombia-years-after-peace-pact-a45a28da",
+              "url": "https://www.bbc.co.uk/news/articles/cvlyy8xxzl5po?at_medium=RSS&at_campaign=rss",
               "independent_count": 1,
               "roles": [
-                "background"
+                "independent"
               ],
               "divergence": "",
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Commissionclears3b",
-              "text": "Commission clears €3 billion French compensation for La Poste's three public service missions under State aid rules。European Commission Press release Brussels, 21 Dec 2026 The European Commission has approved, under EU State aid rules, France's plans to compensate L",
-              "sources": [
-                "欧盟机构"
-              ],
-              "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2881",
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Commissionuncondit",
-              "text": "Commission unconditionally approves Toyota's acquisition of joint control of cellcentric alongside Daimler Truck and Vol。European Commission Press release Brussels, 21 Dec 2026 The European Commission has approved unconditionally, under the EU Merger Regulation, the prop",
-              "sources": [
-                "欧盟机构"
-              ],
-              "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2884",
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-CuriosityBlogSols5",
-              "text": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’。Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Vall",
-              "sources": [
-                "NASA"
-              ],
-              "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "事实冲突：18 / 2026 / 5104 / 5110（并列两家数据，时间待核）",
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-DailyNews18122026E",
-              "text": "Daily News 18 / 12 / 2026。European Commission Daily news Brussels, 18 Dec 2026 Commission announces tentative allocation of remaining €12.7 billion under SAFE The European Comm",
-              "sources": [
-                "欧盟机构"
-              ],
-              "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2882",
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "事实冲突：12 / 12.7 / 18 / 2026（并列两家数据，时间待核）",
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-DailyNews21122026E",
-              "text": "Daily News 21 / 12 / 2026。European Commission Daily news Brussels, 21 Dec 2026 Simplified EU rules on deforestation to enter into application On 30 December 2026, the revised, ",
-              "sources": [
-                "欧盟机构"
-              ],
-              "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "事实冲突：12 / 2026 / 21 / 30（并列两家数据，时间待核）",
               "flag": "单源待核"
             }
           ],
@@ -896,7 +917,6 @@
             "candidates": 10,
             "degradedRoles": [
               "background",
-              "independent",
               "official"
             ]
           }
