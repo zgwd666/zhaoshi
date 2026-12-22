@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -267,8 +268,11 @@ def cluster_and_gate(items, limit=TOP_N):
         sources.sort(key=lambda s: (1 if s["stale"] else 0,
                                     0 if s["role"] in ("official", "anchor") else 1))
         fresh = [s for s in sources if not s["stale"]]
+        slug = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff\u3040-\u30ff]", "", members[0]["text"])[:18]
+        if not slug:  # 空 slug（如纯假名/符号）用稳定哈希兜底，避免重复空 id
+            slug = "x" + hashlib.md5(members[0]["text"].encode("utf-8")).hexdigest()[:10]
         cluster = {
-            "id": "d2-" + re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]", "", members[0]["text"])[:18],
+            "id": "d2-" + slug,
             "text": members[0]["text"],
             "sources": [s["name"] for s in sources],
             "url": members[0]["url"],
