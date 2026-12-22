@@ -106,6 +106,9 @@
   .src-badge{font-size:10px;color:var(--muted);border-bottom:1px solid var(--line);padding:0 1px}
   .flag{font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:4px}
   .divergence{margin:7px 0 0;font-size:11px;color:var(--navy)}
+  .candidate-list .item{padding:10px 0;opacity:.78}
+  .candidate-list .item p{font-size:14px}
+  .coverage{font-family:var(--mono);font-size:10px;color:var(--gold);margin-left:10px}
 
   .rank-row{display:grid;grid-template-columns:34px 150px minmax(0,1fr) 68px 40px;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
   .rank-row:last-child{border-bottom:0}
@@ -436,7 +439,7 @@ function actions(item){return `<div style="display:flex;gap:7px;flex:none">${sav
 /* ---------- 渲染 ---------- */
 function renderNav(){["now","ever"].forEach(seg=>{$("#nav-"+seg).innerHTML=columns.filter(c=>c.enabled&&c.segment===seg).map(c=>`<a class="rail-link" href="#col-${esc(c.id)}-${esc(c.blocks[0]?c.blocks[0].layer:"deep")}-0"><span class="num">${esc(c.code)}</span>${esc(c.name)}</a>`).join("");});}
 
-function renderBrief(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条</span></div>`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");return `<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0;font-size:15px;line-height:1.75">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag">${esc(i.flag)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div>`;}
+function renderBrief(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条${block.coverage?` · 独立源覆盖 ${block.coverage.top}/${block.coverage.target}`:""}</span></div>`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");return `<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0;font-size:15px;line-height:1.75">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag">${esc(i.flag)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div>`;}
 
 function renderRank(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.threshold||""}</span></div><div class="rank-list">`+block.items.map((i,n)=>`<div class="rank-row" id="item-${esc(i.id)}"><span class="rank-no">${String(n+1).padStart(2,"0")}</span><a class="rank-name" href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.name)}</a><span class="rank-desc">${esc(i.desc)}</span><span class="rank-star">${esc(i.star)}</span>${saveBtn(i)}</div>`).join("")+`</div><div class="foot">来源：<a href="${esc(block.items[0]?block.items[0].url:"#")}" target="_blank" rel="noopener">GitHub Trending</a> · 榜单与详读并列，不互相绑死</div></div>`;}
 
@@ -448,7 +451,9 @@ function renderConcept(block){return `<div class="block"><div class="block-hd"><
 
 function renderDeepread(block){return `<div class="block deepread"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">1 条</span></div>`+block.items.map(i=>`<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><div class="item-title"><a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a></div><div class="reading">${i.paragraphs.map(p=>`<p>${esc(p)}</p>`).join("")}</div><div class="foot">${esc(i.source)}　<a href="${esc(i.url)}" target="_blank" rel="noopener">出处</a></div></div>${actions(i)}</div></div>`).join("")+`</div>`;}
 
-function renderBlock(block){switch(block.kind){case"brief":return renderBrief(block);case"rank":return renderRank(block);case"detail":return renderDetail(block);case"daily":return renderDaily(block);case"concept":return renderConcept(block);case"deepread":return renderDeepread(block);default:return `<div class="empty-hint">本栏今天没有条目。</div>`;}}
+function renderCandidate(block){return `<div class="block"><div class="block-hd"><span>${esc(block.title)}</span><span class="tag">${block.items.length} 条${block.coverage?" · 覆盖 "+block.coverage.top+"/"+block.coverage.target:""}</span></div><div class="candidate-list">`+block.items.map(i=>{const srcs=(i.sources||[]).map(s=>`<span class="src-badge">${esc(s)}</span>`).join("");return `<div class="item" id="item-${esc(i.id)}"><div class="item-head"><div class="item-grow"><p style="margin:0">${esc(i.text)}</p><div class="src">${srcs}${i.flag?`<span class="flag">${esc(i.flag)}</span>`:""}</div>${i.divergence?`<p class="divergence">${esc(i.divergence)}</p>`:""}</div>${actions(i)}</div></div>`;}).join("")+`</div></div>`;}
+
+function renderBlock(block){switch(block.kind){case"brief":return renderBrief(block);case"rank":return renderRank(block);case"detail":return renderDetail(block);case"daily":return renderDaily(block);case"concept":return renderConcept(block);case"deepread":return renderDeepread(block);case"candidate":return renderCandidate(block);default:return `<div class="empty-hint">本栏今天没有条目。</div>`;}}
 
 function renderLayer(seg,layer,entries){if(!entries.length)return"";const collapsed=seg==="now"&&layer==="deep";const count=entries.reduce((n,e)=>n+e.block.items.length,0);const label=layer==="scan"?"扫读层 · 十秒扫完":"坐下来读层 · 展开细看";return `<section class="layer"><button class="layer-hd" data-toggle-layer><span class="caret">${collapsed?"▸":"▾"}</span><span>${label}</span><span class="layer-count">${count} 条</span></button><div class="layer-body"${collapsed?" hidden":""}>${entries.map(({col,block,idx})=>`<div class="col" id="col-${esc(col.id)}-${esc(block.layer)}-${idx}"><div class="col-hd"><span class="col-code">${esc(col.code)}</span><span class="col-name">${esc(col.name)}</span><span class="col-criterion">${esc(col.criterion)}</span></div>${renderBlock(block)}</div>`).join("")}</div></section>`;}
 
@@ -483,7 +488,7 @@ async function setMode(m){
     if(!realColumns){
       setStatus("真实数据加载中…");
       try{
-        const r=await fetch("data/real.json",{cache:"no-store"});
+        const r=await fetch("data/real.json?t="+Date.now(),{cache:"no-store"});
         if(!r.ok)throw new Error("HTTP "+r.status);
         const j=await r.json();
         if(!Array.isArray(j.columns))throw new Error("数据格式异常");
@@ -499,7 +504,8 @@ async function setMode(m){
     columns=realColumns;
     const ok=(realMeta.sourceHealth||[]).filter(s=>s.status==="ok").length;
     const bad=(realMeta.sourceHealth||[]).length-ok;
-    setStatus("真实数据 · "+realMeta.generatedAt+" · 可用源 "+ok+" / 降级 "+bad);
+    const cov=realMeta.coverage||{};
+    setStatus("真实数据 · "+realMeta.generatedAt+" · 可用源 "+ok+" / 降级 "+bad+(cov.domestic?" · 独立源覆盖 国内 "+cov.domestic.top+"/10 · 国外 "+(cov.global?cov.global.top:0)+"/10":""));
   }else{
     columns=JSON.parse(JSON.stringify(mockColumns));
     setStatus("mock 数据 · 版式验收稿");
@@ -539,7 +545,7 @@ $("#open-settings").onclick=()=>{renderSettings();$("#settings").hidden=false;};
 $("#close-settings").onclick=()=>$("#settings").hidden=true;
 $("#export-notes").onclick=()=>download("zhaoshi-notes-"+todayKey()+".json",JSON.stringify(notes,null,2));
 $("#export-config").onclick=()=>download("zhaoshi-columns.json",JSON.stringify(columns,null,2));
-$("#export-sources").onclick=()=>download("zhaoshi-sources.json",JSON.stringify(SOURCE_CONFIG,null,2));
+$("#export-sources").onclick=async()=>{try{const r=await fetch("config/sources.json?t="+Date.now(),{cache:"no-store"});const t=await r.text();download("zhaoshi-sources.json",t);}catch(e){setStatus("信源配置读取失败："+e.message);}};
 $("#reset-config").onclick=()=>{mockColumns=JSON.parse(JSON.stringify(DEFAULT_COLUMNS));columns=JSON.parse(JSON.stringify(mockColumns));save(LS.mock,mockColumns);renderSettings();renderPage();};
 $("#add-column").onclick=()=>{
   const code=$("#new-code").value.trim()||"D"+(columns.length+1),name=$("#new-name").value.trim()||"新栏目",seg=$("#new-seg").value,criterion=$("#new-criterion").value.trim()||"待补充判据。",sources=$("#new-sources").value.trim()||"未配置";

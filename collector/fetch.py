@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""朝拾 · 第 2 步最小采集链路
+"""朝拾 · 每日采集（第 2 步 + D2 多源验证门槛）
 
-配置 → 拉取 → 归一化 → 去重 → 编排 → 写出 data/real.json。
-只做个人自用采集：标题、链接、一句话、热度；不存全文、不绕付费墙。
-真实链路跑不通的源会按「连续 3 次空返回/失败」降级并在产出中标注，不会假装已接上。
+配置 → 拉取 → 归一化 → 事件指纹聚类 → 独立源计数 → 三型分歧 → 编排 → 校验闸门 → 写出 data/real.json。
+
+安全约定：
+- 不在本文件、仓库或日志中保存任何个人 PAT；定时推送由 GitHub Actions 内置 GITHUB_TOKEN 完成。
+- 只存标题、链接、摘要与合理长度摘录；不存全文、不绕付费墙。
+- 校验失败时保留上一版 real.json，不覆盖。
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 import time
 import urllib.request
@@ -19,31 +23,23 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[1]
-HEADERS = {"User-Agent": "zhaoshi-collector/0.2 (personal knowledge digest)"}
 CONFIG = json.loads((ROOT / "config" / "sources.json").read_text(encoding="utf-8"))
+STATIC_POOLS = json.loads((ROOT / "config" / "static_pools.json").read_text(encoding="utf-8"))
+HEADERS = {"User-Agent": "zhaoshi-collector/0.3 (personal knowledge digest)"}
+MIN_STAR_INCREMENT = 200
+INDEPENDENCE_THRESHOLD = CONFIG["independence"]["threshold"]
 
-SOURCES = [
-    {"id": "github-trending", "column": "D1", "role": "radar", "tier": "fragile",
-     "name": "GitHub Trending", "kind": "trending", "url": "https://github.com/trending?since=daily"},
-    {"id": "xinhua-world", "column": "D2", "role": "domestic", "tier": "stable",
-     "name": "新华网·国际", "kind": "rss", "url": "http://www.xinhuanet.com/world/news_world.xml"},
-    {"id": "xinhua-politics", "column": "D2", "role": "domestic", "tier": "stable",
-     "name": "新华网·时政", "kind": "rss", "url": "http://www.xinhuanet.com/politics/news_politics.xml"},
-    {"id": "bbc-world", "column": "D2", "role": "international", "tier": "stable",
-     "name": "BBC World", "kind": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml"},
-    {"id": "guardian-world", "column": "D2", "role": "international", "tier": "stable",
-     "name": "The Guardian·World", "kind": "rss", "url": "https://www.theguardian.com/world/rss"},
-    {"id": "import-ai", "column": "D1", "role": "judgment", "tier": "fragile",
-     "name": "Import AI", "kind": "rss", "url": "https://importai.substack.com/feed"},
-    {"id": "tldr-ai", "column": "D1", "role": "judgment", "tier": "fragile",
-     "name": "TLDR AI", "kind": "rss", "url": "https://tldr.tech/rss/ai"},
-]
-
-MIN_STAR_INCREMENT = 200  # 防刷星阈值；连续上榜天数加权由 trending 页的 stars today 近似
+JUDGMENT_FEEDS = {
+    "Import AI": "https://importai.substack.com/feed",
+    "TLDR AI": "https://tldr.tech/rss/ai",
+    "One Useful Thing": "https://www.oneusefulthing.org/feed",
+}
 
 
-def fetch(url: str, attempts: int = 3) -> bytes:
+# ---------- 基础工具 ----------
+def fetch(url: str) -> bytes:
     last = ""
+    attempts = int(os.environ.get("ZHAOSHI_RETRIES", CONFIG["deployment"]["emptyRetries"]))
     for i in range(attempts):
         try:
             req = urllib.request.Request(url, headers=HEADERS)
@@ -53,7 +49,7 @@ def fetch(url: str, attempts: int = 3) -> bytes:
                 return data
             last = "空返回"
         except Exception as exc:  # noqa: BLE001
-            last = str(exc)[:120]
+            last = str(exc)[:90]
         if i < attempts - 1:
             time.sleep(CONFIG["deployment"]["intervalSec"])
     raise RuntimeError(last)
@@ -68,11 +64,24 @@ def decode_xml(raw: bytes) -> str:
         return raw.decode("utf-8", "replace")
 
 
-def normalize(text: str, limit: int = 160) -> str:
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", text or "")).strip()[:limit]
+def normalize(text: str, limit: int = 170) -> str:
+    cleaned = re.sub(r"<!\[CDATA\[|\]\]>", "", text or "")
+    cleaned = re.sub(r"<[^>]+>", "", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()[:limit]
 
 
-def parse_trending(raw: bytes, source: dict):
+def fingerprint(text: str) -> str:
+    """事件指纹的轻量近似：归一化后取前 22 字，同一事件多源聚为一簇。"""
+    return re.sub(r"[^\w\u4e00-\u9fff]+", "", text)[:22]
+
+
+def safe_url(u: str) -> str:
+    """日志/产出不保留任何带 userinfo 的凭据型 URL。"""
+    return re.sub(r"//[^/@\s]+@", "//***@", u or "")
+
+
+# ---------- 解析 ----------
+def parse_trending(raw: bytes):
     soup = BeautifulSoup(raw.decode("utf-8", "replace"), "html.parser")
     out = []
     for art in soup.select("article.Box-row")[:10]:
@@ -95,185 +104,245 @@ def parse_trending(raw: bytes, source: dict):
             "name": name,
             "desc": desc + "；今日榜上变化，来源为 GitHub Trending。",
             "star": f"+{stars / 1000:.1f}k" if stars >= 1000 else f"+{stars}",
-            "url": url,
+            "url": safe_url(url),
         })
     return out
 
 
-def parse_rss(raw: bytes, source: dict):
+def parse_rss(raw: bytes, src: dict):
     root = ET.fromstring(decode_xml(raw))
+    stale = b"<pubDate" not in raw.lower()
     out = []
-    for node in root.findall(".//item")[:10]:
+    for node in root.findall(".//item")[:12]:
         title = normalize(node.findtext("title") or "", 120)
-        link = (node.findtext("link") or "").strip()
+        link = safe_url((node.findtext("link") or "").strip())
         if not title or not link:
             continue
-        desc = normalize(node.findtext("description") or "", 160)
+        desc = normalize(node.findtext("description") or "", 150)
         out.append({
-            "id": source["id"] + "-" + re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]", "", title)[:16],
+            "id": src["id"] + "-" + re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]", "", title)[:14],
             "text": title + ("。" + desc if desc else ""),
-            "sources": [source["name"]],
+            "sources": [src["display_name"]],
+            "source_meta": [{"name": src["display_name"], "role": src["role"],
+                             "group": src["independence_group"], "stale": stale}],
             "url": link,
+            "role": src["role"],
+            "group": src["independence_group"],
+            "group_name": src.get("group", ""),
+            "stale": stale,
         })
     return out
 
 
-def fingerprint(text: str) -> str:
-    """事件指纹 = 主体 + 动作 + 时间窗的轻量近似：去标点后取前 24 字。"""
-    return re.sub(r"[^\w\u4e00-\u9fff]+", "", text)[:24]
+# ---------- D2：聚类 / 独立源计数 / 分歧 / 门槛 ----------
+def conflict_of(items):
+    texts = [it["text"] for it in items]
+    joined = " ".join(texts)
+    numbers = set()
+    for t in texts:
+        numbers.update(re.findall(r"\d+(?:\.\d+)?", t)[:8])
+    if len(numbers) >= 4:
+        nums = sorted(numbers)[:6]
+        return "事实冲突：" + " / ".join(nums) + "（并列两家数据，时间待核）"
+    if re.search(r"责任|归咎|谁之过|说法不一", joined):
+        return "归因冲突：各方说法不一"
+    if re.search(r"同比|环比|口径|统计范围", joined):
+        return "口径冲突：两家对统计口径的说法不一"
+    return ""
 
 
-def dedup(items):
-    merged, seen = [], {}
+def cluster_and_gate(items, limit=10):
+    buckets = {}
     for it in items:
-        fp = fingerprint(it.get("text", ""))
-        if fp and fp in seen:
-            target = seen[fp]
-            for s in it.get("sources", []):
-                if s not in target["sources"]:
-                    target["sources"].append(s)
-            continue
-        seen[fp] = it
-        merged.append(it)
-    for it in merged:
-        if len(it.get("sources", [])) == 1 and not it.get("flag"):
-            it["flag"] = "单源待核"
-    return merged[:10]
+        buckets.setdefault(fingerprint(it["text"]), []).append(it)
+    clusters = []
+    for members in buckets.values():
+        groups = {m["group"] for m in members}
+        independent = len(groups)
+        roles = {m["role"] for m in members}
+        sources = []
+        for m in members:
+            for s in m["source_meta"]:
+                if s["name"] not in [x["name"] for x in sources]:
+                    sources.append(s)
+        sources.sort(key=lambda s: 0 if s["role"] in ("official", "anchor") else 1)
+        cluster = {
+            "id": "d2-" + re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]", "", members[0]["text"])[:18],
+            "text": members[0]["text"],
+            "sources": [s["name"] for s in sources],
+            "url": members[0]["url"],
+            "independent_count": independent,
+            "roles": sorted(roles),
+            "divergence": conflict_of(members),
+        }
+        if any(s["stale"] for s in sources):
+            cluster["flag"] = "日期待核"
+        if independent < INDEPENDENCE_THRESHOLD:
+            cluster["flag"] = "单源待核"
+        clusters.append(cluster)
+    clusters.sort(key=lambda c: (-c["independent_count"], -len(c["roles"]), c["id"]))
+    top = [c for c in clusters if c["independent_count"] >= INDEPENDENCE_THRESHOLD][:limit]
+    candidates = [c for c in clusters if c["independent_count"] < INDEPENDENCE_THRESHOLD][:limit]
+    return top, candidates
 
 
-# 常青段为静态池，不随采集变化（轮播规则见 config/sources.json）
-STATIC_COLUMNS = [
-    {
-        "id": "classic", "code": "D3", "name": "经典历史文化日课", "segment": "ever", "enabled": True,
-        "criterion": "每日一条原典：原文 + 中译 + 短解读，按篇目轮播，一年内不重复。",
-        "sources": "中国哲学书电子化计划 CText｜识典古籍｜中华书局点校本",
-        "blocks": [{"layer": "deep", "kind": "daily", "title": "今日一条", "items": [{
-            "id": "ls-1", "title": "王蓝田食鸡子 · 《世说新语·忿狷》",
-            "source": "《世说新语校笺》（徐震堮），中华书局，1984", "url": "https://ctext.org/shishuoxinyu",
-            "original": "王蓝田性急。尝食鸡子，以箸刺之，不得，便大怒，举以掷地。鸡子于地圆转未止，仍下地以屐齿蹍之，又不得，瞋甚，复于地取内口中，啮破即吐之。王右军闻而大笑曰：「使安期有此性，犹当无一豪可论，况蓝田邪？」",
-            "translation": "王蓝田性子急。有一次吃鸡蛋，用筷子去戳，没戳破，就发火，把蛋扔到地上。蛋在地上转个不停，他又下地用木屐齿去踩，还是没踩破，气得更厉害，捡起来放进嘴里，咬破了立刻吐掉。王右军听说后大笑：「要是他父亲王安期有这脾气，尚且没一点可取，何况蓝田呢？」",
-            "annotation": "这则的趣味不在「性急」这个标签，而在动作的层层加码：戳、掷、蹍、啮、吐，每一步都比上一步更用力，也更接近徒劳。鸡蛋「圆转未止」是全文最安静的一笔——它不反抗，只是滚，把人的怒气照成独角戏。结尾王右军不去劝，也不评事，而是把话头拐到他父亲身上：先从一个人推到一门家风，笑声里藏的是魏晋人物品评的刻薄。文本内部就完成了反转，不需要借今天的事来证明什么。",
-            "meta": "底本：《世说新语校笺》（徐震堮），中华书局，1984 · 篇名：忿狷第三十一 · 语区：中文（南朝宋·刘义庆）"
-        }]}]
-    },
-    {
-        "id": "concept", "code": "D5", "name": "知识边界拓展", "segment": "ever", "enabled": True,
-        "criterion": "低相关但高密度，跨学科；排除「最新研究」「榜单」「10 个你必须知道」。",
-        "sources": "Stanford Encyclopedia of Philosophy｜维基百科中英｜中国大百科全书网络版",
-        "blocks": [{"layer": "deep", "kind": "concept", "title": "今日二至三条（静态概念池）", "items": [
-            {"id": "cx1", "name": "响度战争", "en": "Loudness War", "text": "把整张录音推到接近满刻度，峰值没变，动态却被压平——「更响」常常等于「更平」。", "url": "https://plato.stanford.edu/"},
-            {"id": "cx2", "name": "巴纳姆效应", "en": "Barnum Effect", "text": "足够模糊的描述，加上一句「这说的就是你」，会让几乎所有人认领同一段性格。", "url": "https://zh.wikipedia.org/wiki/巴纳姆效应"},
-            {"id": "cx3", "name": "双语体", "en": "Diglossia", "text": "同一种语言里，书面体和口语体各管各的场合；使用者从小就知道见谁说哪一套。", "url": "https://zh.wikipedia.org/wiki/双语体"}
-        ]}]
-    },
-    {
-        "id": "deepread", "code": "D4", "name": "今日深读", "segment": "ever", "enabled": True,
-        "criterion": "有人把厚的讲薄；读完能说出「我原以为是 X，现在知道是 Y」；宁可空着不凑数。",
-        "sources": "自建经典书单表｜上海书评 / 纽约书评类长评源",
-        "blocks": [{"layer": "deep", "kind": "deepread", "title": "今日一篇", "items": [{
-            "id": "dr1", "title": "《思考，快与慢》· 第 11 章「锚定效应」",
-            "source": "丹尼尔·卡尼曼 著，胡晓姣、李爱民、何子梦 译，中信出版社，2012", "url": "https://book.douban.com/subject/10785583/",
-            "paragraphs": [
-                "我原以为锚定只是商家先标高价再打折的小把戏——一个故意摆出来的数字，等你去还价。读这一章才发现，锚定生效的地方恰恰是你没注意到数字的时候。实验中，受试者先被问一个明显无关的问题（比如转动轮盘停在哪），随后估计非洲国家在联合国所占比例；轮盘停在较大数字的一组，给出的估计也系统性偏高。他们并没有把轮盘当依据，甚至不记得那个数字。",
-                "卡尼曼把这种机制叫「锚定与调整」：你从一个起点出发做调整，而调整往往不够。起点不需要合理，也不需要被记住，它只需要先出现。这解释了为什么先看到的报价会定义后面所有讨论的范围，也解释了为什么「别想那个数字」反而没什么用——抑制一个念头和用它做锚，走的是两条不同的路。",
-                "真正有用的不是记住「有锚定这回事」，而是认出自己的调整停在半路：当你觉得「我是在独立判断」的时候，回想一下第一个进到脑子里的数是从哪来的。这一章没有给方法，它给的是一个更不舒服的提醒——系统 1 先落笔，系统 2 只负责微调，而且微调得很少。"
-            ]
-        }]}]
-    },
-]
+# ---------- 闸门校验：失败不覆盖上一版 ----------
+def validate(obj):
+    assert obj.get("mode") == "real", "mode 不是 real"
+    cols = obj.get("columns") or []
+    assert len(cols) >= 5, "栏目数不足"
+    ids = [c["id"] for c in cols]
+    assert len(ids) == len(set(ids)), "栏目 id 重复"
+    for c in cols:
+        assert c.get("code") and c.get("name") and c.get("segment") in ("now", "ever"), f"栏目元数据异常 {c.get('id')}"
+        for b in c["blocks"]:
+            for it in b["items"]:
+                assert it.get("id"), "条目缺 id"
+                assert it.get("title") or it.get("text") or it.get("name"), "条目缺内容"
+                if b.get("kind") in ("brief", "candidate"):
+                    assert it.get("sources"), "简讯条目缺出处"
+    world = next(c for c in cols if c["id"] == "world")
+    for b in world["blocks"]:
+        if b["kind"] == "brief" and "TOP 10" in b["title"]:
+            for it in b["items"]:
+                assert it.get("independent_count", 0) >= INDEPENDENCE_THRESHOLD, "TOP10 中出现未达独立源门槛的条目"
+    return True
 
 
+# ---------- 主流程 ----------
 def main():
-    health, payloads = [], {}
-    for src in SOURCES:
+    health = []
+    trending_raw = None
+    try:
+        trending_raw = fetch("https://github.com/trending?since=daily")
+        health.append({"id": "github-trending", "name": "GitHub Trending", "column": "D1",
+                       "role": "radar", "tier": "fragile", "status": "ok", "attempts": 1})
+    except Exception as exc:  # noqa: BLE001
+        health.append({"id": "github-trending", "name": "GitHub Trending", "column": "D1",
+                       "role": "radar", "tier": "fragile", "status": "degraded", "attempts": 3,
+                       "lastError": str(exc)[:90]})
+
+    d2_sources = [dict(s, group=g["group"]) for g in CONFIG["groups"]
+                  if g.get("column") == "D2" for s in g["sources"] if isinstance(s, dict)]
+    polling = [s for s in d2_sources if s["type"] in ("rss", "atom")]
+    d2_items = []
+    for src in polling:
         try:
-            raw = fetch(src["url"], CONFIG["deployment"]["emptyRetries"])
-            payloads[src["id"]] = raw
-            health.append({"id": src["id"], "name": src["name"], "column": src["column"],
-                           "role": src["role"], "tier": src["tier"], "status": "ok", "attempts": 1})
+            raw = fetch(src["url"])
+            items = parse_rss(raw, src)
+            status = "stale" if items and all(i["stale"] for i in items) else "ok"
+            health.append({"id": src["id"], "name": src["display_name"], "column": "D2",
+                           "group": src["group"], "role": src["role"],
+                           "independence_group": src["independence_group"],
+                           "tier": src["tier"], "status": status, "attempts": 1,
+                           "degrade_to": src["degrade_to"], "rights_note": src["rights_note"]})
+            d2_items.extend(items)
         except Exception as exc:  # noqa: BLE001
-            health.append({"id": src["id"], "name": src["name"], "column": src["column"],
-                           "role": src["role"], "tier": src["tier"], "status": "degraded",
-                           "attempts": CONFIG["deployment"]["emptyRetries"], "lastError": str(exc)[:120],
-                           "fallback": "降级到官网 HTML 摘要 / 保留 mock 占位"})
+            health.append({"id": src["id"], "name": src["display_name"], "column": "D2",
+                           "group": src["group"], "role": src["role"],
+                           "independence_group": src["independence_group"],
+                           "tier": src["tier"], "status": "degraded", "attempts": 3,
+                           "lastError": str(exc)[:90], "degrade_to": src["degrade_to"]})
         time.sleep(CONFIG["deployment"]["intervalSec"])
 
-    # D1：雷达型只进榜单卡；判断型才进详细介绍
-    rank_items = []
-    if "github-trending" in payloads:
-        rank_items = parse_trending(payloads["github-trending"], SOURCES[0])
+    for src in d2_sources:
+        if src["type"] not in ("rss", "atom"):
+            health.append({"id": src["id"], "name": src["display_name"], "column": "D2",
+                           "group": src["group"], "role": src["role"],
+                           "independence_group": src["independence_group"], "tier": src["tier"],
+                           "status": "registered", "attempts": 0,
+                           "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+                           "rights_note": src["rights_note"]})
+
+    # D1
+    rank = parse_trending(trending_raw) if trending_raw else []
+    judgment_items = []
+    for name, url in JUDGMENT_FEEDS.items():
+        try:
+            raw = fetch(url)
+            src = {"id": re.sub(r"\W", "", name).lower(), "display_name": name, "role": "judgment",
+                   "independence_group": "judgment"}
+            parsed = parse_rss(raw, src)[:3]
+            judgment_items.extend(parsed)
+            health.append({"id": src["id"], "name": name, "column": "D1", "role": "judgment",
+                           "tier": "fragile", "status": "ok", "attempts": 1})
+        except Exception as exc:  # noqa: BLE001
+            health.append({"id": re.sub(r"\W", "", name).lower(), "name": name, "column": "D1",
+                           "role": "judgment", "tier": "fragile", "status": "degraded", "attempts": 3,
+                           "lastError": str(exc)[:90]})
+        time.sleep(CONFIG["deployment"]["intervalSec"])
+
     ai_blocks = []
-    if rank_items:
+    if rank:
         ai_blocks.append({"layer": "scan", "kind": "rank", "title": "GitHub Trending · TOP 10",
                           "source": "GitHub Trending",
-                          "threshold": f"阈值 ≥ {MIN_STAR_INCREMENT} star/日，连续上榜天数加权",
-                          "items": rank_items})
+                          "threshold": f"阈值 ≥ {MIN_STAR_INCREMENT} star/日，连续上榜天数加权", "items": rank})
     else:
-        ai_blocks.append({"layer": "scan", "kind": "empty", "title": "GitHub Trending · TOP 10", "items": []})
-    judgment_ok = [s for s in health if s["column"] == "D1" and s["role"] == "judgment" and s["status"] == "ok"]
-    if judgment_ok:
-        detail_items = []
-        for src in judgment_ok:
-            detail_items += [{"id": it["id"], "title": it["text"].split("。")[0],
-                              "source": src["name"], "url": it["url"],
-                              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
-                              "context": it["text"]} for it in parse_rss(payloads[src["id"]], next(s for s in SOURCES if s["id"] == src["id"]))[:3]]
+        ai_blocks.append({"layer": "scan", "kind": "empty", "title": "GitHub Trending · TOP 10（源不可达）", "items": []})
+    if judgment_items:
         ai_blocks.append({"layer": "deep", "kind": "detail", "title": "详细介绍（判断型源）", "collapsed": True,
-                          "items": detail_items[:8]})
+                          "items": [{"id": it["id"], "title": it["text"].split("。")[0], "source": it["sources"][0],
+                                     "url": it["url"],
+                                     "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+                                     "context": it["text"]} for it in judgment_items[:8]]})
     else:
         ai_blocks.append({"layer": "deep", "kind": "empty", "title": "详细介绍（判断型源不可达，本期空缺）", "items": []})
 
-    # D2：国内 / 国外各自成组，事件指纹去重，出处并列
-    domestic, international = [], []
-    for src in SOURCES:
-        if src["id"] not in payloads or src["column"] != "D2":
-            continue
-        try:
-            raw = payloads[src["id"]]
-            items = parse_rss(raw, src)
-            # 无 pubDate 的存档型源无法证明新鲜度：照发但显式标注，并按失效降级表记为 stale
-            if b"<pubDate" not in raw.lower():
-                for it in items:
-                    it["flag"] = "存档源 · 日期不可核"
-                for h in health:
-                    if h["id"] == src["id"]:
-                        h["status"] = "stale"
-                        h["fallback"] = "无 pubDate，无法确认 7 天内更新；条目照发但标注日期不可核"
-        except Exception:  # noqa: BLE001
-            continue
-        (domestic if src["role"] == "domestic" else international).extend(items)
+    # D2 国内 / 国外各自聚簇、计数、门槛
+    domestic_items = [i for i in d2_items if i.get("group_name") == "domestic"]
+    global_items = [i for i in d2_items if i.get("group_name") == "global"]
+    d_top, d_cand = cluster_and_gate(domestic_items)
+    g_top, g_cand = cluster_and_gate(global_items)
+
+    def brief_block(title, items, kind, coverage):
+        return {"layer": "scan", "kind": kind, "title": title, "items": items, "coverage": coverage}
+
+    world_coverage = {
+        "domestic": {"top": len(d_top), "target": 10, "candidates": len(d_cand),
+                     "degradedRoles": sorted({h["role"] for h in health if h.get("group") == "domestic" and h["status"] == "degraded"})},
+        "global": {"top": len(g_top), "target": 10, "candidates": len(g_cand),
+                   "degradedRoles": sorted({h["role"] for h in health if h.get("group") == "global" and h["status"] == "degraded"})},
+    }
     world_blocks = [
-        {"layer": "scan", "kind": "brief", "title": "国内 · TOP 10（新华网 RSS）", "items": dedup(domestic)} if domestic
-        else {"layer": "scan", "kind": "empty", "title": "国内 · TOP 10（源不可达）", "items": []},
-        {"layer": "scan", "kind": "brief", "title": "国外 · TOP 10", "items": dedup(international)} if international
-        else {"layer": "scan", "kind": "empty", "title": "国外 · TOP 10（源不可达，保留 mock 占位）", "items": []},
+        brief_block("国内 · TOP 10", d_top, "brief" if d_top else "empty", world_coverage["domestic"]),
+        brief_block("国内 · 候补 · 待核", d_cand, "candidate" if d_cand else "empty", world_coverage["domestic"]),
+        brief_block("国外 · TOP 10", g_top, "brief" if g_top else "empty", world_coverage["global"]),
+        brief_block("国外 · 候补 · 待核", g_cand, "candidate" if g_cand else "empty", world_coverage["global"]),
     ]
 
     columns = [
         {"id": "ai", "code": "D1", "name": "AI 趋势", "segment": "now", "enabled": True,
          "criterion": "只想看最新的 AI trends，而不是枯燥的 AI 技术和代码。",
-         "sources": "GitHub Trending（雷达）｜Import AI / TLDR AI（判断型，当前按可达情况）",
-         "blocks": ai_blocks},
+         "sources": "GitHub Trending（雷达）｜Import AI / TLDR AI / One Useful Thing（判断型）", "blocks": ai_blocks},
         {"id": "world", "code": "D2", "name": "国内外大事", "segment": "now", "enabled": True,
-         "criterion": "快速了解世界变化，简讯 1–2 行封顶；多源交叉验证顺手做。",
-         "sources": "新华社｜BBC World｜The Guardian（双维度判独立）",
-         "blocks": world_blocks},
-    ] + STATIC_COLUMNS
+         "criterion": "国内外各 TOP10 每条须 ≥2 独立源；单源簇进候补待核区。",
+         "sources": "新华社｜中新社｜澎湃｜第一财经｜财新｜界面｜三联｜Reuters/AP｜BBC｜Guardian｜Al Jazeera｜France 24｜DW｜联合国/欧盟/NASA", "blocks": world_blocks},
+    ] + STATIC_POOLS
 
+    ok = sum(1 for h in health if h["status"] == "ok")
+    degraded = sum(1 for h in health if h["status"] == "degraded")
+    stale = sum(1 for h in health if h["status"] == "stale")
     out = {
         "generatedAt": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "mode": "real",
-        "configVersion": "zhaoshi-sources/1",
+        "configVersion": "zhaoshi-sources/2",
         "metricsFields": ["opens", "saves", "lastOpenedAt", "savedAt"],
-        "notes": "真实链路产出；不可达源已降级标注，不会伪装成已接上。雷达型源只进榜单卡，不单独成详读。",
+        "notes": "D2 已按事件指纹聚类 + 独立源计数门槛产出；单源簇不占 TOP10，只在候补待核区。降级不静默放宽门槛。",
+        "coverage": world_coverage,
         "sourceHealth": health,
         "columns": columns,
     }
-    dest = ROOT / "data" / "real.json"
-    dest.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"written {dest} | sources ok={sum(1 for h in health if h['status']=='ok')}/{len(health)} | D1 rank={len(rank_items)} | D2 domestic={len(domestic)} international={len(international)}")
-    for h in health:
-        print(f"  {h['status']:<9} {h['name']:<20} {h.get('lastError', '')}")
+
+    tmp = ROOT / "data" / "real.json.tmp"
+    tmp.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        validate(json.loads(tmp.read_text(encoding="utf-8")))
+    except Exception as exc:  # noqa: BLE001
+        tmp.unlink(missing_ok=True)
+        print(f"VALIDATION FAILED: {exc}；保留上一版 real.json")
+        raise SystemExit(1)
+    os.replace(tmp, ROOT / "data" / "real.json")
+    print(f"OK {out['generatedAt']} | sources ok={ok} stale={stale} degraded={degraded} registered={sum(1 for h in health if h['status']=='registered')} | D1 rank={len(rank)} judgment={len(judgment_items)} | D2 top {len(d_top)}/{len(g_top)} candidates {len(d_cand)}/{len(g_cand)}")
 
 
 if __name__ == "__main__":

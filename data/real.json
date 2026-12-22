@@ -1,14 +1,34 @@
 {
-  "generatedAt": "2026-12-22 16:01",
+  "generatedAt": "2026-12-22 16:13",
   "mode": "real",
-  "configVersion": "zhaoshi-sources/1",
+  "configVersion": "zhaoshi-sources/2",
   "metricsFields": [
     "opens",
     "saves",
     "lastOpenedAt",
     "savedAt"
   ],
-  "notes": "真实链路产出；不可达源已降级标注，不会伪装成已接上。雷达型源只进榜单卡，不单独成详读。",
+  "notes": "D2 已按事件指纹聚类 + 独立源计数门槛产出；单源簇不占 TOP10，只在候补待核区。降级不静默放宽门槛。",
+  "coverage": {
+    "domestic": {
+      "top": 0,
+      "target": 10,
+      "candidates": 10,
+      "degradedRoles": [
+        "independent"
+      ]
+    },
+    "global": {
+      "top": 0,
+      "target": 10,
+      "candidates": 10,
+      "degradedRoles": [
+        "background",
+        "independent",
+        "official"
+      ]
+    }
+  },
   "sourceHealth": [
     {
       "id": "github-trending",
@@ -20,68 +40,397 @@
       "attempts": 1
     },
     {
-      "id": "xinhua-world",
-      "name": "新华网·国际",
-      "column": "D2",
-      "role": "domestic",
-      "tier": "stable",
-      "status": "stale",
-      "attempts": 1,
-      "fallback": "无 pubDate，无法确认 7 天内更新；条目照发但标注日期不可核"
-    },
-    {
       "id": "xinhua-politics",
-      "name": "新华网·时政",
+      "name": "新华社 / 新华网·时政",
       "column": "D2",
-      "role": "domestic",
+      "group": "domestic",
+      "role": "anchor",
+      "independence_group": "official-cn",
       "tier": "stable",
       "status": "stale",
       "attempts": 1,
-      "fallback": "无 pubDate，无法确认 7 天内更新；条目照发但标注日期不可核"
+      "degrade_to": "新华网官网 HTML 摘要",
+      "rights_note": "官方公开 RSS，事实锚点；与央视同口径，不计两个独立源"
     },
     {
-      "id": "bbc-world",
+      "id": "xinhua-world",
+      "name": "新华社 / 新华网·国际",
+      "column": "D2",
+      "group": "domestic",
+      "role": "anchor",
+      "independence_group": "official-cn",
+      "tier": "stable",
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "新华网官网 HTML 摘要",
+      "rights_note": "官方公开 RSS；存档型源需核对 pubDate"
+    },
+    {
+      "id": "thepaper",
+      "name": "澎湃新闻",
+      "column": "D2",
+      "group": "domestic",
+      "role": "independent",
+      "independence_group": "thepaper",
+      "tier": "fragile",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "The read operation timed out",
+      "degrade_to": "澎湃官网 HTML 摘要"
+    },
+    {
+      "id": "yicai",
+      "name": "第一财经",
+      "column": "D2",
+      "group": "domestic",
+      "role": "independent",
+      "independence_group": "yicai",
+      "tier": "fragile",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "HTTP Error 404: Not Found",
+      "degrade_to": "官网 HTML 摘要"
+    },
+    {
+      "id": "bbc",
       "name": "BBC World",
       "column": "D2",
-      "role": "international",
+      "group": "global",
+      "role": "independent",
+      "independence_group": "bbc",
       "tier": "stable",
       "status": "degraded",
       "attempts": 3,
       "lastError": "The read operation timed out",
-      "fallback": "降级到官网 HTML 摘要 / 保留 mock 占位"
+      "degrade_to": "BBC 官网 HTML 摘要"
     },
     {
-      "id": "guardian-world",
-      "name": "The Guardian·World",
+      "id": "guardian",
+      "name": "The Guardian",
       "column": "D2",
-      "role": "international",
+      "group": "global",
+      "role": "independent",
+      "independence_group": "guardian",
       "tier": "stable",
       "status": "degraded",
       "attempts": 3,
       "lastError": "The read operation timed out",
-      "fallback": "降级到官网 HTML 摘要 / 保留 mock 占位"
+      "degrade_to": "官网 HTML 摘要"
     },
     {
-      "id": "import-ai",
+      "id": "aljazeera",
+      "name": "Al Jazeera",
+      "column": "D2",
+      "group": "global",
+      "role": "independent",
+      "independence_group": "aljazeera",
+      "tier": "stable",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "The read operation timed out",
+      "degrade_to": "官网 HTML 摘要"
+    },
+    {
+      "id": "france24",
+      "name": "France 24",
+      "column": "D2",
+      "group": "global",
+      "role": "independent",
+      "independence_group": "france24",
+      "tier": "stable",
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网 HTML 摘要",
+      "rights_note": "欧洲视角"
+    },
+    {
+      "id": "dw",
+      "name": "DW",
+      "column": "D2",
+      "group": "global",
+      "role": "independent",
+      "independence_group": "dw",
+      "tier": "stable",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "The read operation timed out",
+      "degrade_to": "官网 HTML 摘要"
+    },
+    {
+      "id": "nyt",
+      "name": "NYT",
+      "column": "D2",
+      "group": "global",
+      "role": "background",
+      "independence_group": "nyt",
+      "tier": "fragile",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "The read operation timed out",
+      "degrade_to": "官网标题列表"
+    },
+    {
+      "id": "wp",
+      "name": "Washington Post",
+      "column": "D2",
+      "group": "global",
+      "role": "background",
+      "independence_group": "wp",
+      "tier": "fragile",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "The read operation timed out",
+      "degrade_to": "官网标题列表"
+    },
+    {
+      "id": "wsj",
+      "name": "WSJ",
+      "column": "D2",
+      "group": "global",
+      "role": "background",
+      "independence_group": "wsj",
+      "tier": "fragile",
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网标题列表",
+      "rights_note": "付费墙，只作背景"
+    },
+    {
+      "id": "un",
+      "name": "联合国新闻",
+      "column": "D2",
+      "group": "global",
+      "role": "official",
+      "independence_group": "official-global",
+      "tier": "stable",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "The read operation timed out",
+      "degrade_to": "官网公告页"
+    },
+    {
+      "id": "eu",
+      "name": "欧盟机构",
+      "column": "D2",
+      "group": "global",
+      "role": "official",
+      "independence_group": "official-global",
+      "tier": "stable",
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网公告页",
+      "rights_note": "官方原始源"
+    },
+    {
+      "id": "nasa",
+      "name": "NASA",
+      "column": "D2",
+      "group": "global",
+      "role": "official",
+      "independence_group": "official-global",
+      "tier": "stable",
+      "status": "stale",
+      "attempts": 1,
+      "degrade_to": "官网公告页",
+      "rights_note": "官方原始源"
+    },
+    {
+      "id": "cctv",
+      "name": "央视新闻",
+      "column": "D2",
+      "group": "domestic",
+      "role": "anchor",
+      "independence_group": "official-cn",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "同口径二次确认，不计独立源"
+    },
+    {
+      "id": "chinanews",
+      "name": "中国新闻网",
+      "column": "D2",
+      "group": "domestic",
+      "role": "wire",
+      "independence_group": "cn-wire",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "另一家通讯社，与新华社不同机构但同偏官方口径"
+    },
+    {
+      "id": "caixin",
+      "name": "财新",
+      "column": "D2",
+      "group": "domestic",
+      "role": "independent",
+      "independence_group": "caixin",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "部分付费墙，只取公开标题与摘要，不绕墙"
+    },
+    {
+      "id": "jiemian",
+      "name": "界面新闻",
+      "column": "D2",
+      "group": "domestic",
+      "role": "independent",
+      "independence_group": "jiemian",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "社会与民生视角"
+    },
+    {
+      "id": "sanlian",
+      "name": "三联生活周刊",
+      "column": "D2",
+      "group": "domestic",
+      "role": "independent",
+      "independence_group": "sanlian",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "社会与民生视角"
+    },
+    {
+      "id": "gov",
+      "name": "国务院 / 部委 / 地方官网公告",
+      "column": "D2",
+      "group": "domestic",
+      "role": "official",
+      "independence_group": "official-cn",
+      "tier": "stable",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "政策、法规、数据类最终出处"
+    },
+    {
+      "id": "vertical-cn",
+      "name": "中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心",
+      "column": "D2",
+      "group": "domestic",
+      "role": "vertical",
+      "independence_group": "vertical-cn",
+      "tier": "stable",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "垂直专题事实核验锚点"
+    },
+    {
+      "id": "reuters",
+      "name": "Reuters",
+      "column": "D2",
+      "group": "global",
+      "role": "wire",
+      "independence_group": "wire",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "通稿型；与 AP 可作双通稿校验，但不算两个独立源"
+    },
+    {
+      "id": "ap",
+      "name": "AP News",
+      "column": "D2",
+      "group": "global",
+      "role": "wire",
+      "independence_group": "wire",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "通稿型；与 Reuters 同组"
+    },
+    {
+      "id": "kyodo",
+      "name": "共同社",
+      "column": "D2",
+      "group": "global",
+      "role": "wire",
+      "independence_group": "asia-wire",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "亚洲区域补位"
+    },
+    {
+      "id": "jiji",
+      "name": "时事通信社",
+      "column": "D2",
+      "group": "global",
+      "role": "wire",
+      "independence_group": "asia-wire",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "亚洲区域补位"
+    },
+    {
+      "id": "yna",
+      "name": "韩联社",
+      "column": "D2",
+      "group": "global",
+      "role": "wire",
+      "independence_group": "asia-wire",
+      "tier": "fragile",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "亚洲区域补位"
+    },
+    {
+      "id": "gdelt",
+      "name": "GDELT 2.0",
+      "column": "D2",
+      "group": "global",
+      "role": "background",
+      "independence_group": "radar",
+      "tier": "stable",
+      "status": "registered",
+      "attempts": 0,
+      "note": "page/api 型源已登记，最小链路不轮询；按 degrade_to 人工补位",
+      "rights_note": "只给标题与元数据，绝不直接产出简讯"
+    },
+    {
+      "id": "importai",
       "name": "Import AI",
       "column": "D1",
       "role": "judgment",
       "tier": "fragile",
       "status": "degraded",
       "attempts": 3,
-      "lastError": "The read operation timed out",
-      "fallback": "降级到官网 HTML 摘要 / 保留 mock 占位"
+      "lastError": "HTTP Error 502: Bad Gateway"
     },
     {
-      "id": "tldr-ai",
+      "id": "tldrai",
       "name": "TLDR AI",
       "column": "D1",
       "role": "judgment",
       "tier": "fragile",
       "status": "degraded",
       "attempts": 3,
-      "lastError": "The read operation timed out",
-      "fallback": "降级到官网 HTML 摘要 / 保留 mock 占位"
+      "lastError": "The read operation timed out"
+    },
+    {
+      "id": "oneusefulthing",
+      "name": "One Useful Thing",
+      "column": "D1",
+      "role": "judgment",
+      "tier": "fragile",
+      "status": "ok",
+      "attempts": 1
     }
   ],
   "columns": [
@@ -92,7 +441,7 @@
       "segment": "now",
       "enabled": true,
       "criterion": "只想看最新的 AI trends，而不是枯燥的 AI 技术和代码。",
-      "sources": "GitHub Trending（雷达）｜Import AI / TLDR AI（判断型，当前按可达情况）",
+      "sources": "GitHub Trending（雷达）｜Import AI / TLDR AI / One Useful Thing（判断型）",
       "blocks": [
         {
           "layer": "scan",
@@ -104,7 +453,7 @@
             {
               "id": "gh-sickn33-agentic-awesome-skills",
               "name": "sickn33/agentic-awesome-skills",
-              "desc": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CL；今日榜上变化，来源为 GitHub Trending。",
+              "desc": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and；今日榜上变化，来源为 GitHub Trending。",
               "star": "+753",
               "url": "https://github.com/sickn33/agentic-awesome-skills"
             },
@@ -132,7 +481,7 @@
             {
               "id": "gh-debpalash-voicestudio",
               "name": "debpalash/VoiceStudio",
-              "desc": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation i；今日榜上变化，来源为 GitHub Trending。",
+              "desc": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 lang；今日榜上变化，来源为 GitHub Trending。",
               "star": "+1.6k",
               "url": "https://github.com/debpalash/VoiceStudio"
             },
@@ -160,7 +509,7 @@
             {
               "id": "gh-affaan-m-ecc",
               "name": "affaan-m/ECC",
-              "desc": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor ；今日榜上变化，来源为 GitHub Trending。",
+              "desc": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond；今日榜上变化，来源为 GitHub Trending。",
               "star": "+616",
               "url": "https://github.com/affaan-m/ECC"
             }
@@ -168,9 +517,35 @@
         },
         {
           "layer": "deep",
-          "kind": "empty",
-          "title": "详细介绍（判断型源不可达，本期空缺）",
-          "items": []
+          "kind": "detail",
+          "title": "详细介绍（判断型源）",
+          "collapsed": true,
+          "items": [
+            {
+              "id": "oneusefulthing-MachinesIBuilt",
+              "title": "Machines I Built in My Sleep",
+              "source": "One Useful Thing",
+              "url": "https://www.oneusefulthing.org/p/machines-i-built-in-my-sleep",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Machines I Built in My Sleep。Led by Opus 5.6, things are changing fast"
+            },
+            {
+              "id": "oneusefulthing-TheOrganizatio",
+              "title": "The Organizational AI Gap",
+              "source": "One Useful Thing",
+              "url": "https://www.oneusefulthing.org/p/the-organizational-ai-gap",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "The Organizational AI Gap。Single-player AIs in a multiplayer world"
+            },
+            {
+              "id": "oneusefulthing-Fable52andJagg",
+              "title": "Fable 5.2 and Jagged AGI",
+              "source": "One Useful Thing",
+              "url": "https://www.oneusefulthing.org/p/fable-52-and-jagged-agi",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Fable 5.2 and Jagged AGI。General, often expert, and sometimes jagged"
+            }
+          ]
         }
       ]
     },
@@ -180,112 +555,351 @@
       "name": "国内外大事",
       "segment": "now",
       "enabled": true,
-      "criterion": "快速了解世界变化，简讯 1–2 行封顶；多源交叉验证顺手做。",
-      "sources": "新华社｜BBC World｜The Guardian（双维度判独立）",
+      "criterion": "国内外各 TOP10 每条须 ≥2 独立源；单源簇进候补待核区。",
+      "sources": "新华社｜中新社｜澎湃｜第一财经｜财新｜界面｜三联｜Reuters/AP｜BBC｜Guardian｜Al Jazeera｜France 24｜DW｜联合国/欧盟/NASA",
       "blocks": [
         {
           "layer": "scan",
-          "kind": "brief",
-          "title": "国内 · TOP 10（新华网 RSS）",
+          "kind": "empty",
+          "title": "国内 · TOP 10",
+          "items": [],
+          "coverage": {
+            "top": 0,
+            "target": 10,
+            "candidates": 10,
+            "degradedRoles": [
+              "independent"
+            ]
+          }
+        },
+        {
+          "layer": "scan",
+          "kind": "candidate",
+          "title": "国内 · 候补 · 待核",
           "items": [
             {
-              "id": "xinhua-world-中国第九批赴南苏丹朱巴维和步兵营",
-              "text": "中国第九批赴南苏丹（朱巴）维和步兵营完成指挥权交接。中国赴南苏丹（朱巴）维和步兵营13日在首都朱巴联合国特派团中国营地举行指挥权交接仪式。这标志着中国第八批赴南苏丹（朱巴）维和步兵营圆满完成为期一年的维和任务，第九批维和步兵营正式走上战位，开始履行维和使命。",
+              "id": "d2-6年10年12年他们都经历了什么为了",
+              "text": "6年、10年、12年，他们都经历了什么？。为了再次“飞天”圆梦，指令长陈冬准备了6年，刘洋已经准备整整10年，而首次飞向太空的蔡旭哲为了这一天，已经刻苦训练了12年。",
               "sources": [
-                "新华网·国际"
+                "新华社 / 新华网·时政"
               ],
-              "url": "http://www.news.cn/world/2022-12/14/c_1129207152.htm",
-              "flag": "存档源 · 日期不可核"
+              "url": "http://www.news.cn/politics/2022-12/14/c_1129206833.htm",
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
             },
             {
-              "id": "xinhua-world-习近平将向生物多样性公约第十五次",
-              "text": "习近平将向《生物多样性公约》第十五次缔约方大会第二阶段高级别会议开幕式致辞。外交部发言人华春莹14日宣布：国家主席习近平将于12月15日以视频方式向《生物多样性公约》第十五次缔约方大会第二阶段高级别会议开幕式致辞。",
+              "id": "d2-COP15主席黄润秋将通过高级别会议",
+              "text": "COP15主席黄润秋：将通过高级别会议解决关键难点议题。《生物多样性公约》第十五次缔约方大会（COP15）主席、中国生态环境部部长黄润秋13日在加拿大蒙特利尔表示，将通过高级别会议凝聚共识，解决一些突出的关键难点议题。预期到17日第二次进程盘点时，除少数关键元素外，第二阶段会议最重要的标志性预期成果“2020年后全球生物多样性框架”（简称“框架”）将高度",
               "sources": [
-                "新华网·国际",
-                "新华网·时政"
-              ],
-              "url": "http://www.news.cn/world/2022-12/14/c_1129206906.htm",
-              "flag": "存档源 · 日期不可核"
-            },
-            {
-              "id": "xinhua-world-学习进行时二十大后重要外交活动这",
-              "text": "学习进行时｜二十大后重要外交活动，这些关键词习近平总书记反复提及。二十大后重要外交活动，这些关键词习近平总书记反复提及",
-              "sources": [
-                "新华网·国际"
-              ],
-              "url": "http://www.news.cn/world/2022-12/14/c_1129206651.htm",
-              "flag": "存档源 · 日期不可核"
-            },
-            {
-              "id": "xinhua-world-中国多家驻土机构参加土耳其创新周",
-              "text": "中国多家驻土机构参加土耳其创新周。土耳其创新周活动12日和13日在伊斯坦布尔金角湾会议中心举办，多家中国驻土机构参加。",
-              "sources": [
-                "新华网·国际"
-              ],
-              "url": "http://www.news.cn/world/2022-12/14/c_1129206416.htm",
-              "flag": "存档源 · 日期不可核"
-            },
-            {
-              "id": "xinhua-world-匈牙利说就解冻恢复基金与欧盟达成",
-              "text": "匈牙利说就解冻恢复基金与欧盟达成协议。匈牙利区域发展与欧盟资金利用部长瑙夫劳契奇13日在新闻发布会上表示，匈牙利与欧盟就解冻其数十亿欧元欧盟恢复基金达成协议。",
-              "sources": [
-                "新华网·国际"
-              ],
-              "url": "http://www.news.cn/world/2022-12/14/c_1129206410.htm",
-              "flag": "存档源 · 日期不可核"
-            },
-            {
-              "id": "xinhua-world-刚果金首都暴雨致141人死亡",
-              "text": "刚果（金）首都暴雨致141人死亡。刚果（金）首都金沙萨12日夜间至13日凌晨遭遇暴雨，多个地区发生洪涝和山体滑坡，导致至少141人死亡。",
-              "sources": [
-                "新华网·国际"
-              ],
-              "url": "http://www.news.cn/world/2022-12/14/c_1129206388.htm",
-              "flag": "存档源 · 日期不可核"
-            },
-            {
-              "id": "xinhua-world-COP15主席黄润秋将通过高级别",
-              "text": "COP15主席黄润秋：将通过高级别会议解决关键难点议题。《生物多样性公约》第十五次缔约方大会（COP15）主席、中国生态环境部部长黄润秋13日在加拿大蒙特利尔表示，将通过高级别会议凝聚共识，解决一些突出的关键难点议题。预期到17日第二次进程盘点时，除少数关键元素外，第二阶段会议最重要的标志性预期成果“2020年后全球生物多样性框架”（简称“框架”）将高度完善。",
-              "sources": [
-                "新华网·国际"
+                "新华社 / 新华网·国际"
               ],
               "url": "http://www.news.cn/world/2022-12/14/c_1129206317.htm",
-              "flag": "存档源 · 日期不可核"
-            },
-            {
-              "id": "xinhua-world-胡春华会见伊朗总统莱希",
-              "text": "胡春华会见伊朗总统莱希。胡春华向莱希总统转达习近平主席的亲切问候和良好祝愿，介绍了中共二十大取得的重大成果和深远意义。他表示，今年7月和9月，习近平主席同总统阁下先后通电话和会见，就深化中伊关系达成重要共识。中方从战略高度看待中伊关系，同伊朗发展全面战略伙伴关系的决心不会动摇，坚定支持伊方反对外部干涉，维护国家主权、领土完整和民族尊严。",
-              "sources": [
-                "新华网·国际"
+              "independent_count": 1,
+              "roles": [
+                "anchor"
               ],
-              "url": "http://www.news.cn/world/2022-12/14/c_1129206095.htm",
-              "flag": "存档源 · 日期不可核"
+              "divergence": "事实冲突：13 / 15 / 17 / 2020（并列两家数据，时间待核）",
+              "flag": "单源待核"
             },
             {
-              "id": "xinhua-world-世卫组织全球累计新冠确诊病例达6",
+              "id": "d2-世卫组织全球累计新冠确诊病例达645",
               "text": "世卫组织：全球累计新冠确诊病例达645630482例。世界卫生组织13日公布的最新数据显示，全球累计新冠确诊病例达645630482例。",
               "sources": [
-                "新华网·国际"
+                "新华社 / 新华网·国际"
               ],
               "url": "http://www.news.cn/world/2022-12/14/c_1129206036.htm",
-              "flag": "存档源 · 日期不可核"
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
             },
             {
-              "id": "xinhua-world-刘建超同委内瑞拉统一社会主义党第",
+              "id": "d2-中国多家驻土机构参加土耳其创新周土耳",
+              "text": "中国多家驻土机构参加土耳其创新周。土耳其创新周活动12日和13日在伊斯坦布尔金角湾会议中心举办，多家中国驻土机构参加。",
+              "sources": [
+                "新华社 / 新华网·国际"
+              ],
+              "url": "http://www.news.cn/world/2022-12/14/c_1129206416.htm",
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-中国援马里巴马科大学卡巴拉校区二期项",
+              "text": "中国援马里巴马科大学卡巴拉校区二期项目举行竣工典礼。巴马科消息：中国援马里巴马科大学卡巴拉校区二期项目12日在首都巴马科举行竣工典礼。马里过渡总理马伊加、高等教育和科研部长凯塔、中国驻马里大使陈志宏出席典礼。",
+              "sources": [
+                "新华社 / 新华网·国际"
+              ],
+              "url": "http://www.news.cn/world/2022-12/13/c_1129205976.htm",
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-中国第九批赴南苏丹朱巴维和步兵营完成",
+              "text": "中国第九批赴南苏丹（朱巴）维和步兵营完成指挥权交接。中国赴南苏丹（朱巴）维和步兵营13日在首都朱巴联合国特派团中国营地举行指挥权交接仪式。这标志着中国第八批赴南苏丹（朱巴）维和步兵营圆满完成为期一年的维和任务，第九批维和步兵营正式走上战位，开始履行维和使命。",
+              "sources": [
+                "新华社 / 新华网·国际"
+              ],
+              "url": "http://www.news.cn/world/2022-12/14/c_1129207152.htm",
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-为什么不再公布无症状感染者相关信息中",
+              "text": "为什么不再公布无症状感染者相关信息？中疾控专家解读。近日，我们接到群众对新冠肺炎疫情数据的有关疑问，现请中国疾控中心应急中心李群主任作出解答。",
+              "sources": [
+                "新华社 / 新华网·时政"
+              ],
+              "url": "http://www.news.cn/politics/2022-12/14/c_1129207083.htm",
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-习近平将向生物多样性公约第十五次缔约",
+              "text": "习近平将向《生物多样性公约》第十五次缔约方大会第二阶段高级别会议开幕式致辞。外交部发言人华春莹14日宣布：国家主席习近平将于12月15日以视频方式向《生物多样性公约》第十五次缔约方大会第二阶段高级别会议开幕式致辞。",
+              "sources": [
+                "新华社 / 新华网·时政",
+                "新华社 / 新华网·国际"
+              ],
+              "url": "http://www.news.cn/politics/2022-12/14/c_1129206906.htm",
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-关于BQ1你需要知道的几件事近日网络",
+              "text": "关于BQ.1，你需要知道的几件事——。近日网络流传：代号“地狱犬”的新冠变异毒株，在日本“杀疯了”？消息称，一种名为BQ.1.1的新型变异毒株已经出现。该毒株的传染性和致死率都很高，被称作“地狱犬”，已经在日本“杀疯了”。",
+              "sources": [
+                "新华社 / 新华网·时政"
+              ],
+              "url": "http://www.news.cn/politics/2022-12/14/c_1129206954.htm",
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-刘建超同委内瑞拉统一社会主义党第一副",
               "text": "刘建超同委内瑞拉统一社会主义党第一副主席卡韦略举行视频通报会。12月13日，中共中央对外联络部部长刘建超同委内瑞拉统一社会主义党第一副主席卡韦略举行视频通报会，双方相互通报了中共二十大和委统社党五大主要情况，表示将落实好两国元首共识，加强党际交流合作，推动中委全面战略伙伴关系深入发展。",
               "sources": [
-                "新华网·国际"
+                "新华社 / 新华网·国际"
               ],
               "url": "http://www.news.cn/world/2022-12/14/c_1129206024.htm",
-              "flag": "存档源 · 日期不可核"
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
             }
-          ]
+          ],
+          "coverage": {
+            "top": 0,
+            "target": 10,
+            "candidates": 10,
+            "degradedRoles": [
+              "independent"
+            ]
+          }
         },
         {
           "layer": "scan",
           "kind": "empty",
-          "title": "国外 · TOP 10（源不可达，保留 mock 占位）",
-          "items": []
+          "title": "国外 · TOP 10",
+          "items": [],
+          "coverage": {
+            "top": 0,
+            "target": 10,
+            "candidates": 10,
+            "degradedRoles": [
+              "background",
+              "independent",
+              "official"
+            ]
+          }
+        },
+        {
+          "layer": "scan",
+          "kind": "candidate",
+          "title": "国外 · 候补 · 待核",
+          "items": [
+            {
+              "id": "d2-2026TheYearofExtra",
+              "text": "2026: The Year of Extraordinary Science – Let’s Take a Look Back。2026 has been a banner year for NASA Science and I am excited to share a review of many of the highlights that have defined it. Join me as we take a l",
+              "sources": [
+                "NASA"
+              ],
+              "url": "https://science.nasa.gov/directorates/smd/2026-the-year-of-extraordinary-science/",
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-APOD2026December22",
+              "text": "APOD: 2026 December 22 – Stars Dance and Sing with Gaia。APOD Science APOD APOD: 2026 December 22 –… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture o",
+              "sources": [
+                "NASA"
+              ],
+              "url": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Argentinecourttoru",
+              "text": "Argentine court to rule if Maradona killed by negligent doctors。The high-intensity six-month trial of Diego Maradona's medical team will come to a climax in Buenos Aires Tuesday as judges rule whether the three doc",
+              "sources": [
+                "France 24"
+              ],
+              "url": "https://www.france24.com/en/americas/20261222-argentine-court-to-rule-if-maradona-killed-by-negligent-doctors",
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Australiawarnsofgr",
+              "text": "Australia warns of growing cyberattack threat and increasingly sophisticated tactics。Australian intelligence officials are warning that cyberattacks on businesses and public institutions are growing in frequency, sophistication and per",
+              "sources": [
+                "France 24"
+              ],
+              "url": "https://www.france24.com/en/australia/20261222-australia-warns-of-growing-cyberattack-threat-and-increasingly-sophisticated-tactics",
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-CocaineFundedGangs",
+              "text": "Cocaine-Funded Gangs Shake Colombia Years After Peace Pact。Attacks by powerful militias against civilians reflect the state’s inaction eight years after a peace accord removed a powerful rebel group from the f",
+              "sources": [
+                "WSJ"
+              ],
+              "url": "https://www.wsj.com/articles/cocaine-funded-gangs-shake-colombia-years-after-peace-pact-a45a28da",
+              "independent_count": 1,
+              "roles": [
+                "background"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Commissionclears3b",
+              "text": "Commission clears €3 billion French compensation for La Poste's three public service missions under State aid rules。European Commission Press release Brussels, 21 Dec 2026 The European Commission has approved, under EU State aid rules, France's plans to compensate L",
+              "sources": [
+                "欧盟机构"
+              ],
+              "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2881",
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Commissionuncondit",
+              "text": "Commission unconditionally approves Toyota's acquisition of joint control of cellcentric alongside Daimler Truck and Vol。European Commission Press release Brussels, 21 Dec 2026 The European Commission has approved unconditionally, under the EU Merger Regulation, the prop",
+              "sources": [
+                "欧盟机构"
+              ],
+              "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2884",
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-CuriosityBlogSols5",
+              "text": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’。Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Vall",
+              "sources": [
+                "NASA"
+              ],
+              "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "事实冲突：18 / 2026 / 5104 / 5110（并列两家数据，时间待核）",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-DailyNews18122026E",
+              "text": "Daily News 18 / 12 / 2026。European Commission Daily news Brussels, 18 Dec 2026 Commission announces tentative allocation of remaining €12.7 billion under SAFE The European Comm",
+              "sources": [
+                "欧盟机构"
+              ],
+              "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2882",
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "事实冲突：12 / 12.7 / 18 / 2026（并列两家数据，时间待核）",
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-DailyNews21122026E",
+              "text": "Daily News 21 / 12 / 2026。European Commission Daily news Brussels, 21 Dec 2026 Simplified EU rules on deforestation to enter into application On 30 December 2026, the revised, ",
+              "sources": [
+                "欧盟机构"
+              ],
+              "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2893",
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "事实冲突：12 / 2026 / 21 / 30（并列两家数据，时间待核）",
+              "flag": "单源待核"
+            }
+          ],
+          "coverage": {
+            "top": 0,
+            "target": 10,
+            "candidates": 10,
+            "degradedRoles": [
+              "background",
+              "independent",
+              "official"
+            ]
+          }
         }
       ]
     },

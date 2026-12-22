@@ -1,0 +1,50 @@
+name: 朝拾 · 每日采集
+
+# 定时：01:00 UTC = 北京时间 09:00。GitHub Actions 排队延迟通常数分钟，
+# 九点后如未刷新可在 Actions 页手动 workflow_dispatch 重跑。
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: zhaoshi-daily-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: pip install --quiet beautifulsoup4
+
+      - name: 采集与编排（先写临时文件）
+        run: python collector/fetch.py
+
+      - name: 校验闸门（失败则不覆盖、不提交）
+        run: python collector/validate.py data/real.json
+
+      - name: 提交并推送
+        shell: bash
+        run: |
+          git config user.name "zhaoshi-bot"
+          git config user.email "zhaoshi-bot@users.noreply.github.com"
+          git add data/real.json
+          if git diff --cached --quiet; then
+            echo "NO_CHANGES"
+          else
+            git commit -m "chore: daily digest $(date -u +%Y-%m-%d)"
+            git push origin HEAD:main
+          fi

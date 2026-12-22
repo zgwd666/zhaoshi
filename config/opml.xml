@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <opml version="2.0">
   <head>
     <title>朝拾 · Dawn Gleanings · 源清单</title>
@@ -6,34 +6,92 @@
     <ownerName>zhaoshi</ownerName>
   </head>
   <body>
-    <outline text="D1 · AI 趋势">
-      <outline text="GitHub Trending（自建采集，无官方 API）" type="html" xmlUrl="https://github.com/trending?since=daily" role="radar" tier="fragile"/>
-      <outline text="Hacker News frontpage" type="rss" xmlUrl="https://news.ycombinator.com/rss" role="radar" tier="stable"/>
-      <outline text="arXiv cs.AI" type="rss" xmlUrl="https://rss.arxiv.org/rss/cs.AI" role="radar" tier="stable"/>
-      <outline text="OpenAI Blog" type="rss" xmlUrl="https://openai.com/blog/rss.xml" role="radar" tier="fragile"/>
-      <outline text="TLDR AI" type="rss" xmlUrl="https://tldr.tech/rss/ai" role="judgment" tier="fragile"/>
-      <outline text="Import AI" type="rss" xmlUrl="https://importai.substack.com/feed" role="judgment" tier="fragile"/>
-      <outline text="One Useful Thing" type="rss" xmlUrl="https://www.oneusefulthing.org/feed" role="judgment" tier="fragile"/>
+    <outline text="D1 · radar">
+      <outline text="GitHub Trending（自建采集，无官方 API）" type="html" role="radar" tier="fragile" />
+      <outline text="Hacker News frontpage feed" type="html" role="radar" tier="fragile" />
+      <outline text="arXiv cs.AI / cs.CL" type="html" role="radar" tier="fragile" />
+      <outline text="OpenAI 官方博客" type="html" role="radar" tier="fragile" />
+      <outline text="Anthropic 官方博客" type="html" role="radar" tier="fragile" />
+      <outline text="Google DeepMind 博客" type="html" role="radar" tier="fragile" />
+      <outline text="Hugging Face Papers" type="html" role="radar" tier="fragile" />
+      <outline text="Product Hunt" type="html" role="radar" tier="fragile" />
     </outline>
-    <outline text="D2 · 国内外大事">
-      <outline text="新华网 · 国际" type="rss" xmlUrl="http://www.xinhuanet.com/world/news_world.xml" role="domestic" tier="stable"/>
-      <outline text="新华网 · 时政" type="rss" xmlUrl="http://www.xinhuanet.com/politics/news_politics.xml" role="domestic" tier="stable"/>
-      <outline text="BBC World" type="rss" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" role="international" tier="stable"/>
-      <outline text="The Guardian · World" type="rss" xmlUrl="https://www.theguardian.com/world/rss" role="international" tier="stable"/>
+    <outline text="D1 · judgment">
+      <outline text="Import AI" type="html" role="judgment" tier="fragile" />
+      <outline text="One Useful Thing" type="html" role="judgment" tier="fragile" />
+      <outline text="Stratechery" type="html" role="judgment" tier="fragile" />
+      <outline text="Platformer" type="html" role="judgment" tier="fragile" />
+      <outline text="The Information" type="html" role="judgment" tier="fragile" />
+      <outline text="Big Technology" type="html" role="judgment" tier="fragile" />
+      <outline text="Benedict Evans" type="html" role="judgment" tier="fragile" />
+      <outline text="Exponential View" type="html" role="judgment" tier="fragile" />
+      <outline text="The Diff" type="html" role="judgment" tier="fragile" />
+      <outline text="AI as Normal Technology" type="html" role="judgment" tier="fragile" />
+      <outline text="Transformer" type="html" role="judgment" tier="fragile" />
+      <outline text="TLDR AI" type="html" role="judgment" tier="fragile" />
+      <outline text="The Rundown AI" type="html" role="judgment" tier="fragile" />
+      <outline text="增长黑客 AI 周报" type="html" role="judgment" tier="fragile" />
+      <outline text="阮一峰科技爱好者周刊" type="html" role="judgment" tier="fragile" />
     </outline>
-    <outline text="D3 · 经典历史文化日课（静态池）">
-      <outline text="CText 中国哲学书电子化计划" type="html" xmlUrl="https://ctext.org/zhs" role="static" tier="stable"/>
-      <outline text="识典古籍" type="html" xmlUrl="https://www.shidianguji.com/" role="static" tier="fragile"/>
-      <outline text="中华书局点校本（人工核对）" type="html" xmlUrl="https://www.zhbc.com.cn/" role="static" tier="fragile"/>
+    <outline text="D1 · radar-only">
+      <outline text="AlphaSignal" type="html" role="radar-only" tier="fragile" />
+      <outline text="Ahead of AI" type="html" role="radar-only" tier="fragile" />
+      <outline text="Interconnects" type="html" role="radar-only" tier="fragile" />
+      <outline text="Latent Space" type="html" role="radar-only" tier="fragile" />
+      <outline text="Simon Willison" type="html" role="radar-only" tier="fragile" />
     </outline>
-    <outline text="D5 · 知识边界拓展（静态池）">
-      <outline text="Stanford Encyclopedia of Philosophy" type="html" xmlUrl="https://plato.stanford.edu/" role="static" tier="stable"/>
-      <outline text="维基百科中文" type="html" xmlUrl="https://zh.wikipedia.org/" role="static" tier="stable"/>
-      <outline text="中国大百科全书网络版" type="html" xmlUrl="https://www.zgbk.com/" role="static" tier="fragile"/>
+    <outline text="D2 · domestic">
+      <outline text="新华社 / 新华网·时政" type="rss" xmlUrl="http://www.xinhuanet.com/politics/news_politics.xml" role="anchor" independence_group="official-cn" tier="stable" />
+      <outline text="新华社 / 新华网·国际" type="rss" xmlUrl="http://www.xinhuanet.com/world/news_world.xml" role="anchor" independence_group="official-cn" tier="stable" />
+      <outline text="央视新闻" type="page" xmlUrl="https://news.cctv.com/" role="anchor" independence_group="official-cn" tier="fragile" />
+      <outline text="中国新闻网" type="page" xmlUrl="https://www.chinanews.com.cn/" role="wire" independence_group="cn-wire" tier="fragile" />
+      <outline text="澎湃新闻" type="rss" xmlUrl="https://rsshub.app/thepaper/featured" role="independent" independence_group="thepaper" tier="fragile" />
+      <outline text="第一财经" type="rss" xmlUrl="https://www.yicai.com/rss/news.xml" role="independent" independence_group="yicai" tier="fragile" />
+      <outline text="财新" type="page" xmlUrl="https://www.caixin.com/" role="independent" independence_group="caixin" tier="fragile" />
+      <outline text="界面新闻" type="page" xmlUrl="https://www.jiemian.com/" role="independent" independence_group="jiemian" tier="fragile" />
+      <outline text="三联生活周刊" type="page" xmlUrl="https://www.lifeweek.com.cn/" role="independent" independence_group="sanlian" tier="fragile" />
+      <outline text="国务院 / 部委 / 地方官网公告" type="page" xmlUrl="https://www.gov.cn/zhengce/zuixin/" role="official" independence_group="official-cn" tier="stable" />
+      <outline text="中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心" type="page" xmlUrl="https://www.cma.gov.cn/" role="vertical" independence_group="vertical-cn" tier="stable" />
     </outline>
-    <outline text="D4 · 今日深读（静态池）">
-      <outline text="自建经典书单表" type="html" xmlUrl="https://example.com/zhaoshi/booklist" role="static" tier="stable"/>
-      <outline text="上海书评" type="rss" xmlUrl="https://www.shanghaibao.com/blog/bookreview/" role="static" tier="fragile"/>
+    <outline text="D2 · global">
+      <outline text="Reuters" type="page" xmlUrl="https://www.reuters.com/world/" role="wire" independence_group="wire" tier="fragile" />
+      <outline text="AP News" type="page" xmlUrl="https://apnews.com/" role="wire" independence_group="wire" tier="fragile" />
+      <outline text="BBC World" type="rss" xmlUrl="https://feeds.bbci.co.uk/news/world/rss.xml" role="independent" independence_group="bbc" tier="stable" />
+      <outline text="The Guardian" type="rss" xmlUrl="https://www.theguardian.com/world/rss" role="independent" independence_group="guardian" tier="stable" />
+      <outline text="Al Jazeera" type="rss" xmlUrl="https://www.aljazeera.com/xml/rss/all.xml" role="independent" independence_group="aljazeera" tier="stable" />
+      <outline text="France 24" type="rss" xmlUrl="https://www.france24.com/en/rss" role="independent" independence_group="france24" tier="stable" />
+      <outline text="DW" type="rss" xmlUrl="https://rss.dw.com/rdf/rss-en-all" role="independent" independence_group="dw" tier="stable" />
+      <outline text="共同社" type="page" xmlUrl="https://www.kyodonews.net/" role="wire" independence_group="asia-wire" tier="fragile" />
+      <outline text="时事通信社" type="page" xmlUrl="https://www.jiji.com/" role="wire" independence_group="asia-wire" tier="fragile" />
+      <outline text="韩联社" type="page" xmlUrl="https://en.yna.co.kr/" role="wire" independence_group="asia-wire" tier="fragile" />
+      <outline text="NYT" type="rss" xmlUrl="https://rss.nytimes.com/services/xml/rss/nyt/World.xml" role="background" independence_group="nyt" tier="fragile" />
+      <outline text="Washington Post" type="rss" xmlUrl="https://feeds.washingtonpost.com/rss/world" role="background" independence_group="wp" tier="fragile" />
+      <outline text="WSJ" type="rss" xmlUrl="https://feeds.a.dj.com/rss/RSSWorldNews.xml" role="background" independence_group="wsj" tier="fragile" />
+      <outline text="联合国新闻" type="rss" xmlUrl="https://news.un.org/feed/subscribe/en/news/all/rss.xml" role="official" independence_group="official-global" tier="stable" />
+      <outline text="欧盟机构" type="rss" xmlUrl="https://ec.europa.eu/commission/presscorner/api/rss?language=en" role="official" independence_group="official-global" tier="stable" />
+      <outline text="NASA" type="rss" xmlUrl="https://www.nasa.gov/rss/dyn/breaking_news.rss" role="official" independence_group="official-global" tier="stable" />
+      <outline text="GDELT 2.0" type="api" xmlUrl="https://api.gdeltproject.org/api/v2/doc/doc" role="background" independence_group="radar" tier="stable" />
+    </outline>
+    <outline text="D3 · static">
+      <outline text="中国哲学书电子化计划 CText" type="html" role="static" tier="fragile" />
+      <outline text="识典古籍" type="html" role="static" tier="fragile" />
+      <outline text="中华书局点校本" type="html" role="static" tier="fragile" />
+    </outline>
+    <outline text="D3 · external-pack">
+      <outline text="Perseus Digital Library" type="html" role="external-pack" tier="fragile" />
+      <outline text="MIT Internet Classics Archive" type="html" role="external-pack" tier="fragile" />
+      <outline text="Fordham Internet History Sourcebooks" type="html" role="external-pack" tier="fragile" />
+      <outline text="Avalon Project" type="html" role="external-pack" tier="fragile" />
+      <outline text="Gallica / Europeana / Internet Archive / LoC" type="html" role="external-pack" tier="fragile" />
+    </outline>
+    <outline text="D5 · static">
+      <outline text="Stanford Encyclopedia of Philosophy" type="html" role="static" tier="fragile" />
+      <outline text="维基百科中英" type="html" role="static" tier="fragile" />
+      <outline text="中国大百科全书网络版" type="html" role="static" tier="fragile" />
+    </outline>
+    <outline text="D4 · static">
+      <outline text="自建经典书单表" type="html" role="static" tier="fragile" />
+      <outline text="上海书评 / 纽约书评类长评源" type="html" role="static" tier="fragile" />
     </outline>
   </body>
 </opml>
