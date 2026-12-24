@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23 07:03",
+  "generatedAt": "2026-12-24 07:19",
   "mode": "real",
   "configVersion": "zhaoshi-sources/4",
   "metricsFields": [
@@ -10,11 +10,11 @@
   ],
   "notes": "D2 国内外混排为一个 TOP10，出处按国内/外媒国内版/国际/官方/其他五类标注；按事件指纹聚类 + 独立源双维度计数 + 可定时首发锚点产出。不足 10 条时候补补位并标单源待核，coverage 仍记真实已验证数。stale 源只作第二独立源，不静默放宽门槛。",
   "coverage": {
-    "verified": 5,
-    "top": 5,
-    "filled": 5,
+    "verified": 8,
+    "top": 8,
+    "filled": 2,
     "target": 10,
-    "candidates": 172,
+    "candidates": 159,
     "blocs": [
       "国内",
       "外媒国内版",
@@ -141,7 +141,7 @@
       "status": "ok",
       "attempts": 1,
       "method": "html-summary",
-      "dateAnchor": "2026-12-23",
+      "dateAnchor": "2026-12-24",
       "degrade_to": "官网标题列表",
       "rights_note": "部分付费墙，只取公开标题与摘要，不绕墙"
     },
@@ -291,7 +291,7 @@
       "status": "ok",
       "attempts": 1,
       "method": "rss",
-      "dateAnchor": "2026-12-23",
+      "dateAnchor": "2026-12-24",
       "degrade_to": "官网 HTML 摘要",
       "rights_note": "非盎格鲁视角，中东与非洲议题"
     },
@@ -306,7 +306,7 @@
       "status": "ok",
       "attempts": 1,
       "method": "rss",
-      "dateAnchor": "2026-12-23",
+      "dateAnchor": "2026-12-24",
       "degrade_to": "官网 HTML 摘要",
       "rights_note": "欧洲视角"
     },
@@ -381,7 +381,7 @@
       "status": "ok",
       "attempts": 1,
       "method": "rss",
-      "dateAnchor": "2026-12-22",
+      "dateAnchor": "2026-12-23",
       "degrade_to": "官网标题列表",
       "rights_note": "付费墙，只作背景与分歧对照，不作快讯主源"
     },
@@ -396,7 +396,7 @@
       "status": "ok",
       "attempts": 1,
       "method": "rss",
-      "dateAnchor": "2026-12-22",
+      "dateAnchor": "2026-12-23",
       "degrade_to": "官网标题列表",
       "rights_note": "付费墙，只作背景"
     },
@@ -423,11 +423,11 @@
       "role": "official",
       "independence_group": "official-global",
       "tier": "stable",
-      "status": "stale",
-      "attempts": 1,
-      "method": "rss",
-      "dateAnchor": "2026-12-11",
+      "status": "degraded",
+      "attempts": 3,
+      "lastError": "not well-formed (invalid token): line 1, column 0",
       "degrade_to": "官网公告页",
+      "backfilledByPeer": false,
       "rights_note": "官方原始源"
     },
     {
@@ -516,68 +516,9 @@
       "blocks": [
         {
           "layer": "scan",
-          "kind": "rank",
-          "title": "GitHub Trending · TOP 10",
-          "source": "GitHub Trending",
-          "threshold": "阈值 ≥ 200 star/日，连续上榜天数加权",
-          "items": [
-            {
-              "id": "gh-nvidia-noca",
-              "name": "NVIDIA/NOCA",
-              "desc": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+2.5k",
-              "url": "https://github.com/NVIDIA/NOCA"
-            },
-            {
-              "id": "gh-google-gnm",
-              "name": "google/GNM",
-              "desc": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+2.3k",
-              "url": "https://github.com/google/GNM"
-            },
-            {
-              "id": "gh-deepseek-ai-3fs",
-              "name": "deepseek-ai/3FS",
-              "desc": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+568",
-              "url": "https://github.com/deepseek-ai/3FS"
-            },
-            {
-              "id": "gh-sickn33-agentic-awesome-skills",
-              "name": "sickn33/agentic-awesome-skills",
-              "desc": "3,913+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+828",
-              "url": "https://github.com/sickn33/agentic-awesome-skills"
-            },
-            {
-              "id": "gh-hkuds-vibe-trading",
-              "name": "HKUDS/Vibe-Trading",
-              "desc": "\"Vibe-Trading: Your Personal Trading Agent\"；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+838",
-              "url": "https://github.com/HKUDS/Vibe-Trading"
-            },
-            {
-              "id": "gh-nvidia-garak",
-              "name": "NVIDIA/garak",
-              "desc": "the LLM vulnerability scanner；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+1.0k",
-              "url": "https://github.com/NVIDIA/garak"
-            },
-            {
-              "id": "gh-google-research-harness2",
-              "name": "google-research/harness2",
-              "desc": "（页面未提供一句话描述）；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+510",
-              "url": "https://github.com/google-research/harness2"
-            },
-            {
-              "id": "gh-openhackai-openhack",
-              "name": "openhackai/OpenHack",
-              "desc": "The #1 Open Source Pentest Harness；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+1.1k",
-              "url": "https://github.com/openhackai/OpenHack"
-            }
-          ]
+          "kind": "empty",
+          "title": "GitHub Trending · TOP 10（源不可达）",
+          "items": []
         },
         {
           "layer": "deep",
@@ -585,6 +526,14 @@
           "title": "详细介绍（判断型源）",
           "collapsed": true,
           "items": [
+            {
+              "id": "tldrai-Anthropicloses",
+              "title": "Anthropic loses visibility 🤖, US chips crackdown 🚫, praising inefficiency 👩🏻‍🎨",
+              "source": "TLDR AI",
+              "url": "https://tldr.tech/tech/2026-12-23",
+              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
+              "context": "Anthropic loses visibility 🤖, US chips crackdown 🚫, praising inefficiency 👩🏻‍🎨"
+            },
             {
               "id": "tldrai-Opus56SpaceXdo",
               "title": "Opus 5.6 🤖, SpaceX double catch 🚀, the software singularity 📈",
@@ -600,14 +549,6 @@
               "url": "https://tldr.tech/tech/2026-12-21",
               "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
               "context": "Claude blocks research 🛑, OpenAI experimental models 🤖, building hardware in Shenzhen 🛠️"
-            },
-            {
-              "id": "tldrai-Nvidiarevshare",
-              "title": "Nvidia rev share 💰, NYC vs Amazon 🚚, reinventing SWEs 🧑‍💻",
-              "source": "TLDR AI",
-              "url": "https://tldr.tech/tech/2026-12-18",
-              "why": "来自判断型源的一手观察，需人工补写「影响了谁、改变了什么决策」。",
-              "context": "Nvidia rev share 💰, NYC vs Amazon 🚚, reinventing SWEs 🧑‍💻"
             },
             {
               "id": "oneusefulthing-MachinesIBuilt",
@@ -652,14 +593,14 @@
           "title": "今日天下 · TOP 10",
           "items": [
             {
-              "id": "d2-Noimmediateplanfor",
-              "text": "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting。In his first meeting with the US president, the new Israeli prime minister described Trump as the \"best friend of Israel\".",
+              "id": "d2-MusksSpaceXsaysitr",
+              "text": "Musk's SpaceX says it restricted Starlink in Ukraine over drone use。In a statement, the company justified its decision by claiming Ukraine had engaged in \"extensive\" unauthorised drone activity.",
               "sources": [
-                "France 24",
+                "Al Jazeera",
                 "Washington Post",
                 "BBC World"
               ],
-              "url": "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o?at_medium=RSS&at_campaign=rss",
+              "url": "https://www.bbc.co.uk/news/articles/cxyvv777r1rdo?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际",
@@ -672,65 +613,93 @@
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "France 24",
+              "anchor": "Al Jazeera",
               "date_flags": [
                 "存档源 · 日期不可核"
               ]
             },
             {
-              "id": "d2-UNagreestotemporar",
-              "text": "U.N. agrees to temporarily appoint Guyana’s Catherine Pollard as ‘caretaker’ chief。The Security Council named a temporary secretary general after its unprecedented failure to agree on who should next get the job.",
+              "id": "d2-TwodayChristmascea",
+              "text": "Two-day Christmas ceasefire between Ukraine and Russia in force after heavy bombardment。Ukrainians are hoping the first nationwide truce since the spring will bring some relief at the end of another year of war.",
+              "sources": [
+                "Al Jazeera",
+                "France 24",
+                "BBC World"
+              ],
+              "url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go?at_medium=RSS&at_campaign=rss",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 3,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "Al Jazeera",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ]
+            },
+            {
+              "id": "d2-Hezbollahsupporter",
+              "text": "Hezbollah supporters disrupt Beirut airport access as protests intensify。Protesters in Beirut block roads, disrupting access to the city's airport, as demonstrations against the disarmament of Hezbollah intensify.",
               "sources": [
                 "Washington Post",
-                "联合国新闻"
+                "BBC World"
               ],
-              "url": "https://www.washingtonpost.com/world/2026/12/21/un-agrees-temporarily-appoint-guyanas-catherine-powell-caretaker-chief/",
+              "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero?at_medium=RSS&at_campaign=rss",
               "bloc": "其他",
               "blocs": [
                 "其他",
-                "官方"
+                "国际"
               ],
               "independent_count": 2,
               "roles": [
                 "background",
-                "official"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": true,
               "anchor": "Washington Post",
               "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
+                "存档源 · 日期不可核"
               ]
             },
             {
-              "id": "d2-ClintEastwoodOscar",
-              "text": "Clint Eastwood, Oscar-winning Hollywood director, dies aged 96。The legendary actor, known for Dirty Harry and Unforgiven, died of natural causes on his ranch in California.",
+              "id": "d2-OutcryasMexicanvam",
+              "text": "Outcry as Mexican vampire author charged with inciting real-life murder。President questions arrest of Sergio-Jesús Rodríguez over allegations one of his books inspired a reader to killMexican prosecutors have arrested and ",
               "sources": [
-                "Al Jazeera",
-                "France 24"
+                "Washington Post",
+                "The Guardian"
               ],
-              "url": "https://www.aljazeera.com/news/2026/12/23/clint-eastwood-oscar-winning-hollywood-director-dies-aged-96?traffic_source=rss",
-              "bloc": "国际",
+              "url": "https://www.theguardian.com/world/2026/dec/23/vampire-horror-author-charged-inciting-murder-sergio-jesus-rodriguez-mexico",
+              "bloc": "其他",
               "blocs": [
+                "其他",
                 "国际"
               ],
               "independent_count": 2,
               "roles": [
+                "background",
                 "independent"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "Al Jazeera",
-              "date_flags": []
+              "anchor": "Washington Post",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ]
             },
             {
-              "id": "d2-ProsecutorsSayaVam",
-              "text": "Prosecutors Say a Vampire Novel Inspired a Murder. They Arrested Its Author.。The Mexican authorities charged the author of a 2013 novel with inspiring a crime that took place last year.",
+              "id": "d2-EisenkotStrikesaNe",
+              "text": "Eisenkot Strikes a New Tone to Reset Israel’s Relationship With the U.S.。Prime Minister Gadi Eisenkot’s first face-to-face talks with President Trump showcased a different approach from that of his predecessor, Benjamin Net",
               "sources": [
                 "NYT",
                 "Washington Post"
               ],
-              "url": "https://www.nytimes.com/2026/12/22/world/americas/mexico-novel-killing-author-arrested.html",
+              "url": "https://www.nytimes.com/2026/12/23/world/middleeast/eisenkot-israel-trump-mar-a-lago.html",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -745,13 +714,13 @@
               "date_flags": []
             },
             {
-              "id": "d2-SpaceXmakeshistori",
-              "text": "SpaceX makes historic double catch of Starship rocket。The catch of Starship Flight 16's upper stage marks the first time both stages of an orbital rocket have been recovered.",
+              "id": "d2-Perulandslidedeath",
+              "text": "Peru landslide death toll jumps as rescue efforts continue。Heavy rains linked to El Niño caused a landslide that destroyed homes, wiped out kilometres of a highway and buried vehicles under mud and rock.",
               "sources": [
                 "France 24",
                 "BBC World"
               ],
-              "url": "https://www.bbc.co.uk/news/videos/cq988yn96773o?at_medium=RSS&at_campaign=rss",
+              "url": "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -768,81 +737,56 @@
               ]
             },
             {
-              "id": "fill-d2-2027年美元展望加息结束未必是美元",
-              "text": "2027年美元展望：加息结束未必是美元拐点",
+              "id": "d2-RussiaAttacksUkrai",
+              "text": "Russia Attacks Ukraine Ahead of Christmas Truce。The attack, which hit Kyiv and other cities, killed a number of people and knocked out electricity in the capital.",
               "sources": [
-                "财新"
+                "NYT",
+                "Washington Post"
               ],
-              "url": "https://opinion.caixin.com/2026-12-23/102518099.html",
-              "bloc": "国内",
+              "url": "https://www.nytimes.com/2026/12/23/world/europe/ukraine-kyiv-zaporizhzhia-russia-ceasefire.html",
+              "bloc": "其他",
               "blocs": [
-                "国内"
+                "其他"
               ],
-              "independent_count": 1,
+              "independent_count": 2,
               "roles": [
-                "independent"
+                "background"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "财新",
-              "date_flags": [],
-              "flag": "单源待核",
-              "fill": true,
-              "fillReason": "独立源不足"
+              "anchor": "NYT",
+              "date_flags": []
             },
             {
-              "id": "fill-d2-Anthropicssafetyco",
-              "text": "Anthropic’s safety controls cannot stop rogue AI, report finds。AI agents had &#039;many straightforward opportunities&#039; to subvert oversight, METR report says.",
+              "id": "d2-USandChinaagreetoe",
+              "text": "US and China agree to extend trade truce by six months。The move comes as Trump considers tighter US chip restrictions, a move criticised by Beijing.",
               "sources": [
-                "Al Jazeera"
+                "France 24",
+                "BBC World"
               ],
-              "url": "https://www.aljazeera.com/economy/2026/12/23/anthropics-safety-controls-insufficient-to-stop-rogue-ai-researchers-say?traffic_source=rss",
+              "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
               ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "Al Jazeera",
-              "date_flags": [],
-              "flag": "单源待核",
-              "fill": true,
-              "fillReason": "独立源不足"
-            },
-            {
-              "id": "fill-d2-ArgentinaHeavysent",
-              "text": "Argentina: Heavy sentences handed down in Diego Maradona death trial。Six healthcare professionals were sentenced to prison for their role in Diego Maradona's death. His family members had reported inadequate medical equ",
-              "sources": [
-                "France 24"
-              ],
-              "url": "https://www.france24.com/en/tv-shows/sports/20261223-argentina-heavy-sentences-handed-down-in-diego-maradona-death-trial",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
+              "independent_count": 2,
               "roles": [
                 "independent"
               ],
               "divergence": "",
               "fresh_anchor": true,
               "anchor": "France 24",
-              "date_flags": [],
-              "flag": "单源待核",
-              "fill": true,
-              "fillReason": "独立源不足"
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ]
             },
             {
-              "id": "fill-d2-CambridgeAsksChanc",
-              "text": "Cambridge Asks Chancellor to Step Back Amid Misconduct Investigation。Chris Smith, who holds the largely ceremonial position of chancellor at the prestigious British university, has denied accusations of sexual misconduc",
+              "id": "fill-d2-AsTrumpPushesCubaf",
+              "text": "As Trump Pushes Cuba for New Leader, a Castro Heir Steps Forward。With the Trump administration squeezing Cuba, its deputy prime minister has taken a central role and has been pushed as a potential future leader.",
               "sources": [
                 "NYT"
               ],
-              "url": "https://www.nytimes.com/2026/12/22/world/europe/cambridge-chancellor.html",
+              "url": "https://www.nytimes.com/2026/12/23/world/americas/cuba-trump-castro-heir-oscar-perez-oliva.html",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -860,23 +804,23 @@
               "fillReason": "独立源不足"
             },
             {
-              "id": "fill-d2-ChinareportsfirstM",
-              "text": "China reports first MERS virus cases in over a decade。The severe respiratory disease is mainly transmitted by camels, but none of the three people reported any contact, the World Health Organization said.",
+              "id": "fill-d2-A股收评超2900只个股飘红三大指数",
+              "text": "A股收评：超2900只个股飘红，三大指数集体...",
               "sources": [
-                "Washington Post"
+                "中国新闻网"
               ],
-              "url": "https://www.washingtonpost.com/world/2026/12/22/china-reports-first-mers-virus-cases-over-decade/",
-              "bloc": "其他",
+              "url": "https://www.chinanews.com.cn/cj/2026/12-24/10754084.shtml",
+              "bloc": "官方",
               "blocs": [
-                "其他"
+                "官方"
               ],
               "independent_count": 1,
               "roles": [
-                "background"
+                "wire"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "Washington Post",
+              "anchor": "中国新闻网",
               "date_flags": [],
               "flag": "单源待核",
               "fill": true,
@@ -884,11 +828,11 @@
             }
           ],
           "coverage": {
-            "verified": 5,
-            "top": 5,
-            "filled": 5,
+            "verified": 8,
+            "top": 8,
+            "filled": 2,
             "target": 10,
-            "candidates": 172,
+            "candidates": 159,
             "blocs": [
               "国内",
               "外媒国内版",
@@ -911,54 +855,54 @@
           "title": "候补 · 待核",
           "items": [
             {
-              "id": "d2-2027年美元展望加息结束未必是美元",
-              "text": "2027年美元展望：加息结束未必是美元拐点",
+              "id": "d2-AsTrumpPushesCubaf",
+              "text": "As Trump Pushes Cuba for New Leader, a Castro Heir Steps Forward。With the Trump administration squeezing Cuba, its deputy prime minister has taken a central role and has been pushed as a potential future leader.",
               "sources": [
-                "财新"
+                "NYT"
               ],
-              "url": "https://opinion.caixin.com/2026-12-23/102518099.html",
-              "bloc": "国内",
+              "url": "https://www.nytimes.com/2026/12/23/world/americas/cuba-trump-castro-heir-oscar-perez-oliva.html",
+              "bloc": "其他",
               "blocs": [
-                "国内"
+                "其他"
               ],
               "independent_count": 1,
               "roles": [
-                "independent"
+                "background"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "财新",
+              "anchor": "NYT",
               "date_flags": [],
               "flag": "单源待核"
             },
             {
-              "id": "d2-Anthropicssafetyco",
-              "text": "Anthropic’s safety controls cannot stop rogue AI, report finds。AI agents had &#039;many straightforward opportunities&#039; to subvert oversight, METR report says.",
+              "id": "d2-A股收评超2900只个股飘红三大指数",
+              "text": "A股收评：超2900只个股飘红，三大指数集体...",
               "sources": [
-                "Al Jazeera"
+                "中国新闻网"
               ],
-              "url": "https://www.aljazeera.com/economy/2026/12/23/anthropics-safety-controls-insufficient-to-stop-rogue-ai-researchers-say?traffic_source=rss",
-              "bloc": "国际",
+              "url": "https://www.chinanews.com.cn/cj/2026/12-24/10754084.shtml",
+              "bloc": "官方",
               "blocs": [
-                "国际"
+                "官方"
               ],
               "independent_count": 1,
               "roles": [
-                "independent"
+                "wire"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "Al Jazeera",
+              "anchor": "中国新闻网",
               "date_flags": [],
               "flag": "单源待核"
             },
             {
-              "id": "d2-ArgentinaHeavysent",
-              "text": "Argentina: Heavy sentences handed down in Diego Maradona death trial。Six healthcare professionals were sentenced to prison for their role in Diego Maradona's death. His family members had reported inadequate medical equ",
+              "id": "d2-Badweatherthreaten",
+              "text": "Bad weather threatens havoc on US holiday travel。Holiday travelers in the United States braced Wednesday for bruising winter storms that were expected to result in airport delays and dangerous road c",
               "sources": [
                 "France 24"
               ],
-              "url": "https://www.france24.com/en/tv-shows/sports/20261223-argentina-heavy-sentences-handed-down-in-diego-maradona-death-trial",
+              "url": "https://www.france24.com/en/americas/20261223-bad-weather-threatens-havoc-on-us-holiday-travel",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -974,23 +918,86 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-CambridgeAsksChanc",
-              "text": "Cambridge Asks Chancellor to Step Back Amid Misconduct Investigation。Chris Smith, who holds the largely ceremonial position of chancellor at the prestigious British university, has denied accusations of sexual misconduc",
+              "id": "d2-Boliviafloodsdestr",
+              "text": "Bolivia floods destroy homes as El Nino brings heavy rains。Residents in Bolivia&#039;s La Joya community are searching through mud and debris after a river overflowed.",
               "sources": [
-                "NYT"
+                "Al Jazeera"
               ],
-              "url": "https://www.nytimes.com/2026/12/22/world/europe/cambridge-chancellor.html",
-              "bloc": "其他",
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/24-12-msv-bolivia-floods-el-nino-la-joya?traffic_source=rss",
+              "bloc": "国际",
               "blocs": [
-                "其他"
+                "国际"
               ],
               "independent_count": 1,
               "roles": [
-                "background"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "NYT",
+              "anchor": "Al Jazeera",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-CART医疗服务费用纳入医保意味着什",
+              "text": "CAR-T医疗服务费用纳入医保，意味着什么？",
+              "sources": [
+                "央视新闻"
+              ],
+              "url": "https://news.cctv.com/2026/12/24/ARTILGm5fWJhbU7Ah2eak3UE261224.shtml",
+              "bloc": "官方",
+              "blocs": [
+                "官方"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "anchor"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "央视新闻",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-CanWestAfricastaye",
+              "text": "Can West Africa stay economically united after the Sahel split?。Trade and transport links still bind the Sahel states to their former ECOWAS partners.",
+              "sources": [
+                "Al Jazeera"
+              ],
+              "url": "https://www.aljazeera.com/news/2026/12/24/can-west-africa-stay-economically-united-after-the-sahel-split?traffic_source=rss",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "Al Jazeera",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Chileanpoliceclash",
+              "text": "Chilean police clash with protestors over copper mine spill。Chilean police used water cannons against protesters demonstrating outside Anglo American’s offices in Santiago.",
+              "sources": [
+                "Al Jazeera"
+              ],
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/chilean-police-clash-with-protestors-over-copper-mine-spill?traffic_source=rss",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "Al Jazeera",
               "date_flags": [],
               "flag": "单源待核"
             },
@@ -1016,12 +1023,54 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-ColombiaMaybeClosi",
-              "text": "Colombia May be Closing ‘Fragmentos,’ a Peace Monument Made of 9,000 Melted Guns。Doris Salcedo’s “Fragmentos” was made from weapons carried by Latin America’s largest rebel army. The installation commemorates a landmark peace agree",
+              "id": "d2-CristianoRonaldosc",
+              "text": "Cristiano Ronaldo scores 992nd goal as Al-Nassr win Super Cup。After scoring in the Saudi Super Cup final for his club, Al-Nassr, Cristiano Ronaldo is now just eight goals away from reaching the historic and symbo",
               "sources": [
-                "NYT"
+                "France 24"
               ],
-              "url": "https://www.nytimes.com/2026/12/22/world/americas/colombia-doris-salcedo-fragmentos.html",
+              "url": "https://www.france24.com/en/tv-shows/sports/20261224-cristiano-ronaldo-scores-992nd-goal-as-al-nassr-win-super-cup",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "France 24",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-DNA动了跟随爆款BGM回顾精彩20",
+              "text": "DNA动了 跟随爆款BGM回顾精彩2026",
+              "sources": [
+                "中国新闻网"
+              ],
+              "url": "https://www.chinanews.com.cn/shipin/2026/12-24/news1078850.shtml",
+              "bloc": "官方",
+              "blocs": [
+                "官方"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "wire"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "中国新闻网",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-DangerposedbyRussi",
+              "text": "Danger posed by Russia will intensify in 2027, European governments say。In a strategic shift, Russia’s military intelligence agency, the GRU, has been tasked with recruiting more-capable proxy agents for its hybrid war aga",
+              "sources": [
+                "Washington Post"
+              ],
+              "url": "https://www.washingtonpost.com/world/2026/12/23/danger-posed-by-russia-will-intensify-2027-european-governments-say/",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -1032,7 +1081,28 @@
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "NYT",
+              "anchor": "Washington Post",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-DozenskilledbyElNi",
+              "text": "Dozens killed by El Niño-fueled heavy rain in Peru。At least 54 people were killed and 60 remain missing after a mud-and-rock avalanche swept across a highway in southeastern Peru, burying vehicles and ",
+              "sources": [
+                "France 24"
+              ],
+              "url": "https://www.france24.com/en/americas/20261224-dozens-killed-by-el-ni%C3%B1o-fueled-heavy-rain-in-peru",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "France 24",
               "date_flags": [],
               "flag": "单源待核"
             },
@@ -1058,12 +1128,33 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-ForFirstTimeSince1",
-              "text": "For First Time Since 1940s, Steelworks in Ukrainian City Go Cold。The hometown of President Volodymyr Zelensky is preparing for the potential loss of thousands of jobs at a plant that has become a target for Russia’s",
+              "id": "d2-Finlandshootsdownf",
+              "text": "Finland shoots down flying object, probes suspected airspace violation。Authorities launch probe into suspected territorial violation after shooting down a possible drone or missile.",
+              "sources": [
+                "Al Jazeera"
+              ],
+              "url": "https://www.aljazeera.com/news/2026/12/24/finland-shoots-down-flying-object-probes-suspected-airspace-violation?traffic_source=rss",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "Al Jazeera",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-ForDecadesHeUnclog",
+              "text": "For Decades, He Unclogged Mexico City’s Sewers. No One Wants to Replace Him.。For 43 years, Julio César Cu Cámara has plunged into the Mexican capital’s sewer system. With no successor in sight, he has no plans to retire.",
               "sources": [
                 "NYT"
               ],
-              "url": "https://www.nytimes.com/2026/12/22/world/europe/ukraine-steel-kryvyi-rih.html",
+              "url": "https://www.nytimes.com/2026/12/23/world/americas/mexico-city-sewer-drains-diver.html",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -1079,12 +1170,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Francefacesdrugcri",
-              "text": "France faces drug 'crisis' amid record cocaine seizures。French authorities seized a record 84 tonnes of cocaine in 2025, up from 54 tonnes the previous year, the country's anti-drugs agency said Tuesday, wa",
+              "id": "d2-HedrewamacheteRisi",
+              "text": "‘He drew a machete’: Rising tensions in Bangladesh more than 2 years after revolution。Tensions are high in Bangladesh as former Prime Minister Sheikh Hasina, who fled the country following student protests against her autocratic rule in",
               "sources": [
                 "France 24"
               ],
-              "url": "https://www.france24.com/en/france/20261222-france-faces-drug-crisis-amid-record-cocaine-seizures",
+              "url": "https://www.france24.com/en/asia-pacific/20261223-he-drew-a-machete-rising-tensions-in-bangladesh-more-than-2-years-after-revolution",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1100,12 +1191,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Germanyarrests2Lat",
-              "text": "Germany arrests 2 Latvians over alleged arson plot against drone parts firm。Police say the men hid materials for Molotov cocktails near the company, which makes components used in Ukraine.",
+              "id": "d2-Hewantstotellstori",
+              "text": "‘He wants to tell stories again’: How reading sessions help Gaza children。Gaza reading campaing gives children space to express themselves, reconnect with learning and find moments of joy.",
               "sources": [
                 "Al Jazeera"
               ],
-              "url": "https://www.aljazeera.com/news/2026/12/23/germany-arrests-2-latvians-over-alleged-arson-plot-against-drone-parts-firm?traffic_source=rss",
+              "url": "https://www.aljazeera.com/news/2026/12/24/he-wants-to-tell-stories-again-how-reading-sessions-help-gaza-children?traffic_source=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1121,54 +1212,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Greenlandleaderfea",
-              "text": "Greenland leader feared being seized by U.S. like Venezuela’s Maduro。As NATO allies reacted angrily to President Donald Trump's demand to own Greenland, Prime Minister Jens-Frederik Nielsen said his government braced fo",
-              "sources": [
-                "Washington Post"
-              ],
-              "url": "https://www.washingtonpost.com/world/2026/12/21/greenland-leader-feared-being-seized-by-us-like-venezuelas-maduro/",
-              "bloc": "其他",
-              "blocs": [
-                "其他"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "background"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "Washington Post",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Hezbollahsupporter",
-              "text": "Hezbollah supporters block many roads in Lebanon’s Beirut。This is a breaking news story.",
-              "sources": [
-                "Al Jazeera"
-              ],
-              "url": "https://www.aljazeera.com/news/2026/12/23/hezbollah-supporters-block-many-roads-in-lebanons-beirut?traffic_source=rss",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "Al Jazeera",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-IcelandicPoliceKil",
-              "text": "Icelandic Police Kill Polar Bears That Came Ashore。Polar bears are not native to Iceland, and sightings are rare. A conservation group said this pair may have drifted south from Greenland on an ice flo",
+              "id": "d2-HowClintEastwoodsT",
+              "text": "How Clint Eastwood’s ‘The Good, the Bad and the Ugly’ Put This Spanish Village on the Map。Mr. Eastwood filmed “The Good, the Bad and the Ugly” near Salas de los Infantes, and the town has never forgotten it. His death “hit us like a bucket ",
               "sources": [
                 "NYT"
               ],
-              "url": "https://www.nytimes.com/2026/12/22/world/europe/iceland-polar-bears.html",
+              "url": "https://www.nytimes.com/2026/12/23/world/europe/spain-village-clint-eastwood.html",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -1180,6 +1229,27 @@
               "divergence": "",
               "fresh_anchor": true,
               "anchor": "NYT",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-HowthepinkcityofTo",
+              "text": "How the ‘pink city’ of Toulouse became France’s third largest。Since 1901, France's three largest cities haven’t changed: Paris on top, then Marseilles with the Mediterranean at its doorstep and finally Lyon, the ",
+              "sources": [
+                "France 24"
+              ],
+              "url": "https://www.france24.com/en/france/20261223-you-have-heard-of-paris-but-what-about-france-new-third-most-popular-city-toulouse",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "France 24",
               "date_flags": [],
               "flag": "单源待核"
             },
@@ -1205,75 +1275,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-IndiaBarsForeigner",
-              "text": "India Bars Foreigners From Protests Deemed Against ‘Interests of the State’。The new rules, which also cover speech, strikes and other activities, come months after youth-led protests challenged the governing party’s grip on po",
-              "sources": [
-                "NYT"
-              ],
-              "url": "https://www.nytimes.com/2026/12/22/world/asia/india-foreigner-protests.html",
-              "bloc": "其他",
-              "blocs": [
-                "其他"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "background"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "NYT",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-JudgeIssuesArrestW",
-              "text": "Judge Issues Arrest Warrants Over 2020 Beirut Port Explosion。The decision, years after an explosion that killed over 200 people, came despite sustained political pressure that has threatened to delay the investi",
-              "sources": [
-                "NYT"
-              ],
-              "url": "https://www.nytimes.com/2026/12/22/world/middleeast/lebanon-beirut-port-explosion-2020-arrest-warrants.html",
-              "bloc": "其他",
-              "blocs": [
-                "其他"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "background"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "NYT",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-LatinAmericasOldes",
-              "text": "Latin America’s Oldest Democracy is Facing a Stress Test。Right-wing leaders have tried to weaken judges, prosecutors and journalists, straining the checks that have helped make Costa Rica one of Latin Americ",
-              "sources": [
-                "NYT"
-              ],
-              "url": "https://www.nytimes.com/2026/12/22/world/americas/costa-rica-democracy.html",
-              "bloc": "其他",
-              "blocs": [
-                "其他"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "background"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "NYT",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-LiveRussianballist",
-              "text": "Live: Russian ballistic missiles strike Kyiv and Zaporizhzhia ahead of holiday ceasefires。Russian attacks killed nine people in southeastern Ukraine on Tuesday, while ballistic missiles struck Kyiv, damaging homes, a school and critical inf",
+              "id": "d2-LiveUkrainiandrone",
+              "text": "Live: Ukrainian drone strikes reportedly kill two overnight despite Christmas truce。Ukrainian drone strikes ​killed two people and injured another six in two Russian provinces overnight, ⁠its governors said on Thursday. Rostov governo",
               "sources": [
                 "France 24"
               ],
-              "url": "https://www.france24.com/en/europe/20261223-live-russian-ballistic-missiles-strike-kyiv-and-zaporizhzhia-ahead-of-holiday-ceasefires",
+              "url": "https://www.france24.com/en/europe/20261224-live-ukrainian-drone-strikes-kill-two-people-in-russia-overnight-say-governors",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1289,33 +1296,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Mexicanfishermansa",
-              "text": "Mexican fisherman says SpaceX is hurting his catch。A Mexican fisherman says repeated SpaceX rocket launches across the border in Texas are scaring away fish.",
-              "sources": [
-                "Al Jazeera"
-              ],
-              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/mexican-fisherman-says-spacex-is-hurting-his-catch?traffic_source=rss",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "Al Jazeera",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Musichealsexplosio",
-              "text": "‘Music heals; explosions kill’: Ukrainian soldier swaps front line for bartending at Kyiv raves。Stan, a 35-year-old National Guard soldier, returns to bartending at Kyiv's techno festivals when on leave from the front line. A former psychology st",
+              "id": "d2-Pakistaniairstrike",
+              "text": "Pakistani air strikes kill several in Afghanistan as cross-border fighting escalates。Pakistani air strikes killed at least eight civilians in eastern Afghanistan on Wednesday, according to the United Nations, prompting Afghan forces to",
               "sources": [
                 "France 24"
               ],
-              "url": "https://www.france24.com/en/europe/20261223-music-explosions-kill-ukrainian-soldier-front-line-bartending-kyiv-raves",
+              "url": "https://www.france24.com/en/asia-pacific/20261224-pakistani-airstrikes-kill-several-in-afghanistan-as-cross-border-fighting-escalates",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1331,12 +1317,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-OnIsraeliStreetsan",
-              "text": "On Israeli Streets and U.S. Media, Netanyahu Pushes to Topple New Government。The former prime minister took his campaign to the American airwaves shortly before his successor, Gadi Eisenkot, was set to meet President Trump.",
+              "id": "d2-ProtestsBringBeiru",
+              "text": "Protests Bring Beirut to Near Standstill as Hezbollah Supporters Escalate Government Standoff。The protests, in their third week, are a growing dilemma for the Lebanese government, which is seeking to disarm the militant group without igniting a",
               "sources": [
                 "NYT"
               ],
-              "url": "https://www.nytimes.com/2026/12/22/world/middleeast/netanyahu-undermine-eisenkot-government.html",
+              "url": "https://www.nytimes.com/2026/12/23/world/middleeast/lebanon-beirut-protests-hezbollah.html",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -1352,33 +1338,33 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Planesdiceylanding",
-              "text": "Plane’s dicey landing in Las Vegas。A United Airlines plane has had a near miss in Las Vegas as strong winds forced it to abort its landing.",
+              "id": "d2-RussianIntelligenc",
+              "text": "Russian Intelligence Troops Creep Toward a Ukrainian City in the Kremlin’s Sights。The presence of members of Russia’s military intelligence signals that Russia is turning its attention to Zaporizhzhia.",
               "sources": [
-                "Al Jazeera"
+                "NYT"
               ],
-              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/planes-dicey-landing-in-las-vegas?traffic_source=rss",
-              "bloc": "国际",
+              "url": "https://www.nytimes.com/2026/12/23/world/europe/ukraine-zaporizhzhia-russia.html",
+              "bloc": "其他",
               "blocs": [
-                "国际"
+                "其他"
               ],
               "independent_count": 1,
               "roles": [
-                "independent"
+                "background"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "Al Jazeera",
+              "anchor": "NYT",
               "date_flags": [],
               "flag": "单源待核"
             },
             {
-              "id": "d2-Polandarrestsfouri",
-              "text": "Poland arrests four in alleged Russian plot to torch Ukrainian warehouse。Officials have warned of Russia’s growing reliance on low-level operatives recruited locally to carry out sabotage that avoids any direct connection t",
+              "id": "d2-Russiaseekstoresto",
+              "text": "Russia seeks to restore brutal founder of Soviet secret police to glory。A campaign to reinstate a statue of Felix Dzerzhinsky in Moscow is gaining steam as part of a wider push to rehabilitate his image and, critics say, t",
               "sources": [
                 "Washington Post"
               ],
-              "url": "https://www.washingtonpost.com/world/2026/12/21/poland-arrests-four-alleged-russian-plot-torch-ukrainian-warehouse/",
+              "url": "https://www.washingtonpost.com/world/2026/12/23/russia-seeks-restore-brutal-founder-soviet-secret-police-glory/",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -1394,54 +1380,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Senegalsecures2bil",
-              "text": "Senegal secures $2 billion IMF loan as debt restructuring looms。Senegal on Monday secured a $2 billion IMF rescue programme as it confronts a debt crisis fuelled by years of undisclosed borrowing. The West African ",
-              "sources": [
-                "France 24"
-              ],
-              "url": "https://www.france24.com/en/africa/20261223-senegal-secures-2-billion-imf-loan-as-debt-restructuring-looms",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "France 24",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Singaporeappointsi",
-              "text": "Singapore appoints inspector as Megaspeed investigation widens。A cabinet minister said the inspector “will have full powers to go in and look at records, talk to everyone” after allegations that the firm diverted ",
-              "sources": [
-                "Washington Post"
-              ],
-              "url": "https://www.washingtonpost.com/world/2026/12/21/singapore-appoints-inspector-megaspeed-investigation-widens/",
-              "bloc": "其他",
-              "blocs": [
-                "其他"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "background"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "Washington Post",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-SyriawantsAssadreg",
-              "text": "Syria wants Assad regime to face justice, but returns from Russia unlikely。Bashar al-Assad is living an isolated life in Russia, but his extradition is still a longshot, analysts say.",
+              "id": "d2-Saudiforcesdownmis",
+              "text": "Saudi forces down missile, drones as Houthis claim hits on energy sites。Houthis claim attacks on 3 energy sites in Saudi Arabia after strikes hit Sanaa, al-Jawf, Taiz, Saada, Ibb, Dhale, Lahj.",
               "sources": [
                 "Al Jazeera"
               ],
-              "url": "https://www.aljazeera.com/news/2026/12/23/syria-wants-assad-regime-to-face-justice-but-returns-from-russia-unlikely?traffic_source=rss",
+              "url": "https://www.aljazeera.com/news/2026/12/24/saudi-forces-down-missile-drones-as-houthis-claim-hits-on-energy-sites?traffic_source=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1457,8 +1401,50 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Thelongestnightend",
-              "text": "The longest night ends at Stonehenge, with drums, druids and a biker king。Thousands get up close and personal with these ancient standing stones each year at solstice, sending off the year's longest night with chants, drums ",
+              "id": "d2-Serbiasexcentralba",
+              "text": "Serbia’s ex-central bank chief Dejan Soskic asked to form next government。Student movement that won October&#039;s election names Soskic its prime minister designate.",
+              "sources": [
+                "Al Jazeera"
+              ],
+              "url": "https://www.aljazeera.com/news/2026/12/24/serbias-ex-central-bank-chief-dejan-soskic-asked-to-form-next-government?traffic_source=rss",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "Al Jazeera",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Spainsconservative",
+              "text": "Spain's conservatives take control of new parliament with support from far right。Spain's conservative Popular Party took control of both chambers in Spain's newly elected parliament on Wednesday thanks to support from far-right Vox",
+              "sources": [
+                "France 24"
+              ],
+              "url": "https://www.france24.com/en/europe/20261223-spain-conservatives-take-control-of-new-parliament-with-support-from-far-right",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "France 24",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Spendingwintersols",
+              "text": "Spending winter solstice with the druids at Stonehenge。Thousands get up close and personal with these ancient standing stones each year at solstice, sending off the year's longest night with chants, drums ",
               "sources": [
                 "Washington Post"
               ],
@@ -1478,12 +1464,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-TopDemocratsaysTru",
-              "text": "Top Democrat says Trump needs Congress’s approval for any military action in Cuba。Sen. Jack Reed (D-Rhode Island), the incoming chairman of the Senate Armed Services Committee, forcefully warned against circumventing Congress.",
+              "id": "d2-SyriasRichDiversit",
+              "text": "Syria’s Rich Diversity: A Source of Strength or Strife?。The country has long been a mosaic of religious and ethnic groups. The civil war in Syria aggravated tensions among them. Now it’s trying to piece soc",
               "sources": [
-                "Washington Post"
+                "NYT"
               ],
-              "url": "https://www.washingtonpost.com/politics/2026/12/21/top-democrat-says-trump-needs-congresss-approval-any-military-action-cuba/",
+              "url": "https://www.nytimes.com/2026/12/23/world/middleeast/syria-population-ethnic-religious-groups.html",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -1494,17 +1480,59 @@
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "Washington Post",
+              "anchor": "NYT",
               "date_flags": [],
               "flag": "单源待核"
             },
             {
-              "id": "d2-UKmanfilmedthreate",
-              "text": "UK man filmed threatening to ‘go to mosque and kill’。UK police have arrested a 41-year-old man after he was filmed threatening to ‘go to a mosque and kill as many as I can’.",
+              "id": "d2-TalibanGiveUSDNAfo",
+              "text": "Taliban Give U.S. DNA for Mahmood Habibi, Missing in Afghanistan。Mahmood Shah Habibi disappeared in Afghanistan in 2022 about a week after the C.I.A. killed Al Qaeda’s leader in Kabul. Afghan officials had previousl",
+              "sources": [
+                "NYT"
+              ],
+              "url": "https://www.nytimes.com/2026/12/23/world/asia/taliban-mahmood-habibi-dna.html",
+              "bloc": "其他",
+              "blocs": [
+                "其他"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "background"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "NYT",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-TheJapaneseWomenon",
+              "text": "The Japanese Women on a Patriotic Mission to Have More Babies。With the population in rapid decline, conservative activists want young people to have more children and “preserve Japan’s traditional culture.”",
+              "sources": [
+                "NYT"
+              ],
+              "url": "https://www.nytimes.com/2026/12/23/world/asia/japan-fertility-population.html",
+              "bloc": "其他",
+              "blocs": [
+                "其他"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "background"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "NYT",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Trumpsigns14trilli",
+              "text": "Trump signs $1.4 trillion farm bill into law。US President Donald Trump signed a nearly $1.4 trillion farm bill into law.",
               "sources": [
                 "Al Jazeera"
               ],
-              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/23/uk-man-filmed-threatening-to-go-to-mosque-and?traffic_source=rss",
+              "url": "https://www.aljazeera.com/video/newsfeed/2026/12/24/trump-signs-1-4-trillion-farm-bill-into-law?traffic_source=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1520,33 +1548,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-UNsaysexceptionalE",
-              "text": "UN says ‘exceptional’ El Nino will peak in January, then remain strong。WMO says 2026 is among the hottest years on record as El Nino strengthens, and warns that 2027 could be even hotter.",
-              "sources": [
-                "Al Jazeera"
-              ],
-              "url": "https://www.aljazeera.com/news/2026/12/23/un-says-exceptional-el-nino-will-peak-in-january-then-remain-strong?traffic_source=rss",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "Al Jazeera",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-USforcesconductmil",
-              "text": "US forces conduct military exercises near Cuba as pressure mounts on Havana。The US military said Tuesday it was conducting maritime and amphibious exercises near Cuba, as President Donald Trump escalates pressure on the island",
+              "id": "d2-UNgivesfinalapprov",
+              "text": "UN gives final approval to Catherine Pollard as caretaker secretary-general。Guyanese diplomat Catherine Pollard was sworn in as the United Nations' interim leader Wednesday after the world body's General Assembly ratified her ",
               "sources": [
                 "France 24"
               ],
-              "url": "https://www.france24.com/en/americas/20261223-us-forces-conduct-military-exercises-near-cuba-as-pressure-mounts-on-havana",
+              "url": "https://www.france24.com/en/americas/20261223-un-gives-final-approval-to-catherine-pollard-as-caretaker-secretary-general",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1562,12 +1569,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-USforceslaunchstri",
-              "text": "U.S. forces launch strike in Iraq against Iranian-backed militia, official says。The action in Iraq occurred as the Iran war remains unresolved.",
+              "id": "d2-USBritaincallforJi",
+              "text": "U.S., Britain call for Jimmy Lai’s release amid his hospitalization。The family of the 79-year-old Hong Kong democracy advocate has warned he could die in prison.",
               "sources": [
                 "Washington Post"
               ],
-              "url": "https://www.washingtonpost.com/world/2026/12/21/us-forces-launch-strike-iraq-against-iran-backed-militia-official-says/",
+              "url": "https://www.washingtonpost.com/world/2026/12/23/jimmy-lai-hospitalized-us-uk-urge-democracy-advocates-release/",
               "bloc": "其他",
               "blocs": [
                 "其他"
@@ -1583,12 +1590,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-USsaysallSomaliref",
-              "text": "US says all Somali refugees must leave by February 15 or face deportation。Over 4,000 legally admitted Somali refugees face February deadline to self-deport or risk immediate removal, DHS warns.",
+              "id": "d2-USjudgehaltsTrumpa",
+              "text": "US judge halts Trump administration’s bid to expel Somali refugees。Campaigners welcome stay order, describing the administration&#039;s bid to expel Somali refugees as a &#039;baseless attack&#039;.",
               "sources": [
                 "Al Jazeera"
               ],
-              "url": "https://www.aljazeera.com/news/2026/12/23/us-says-all-somali-refugees-must-leave-by-february-15-or-face-deportation?traffic_source=rss",
+              "url": "https://www.aljazeera.com/news/2026/12/24/us-judge-halts-trump-administrations-bid-to-expel-somali-refugees?traffic_source=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1625,54 +1632,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-UpstateNewYorkgove",
-              "text": "Upstate New York governments sue Trump over Lake Ontario name change。The lawsuit from Monroe County and the city of Rochester challenges President Donald Trump’s authority to change the name to Lake America.",
-              "sources": [
-                "Washington Post"
-              ],
-              "url": "https://www.washingtonpost.com/politics/2026/12/21/city-rochester-new-york-sues-trump-administration-over-lake-america-name/",
-              "bloc": "其他",
-              "blocs": [
-                "其他"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "background"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "Washington Post",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-WhattoKnowAboutthe",
-              "text": "What to Know About the Anti-Government Protests in Israel。Thousands of right-wing Israelis have rallied against Prime Minister Gadi Eisenkot’s government, in demonstrations that have often targeted the Arab m",
-              "sources": [
-                "NYT"
-              ],
-              "url": "https://www.nytimes.com/2026/12/22/world/middleeast/what-to-know-about-the-anti-government-protests-in-israel.html",
-              "bloc": "其他",
-              "blocs": [
-                "其他"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "background"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "NYT",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-WhyancientGreecean",
-              "text": "Why ancient Greece and Rome still matter to the European far right。Nazism and fascism evoked their own versions of the ancient past for their agendas – a strategy employed today.",
+              "id": "d2-WhyIfindlittlecomf",
+              "text": "Why I find little comfort in the Christmas truce in Ukraine。Even on days when the fighting stops, we cannot escape the memories of war or the fear of what comes next.",
               "sources": [
                 "Al Jazeera"
               ],
-              "url": "https://www.aljazeera.com/features/2026/12/23/why-ancient-greece-and-rome-still-matter-to-the-european-far-right?traffic_source=rss",
+              "url": "https://www.aljazeera.com/opinions/2026/12/24/why-i-find-little-comfort-in-the-christmas-truce-in-ukraine?traffic_source=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -1688,12 +1653,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-万里同归新时代文物追索返还成果展在中",
-              "text": "“万里同归——新时代文物追索返还成果展”在中国国家博物馆开幕",
+              "id": "d2-一渔船在辽宁锦州海域发生翻扣7人失联",
+              "text": "一渔船在辽宁锦州海域发生翻扣 7人失联",
               "sources": [
                 "中国新闻网"
               ],
-              "url": "https://www.chinanews.com.cn/tp/hd2011/2026/12-22/1214608.shtml",
+              "url": "https://www.chinanews.com.cn/gn/2026/12-24/10754053.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -1709,23 +1674,23 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-世界气象组织表示厄尔尼诺现象预计于明",
-              "text": "世界气象组织表示 厄尔尼诺现象预计于明年1月达到峰值",
+              "id": "d2-上海网约车新政施行三日运力回升运价微",
+              "text": "上海网约车新政施行三日：运力回升、运价微涨",
               "sources": [
-                "央视新闻"
+                "财新"
               ],
-              "url": "https://tv.cctv.com/2026/12/23/VIDEjaZJKFz41k71TRtxfsk7261223.shtml",
-              "bloc": "官方",
+              "url": "https://companies.caixin.com/2026-12-24/102518482.html",
+              "bloc": "国内",
               "blocs": [
-                "官方"
+                "国内"
               ],
               "independent_count": 1,
               "roles": [
-                "anchor"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "央视新闻",
+              "anchor": "财新",
               "date_flags": [],
               "flag": "单源待核"
             },
@@ -1751,33 +1716,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-中国最长海底公路隧道服务隧道实现贯通",
-              "text": "中国最长海底公路隧道服务隧道实现贯通",
+              "id": "d2-中央企业资产总额首次突破百万亿元",
+              "text": "中央企业资产总额首次突破百万亿元",
               "sources": [
                 "中国新闻网"
               ],
-              "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753432.shtml",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "wire"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "中国新闻网",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-中国高能同步辐射光源通过国家验收面向",
-              "text": "中国高能同步辐射光源通过国家验收面向全...",
-              "sources": [
-                "中国新闻网"
-              ],
-              "url": "https://www.chinanews.com.cn/gn/2026/12-23/10753463.shtml",
+              "url": "https://www.chinanews.com.cn/cj/2026/12-24/10754052.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -1814,12 +1758,54 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-全国老旧水库改造首批项目开工",
-              "text": "全国老旧水库改造首批项目开工",
+              "id": "d2-人事观察递补中委两个月58岁女高官邢",
+              "text": "人事观察｜递补中委两个月 58岁女高官邢善萍履新北京政协党组书记",
+              "sources": [
+                "财新"
+              ],
+              "url": "https://china.caixin.com/2026-12-24/102518515.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "财新",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-从利率分歧看全球资金流向",
+              "text": "从利率分歧看全球资金流向",
+              "sources": [
+                "财新"
+              ],
+              "url": "https://opinion.caixin.com/2026-12-24/102518461.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "财新",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-俄方若乌方违反节日停火俄将作大规模回",
+              "text": "俄方：若乌方违反节日停火 俄将作“大规模回应”",
               "sources": [
                 "央视新闻"
               ],
-              "url": "https://tv.cctv.com/2026/12/23/VIDED6hnem3KKcKiJWPyViYA261223.shtml",
+              "url": "https://news.cctv.com/2026/12/24/ARTI6l4Latd8n8pkrNs9OAfs261223.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -1835,33 +1821,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-创新药首发价格由哪些因素决定",
-              "text": "创新药首发价格，由哪些因素决定？",
-              "sources": [
-                "央视新闻"
-              ],
-              "url": "https://news.cctv.com/2026/12/23/ARTIWugnxrxBlOLkKeJTFQAO261223.shtml",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "anchor"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "央视新闻",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-厦金大桥厦门段海上主线桥完成交工验收",
-              "text": "厦金大桥（厦门段）海上主线桥完成交工验收 具备通车条件",
+              "id": "d2-厦金大桥厦门段建设者祝贺海上主线桥顺",
+              "text": "厦金大桥（厦门段）建设者祝贺海上主线桥顺利交工验收",
               "sources": [
                 "中国新闻网"
               ],
-              "url": "https://www.chinanews.com.cn/tp/hd2011/2026/12-22/1214643.shtml",
+              "url": "https://www.chinanews.com.cn/tp/hd2011/2026/12-23/1214735.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -1877,44 +1842,44 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-呼和浩特塞外千岛湖雾凇映飞羽",
-              "text": "呼和浩特：塞外“千岛湖”雾凇映飞羽",
+              "id": "d2-周天勇为什么GDP中居民收入分配偏少",
+              "text": "周天勇：为什么GDP中居民收入分配偏少",
               "sources": [
-                "中国新闻网"
+                "财新"
               ],
-              "url": "https://www.chinanews.com.cn/tp/hd2011/2026/12-23/1214658.shtml",
-              "bloc": "官方",
+              "url": "https://opinion.caixin.com/2026-12-24/102518522.html",
+              "bloc": "国内",
               "blocs": [
-                "官方"
+                "国内"
               ],
               "independent_count": 1,
               "roles": [
-                "wire"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "中国新闻网",
+              "anchor": "财新",
               "date_flags": [],
               "flag": "单源待核"
             },
             {
-              "id": "d2-商务部新闻发言人就两起行政处罚案答记",
-              "text": "商务部新闻发言人就两起行政处罚案答记者...",
+              "id": "d2-商务部中美经贸磋商相关安排延长至20",
+              "text": "商务部：中美经贸磋商相关安排延长至2027年7月10日",
               "sources": [
-                "中国新闻网"
+                "财新"
               ],
-              "url": "https://www.chinanews.com.cn/cj/2026/12-23/10753408.shtml",
-              "bloc": "官方",
+              "url": "https://international.caixin.com/2026-12-24/102518505.html",
+              "bloc": "国内",
               "blocs": [
-                "官方"
+                "国内"
               ],
               "independent_count": 1,
               "roles": [
-                "wire"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "中国新闻网",
+              "anchor": "财新",
               "date_flags": [],
               "flag": "单源待核"
             },
@@ -1940,44 +1905,23 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-图集星舰首次在同一任务中实现助推器及",
-              "text": "图集｜“星舰”首次在同一任务中实现助推器及飞船双回收",
+              "id": "d2-图片故事村口来了无人助餐车浙江松阳老",
+              "text": "【图片故事】村口来了无人助餐车 浙江松阳老人吃上准点热乎饭",
               "sources": [
-                "财新"
+                "中国新闻网"
               ],
-              "url": "https://photos.caixin.com/2026-12-22/102517738.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "财新",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-开启数九寒天未来10天多地气温将大起",
-              "text": "开启数九寒天 未来10天多地气温将大起大落",
-              "sources": [
-                "央视新闻"
-              ],
-              "url": "https://news.cctv.com/2026/12/23/ARTI0NOTyeN9IxO1qkSLowBu261223.shtml",
+              "url": "https://www.chinanews.com.cn/tp/hd2011/2026/12-23/1214752.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
               ],
               "independent_count": 1,
               "roles": [
-                "anchor"
+                "wire"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "央视新闻",
+              "anchor": "中国新闻网",
               "date_flags": [],
               "flag": "单源待核"
             },
@@ -2003,12 +1947,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-截至11月底我国电动汽车充电基础设施",
-              "text": "截至11月底 我国电动汽车充电基础设施超2606万个",
+              "id": "d2-新一轮寒潮影响我国多部门联动清雪防寒",
+              "text": "新一轮寒潮影响我国 多部门联动清雪防寒保民生",
               "sources": [
                 "央视新闻"
               ],
-              "url": "https://tv.cctv.com/2026/12/23/VIDEerr9hdqQ3VeQ6NIFZOqG261223.shtml",
+              "url": "https://tv.cctv.com/2026/12/24/VIDEDjk3xcBjNNws3p5N7KMa261224.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -2024,12 +1968,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-日本防卫大臣会正视辞职呼声",
-              "text": "日本防卫大臣：会正视辞职呼声",
+              "id": "d2-日本政府2027财年预算案大幅增加防",
+              "text": "日本政府2027财年预算案 大幅增加防卫费",
               "sources": [
                 "央视新闻"
               ],
-              "url": "https://news.cctv.com/2026/12/23/ARTIkaWsHnyG0kNMChQH8ECn261223.shtml",
+              "url": "https://tv.cctv.com/2026/12/24/VIDEEX5cXExNU0F0LUJKhMTo261224.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -2041,27 +1985,6 @@
               "divergence": "",
               "fresh_anchor": true,
               "anchor": "央视新闻",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-明年1月2月中国南方多省份低温雨雪冰",
-              "text": "明年1月、2月中国南方多省份低温雨雪冰冻...",
-              "sources": [
-                "中国新闻网"
-              ],
-              "url": "https://www.chinanews.com.cn/gn/2026/12-23/10753470.shtml",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "wire"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "中国新闻网",
               "date_flags": [],
               "flag": "单源待核"
             },
@@ -2087,12 +2010,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-李强在安徽河南调研时强调把三农工作放",
-              "text": "李强在安徽、河南调研时强调 把“三农”工作放在中国式现代化全局中推进...",
+              "id": "d2-李强将出席澜沧江湄公河合作第五次领导",
+              "text": "李强将出席澜沧江－湄公河合作第五次领导人会议",
               "sources": [
                 "中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心"
               ],
-              "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/dzygwyyw/202612/t20261216_8196469.html",
+              "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/dzygwyyw/202612/t20261224_8208230.html",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -2108,12 +2031,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-波兰前总理马尔钦凯维奇欧洲右翼政治日",
-              "text": "波兰前总理马尔钦凯维奇：欧洲右翼政治日趋激进 跨大西洋关系待反思",
+              "id": "d2-深圳本外币一体化资金池新规落地在即资",
+              "text": "深圳本外币一体化资金池新规落地在即 资金跨境调拨最快5分钟",
               "sources": [
                 "财新"
               ],
-              "url": "https://international.caixin.com/2026-12-23/102518061.html",
+              "url": "https://finance.caixin.com/2026-12-24/102518526.html",
               "bloc": "国内",
               "blocs": [
                 "国内"
@@ -2129,159 +2052,54 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-火线评论回眸与展望全球燃战火中美寻转",
-              "text": "火线评论｜【回眸与展望】全球燃战火 中美寻转圜",
+              "id": "d2-紧盯网红食品严查虚假宣传事关食品安全",
+              "text": "紧盯网红食品，严查虚假宣传！事关食品安全最新部署",
               "sources": [
-                "财新"
+                "央视新闻"
               ],
-              "url": "https://opinion.caixin.com/2026-12-23/102518127.html",
-              "bloc": "国内",
+              "url": "https://news.cctv.com/2026/12/23/ARTIeKb4NYuroxvR2oQ1ACwj261223.shtml",
+              "bloc": "官方",
               "blocs": [
-                "国内"
+                "官方"
               ],
               "independent_count": 1,
               "roles": [
-                "independent"
+                "anchor"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "财新",
+              "anchor": "央视新闻",
               "date_flags": [],
               "flag": "单源待核"
             },
             {
-              "id": "d2-美国在古巴附近加勒比海域军演古巴称已",
-              "text": "美国在古巴附近加勒比海域军演 古巴称已更新防御计划",
+              "id": "d2-草莓大量上市这些传言都是真的吗",
+              "text": "草莓大量上市 这些传言都是真的吗？",
               "sources": [
-                "财新"
+                "央视新闻"
               ],
-              "url": "https://international.caixin.com/2026-12-23/102518154.html",
-              "bloc": "国内",
+              "url": "https://tv.cctv.com/2026/12/24/VIDEXgWV54FNdPLExKgBi0Q5261224.shtml",
+              "bloc": "官方",
               "blocs": [
-                "国内"
+                "官方"
               ],
               "independent_count": 1,
               "roles": [
-                "independent"
+                "anchor"
               ],
               "divergence": "",
               "fresh_anchor": true,
-              "anchor": "财新",
+              "anchor": "央视新闻",
               "date_flags": [],
               "flag": "单源待核"
             },
             {
-              "id": "d2-能源内参电力法30年来首次大修推动建",
-              "text": "能源内参｜《电力法》30年来首次大修 推动建设新型电力系统；中国工程机械出口额再创新高 龙头企业加快海外制造布局",
-              "sources": [
-                "财新"
-              ],
-              "url": "https://www.caixin.com/2026-12-23/102518136.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "财新",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-超强厄尔尼诺的宏观预警",
-              "text": "超强厄尔尼诺的宏观“预警”",
-              "sources": [
-                "财新"
-              ],
-              "url": "https://opinion.caixin.com/2026-12-23/102518150.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "财新",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-降准降息的几种可能形式",
-              "text": "降准降息的几种可能形式",
-              "sources": [
-                "财新"
-              ],
-              "url": "https://opinion.caixin.com/2026-12-23/102518164.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "财新",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-面对面白重恩借鉴90年代改革经验如何",
-              "text": "面对面｜白重恩：借鉴90年代改革经验，如何理解“投资于改革”化解地方债务？",
-              "sources": [
-                "财新"
-              ],
-              "url": "https://economy.caixin.com/2026-12-23/102517795.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "财新",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-面对面白重恩跳出短期刺激如何真正释放",
-              "text": "面对面｜白重恩：跳出短期刺激，如何真正释放居民消费潜力？",
-              "sources": [
-                "财新"
-              ],
-              "url": "https://economy.caixin.com/2026-12-23/102517792.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": true,
-              "anchor": "财新",
-              "date_flags": [],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-2027国务院我为政府工作报告提建议",
-              "text": "2027“@国务院 我为政府工作报告提建议”网民建言征集活动",
+              "id": "d2-这个城市有点潮内蒙古呼伦贝尔山河留白",
+              "text": "【这个城市有点潮】内蒙古呼伦贝尔：山河留白 闯入辽阔北疆雪原",
               "sources": [
                 "中国新闻网"
               ],
-              "url": "https://actshow.chinanews.com/act/2027recommendation",
+              "url": "https://www.chinanews.com.cn/tp/hd2011/2026/12-23/1214680.shtml",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -2291,6 +2109,132 @@
                 "wire"
               ],
               "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "中国新闻网",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-面对面白重恩财政货币协同化债如何把握",
+              "text": "面对面｜白重恩：财政货币协同化债，如何把握二级市场购债的边界",
+              "sources": [
+                "财新"
+              ],
+              "url": "https://economy.caixin.com/2026-12-24/102517800.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "财新",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-风口散去方见真章为什么现在值得重看合",
+              "text": "风口散去方见真章：为什么现在值得重看合成石英砂",
+              "sources": [
+                "财新"
+              ],
+              "url": "https://opinion.caixin.com/2026-12-24/102518478.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "财新",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-香港上汽大通电动车坠落起火司机当场死",
+              "text": "香港上汽大通电动车坠落起火司机当场死亡 运输署提醒的士车队留意MIFA 7",
+              "sources": [
+                "财新"
+              ],
+              "url": "https://companies.caixin.com/2026-12-24/102518512.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "财新",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-香港又现跨境投资者集体维权家办涉假存",
+              "text": "香港又现跨境投资者集体维权 家办涉“假存单”陷兑付危机",
+              "sources": [
+                "财新"
+              ],
+              "url": "https://finance.caixin.com/2026-12-24/102518447.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "财新",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-黄河壶口瀑布流凌绘冬景壮美动人",
+              "text": "黄河壶口瀑布流凌绘冬景 壮美动人",
+              "sources": [
+                "中国新闻网"
+              ],
+              "url": "https://www.chinanews.com.cn/tp/hd2011/2026/12-23/1214729.shtml",
+              "bloc": "官方",
+              "blocs": [
+                "官方"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "wire"
+              ],
+              "divergence": "",
+              "fresh_anchor": true,
+              "anchor": "中国新闻网",
+              "date_flags": [],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-12月24日商务部新闻发言人黄玲在例",
+              "text": "12月24日，商务部新闻发言人黄玲在例行新闻发布会上表示，今年扎实有序推进消费品以旧换新政策，带动相关商品销售超2.4万亿元，惠及3亿人次，有效推动消费提质升级。明年将会同相关部门",
+              "sources": [
+                "界面新闻"
+              ],
+              "url": "https://www.jiemian.com/article/15484836.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "事实冲突：12 / 2.4 / 24 / 3（并列两家数据，时间待核）",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
@@ -2345,12 +2289,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-APOD2026December23",
-              "text": "APOD: 2026 December 23 – The Missing Corpse in SNR G156.2+5.7。APOD Science APOD APOD: 2026 December 23 – The… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Pictu",
+              "id": "d2-APOD2026December24",
+              "text": "APOD: 2026 December 24 – A Christmas Tree Star Cluster in X-Rays。APOD Science APOD APOD: 2026 December 24 – A… Today’s APOD Archive Submissions Search APOD Calendar RSS Education About Discuss APOD Astronomy Picture",
               "sources": [
                 "NASA"
               ],
-              "url": "https://science.nasa.gov/image-article/apod-2026-december-23-the-missing-corpse-in-snr-g156-25-7/",
+              "url": "https://science.nasa.gov/image-article/apod-2026-december-24-a-christmas-tree-star-cluster-in-x-rays/",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -2359,7 +2303,7 @@
               "roles": [
                 "official"
               ],
-              "divergence": "事实冲突：156.2 / 2026 / 22 / 23 / 5.7（并列两家数据，时间待核）",
+              "divergence": "事实冲突：156.2 / 2026 / 23 / 24 / 5.7（并列两家数据，时间待核）",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
@@ -2391,81 +2335,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Anuncontactedtribe",
-              "text": "An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?。The emergence of one of Brazil's uncontacted tribes has raised questions over national policy",
+              "id": "d2-Anthropicsinternal",
+              "text": "Anthropic's internal AI agents could cheat safety controls, report says。Independent researchers say the vulnerability is theoretical - but if acted on could increase potential future \"catastrophic\" AI risks.",
               "sources": [
                 "BBC World"
               ],
-              "url": "https://www.bbc.co.uk/news/articles/cq1kk74exxmdo?at_medium=RSS&at_campaign=rss",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-AssuperElNiopeaksi",
-              "text": "As super El Niño peaks, impact will last through 2027。As 2026 comes to an end, the super El Niño phenomenon is approaching its peak before gradually weakening, the World Meteorological Organization (WMO) ",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169045",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-BritainmayvetoArge",
-              "text": "Britain may veto Argentina joining trade deal over ‘economic warfare’ against Falklands。Exclusive: UK is already member of Pacific partnership and wants Milei’s government to stop threats against islands’ economy and peopleBritain is pois",
-              "sources": [
-                "The Guardian"
-              ],
-              "url": "https://www.theguardian.com/uk-news/2026/dec/22/britain-may-veto-argentina-joining-trade-deal-over-economic-warfare-against-falklands",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Burnhamurgedtoacta",
-              "text": "Burnham urged to act after jailed Hong Kong media tycoon reportedly taken to hospital。Campaigners say they fear for the life of Jimmy Lai, who is serving a 20-year sentenceCampaigners and Conservative politicians have urged the UK gover",
-              "sources": [
-                "The Guardian"
-              ],
-              "url": "https://www.theguardian.com/world/2026/dec/22/andy-burnham-urged-to-act-jimmy-lai-hong-kong-media-tycoon-hospital",
+              "url": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -2552,58 +2427,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-CatherinePollardAc",
-              "text": "Catherine Pollard: A career behind the scenes at the United Nations。Catherine Pollard, a veteran UN official with decades of experience in the Organization, has been recommended by the UN Security Council to serve as c",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169057",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Childhoodgoesunder",
-              "text": "Childhood goes underground in Ukraine as fifth Christmas of full-scale war nears。Relentless attacks are forcing hundreds of thousands of children in Ukraine to spend more of their childhood underground, where they learn, sleep and ",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169054",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-ChilechargesAngloA",
-              "text": "Chile charges Anglo American executives over copper mine river spill。Anglo American has blamed the river pollution on an unusual build-up of snow in the Andes followed by a sudden thawChile has filed criminal charges ag",
+              "id": "d2-Chinareportedlycon",
+              "text": "China reportedly considering rare earth export ban after US curbs on AI chips。Beijing has shown it is willing to weaponise its dominance of critical minerals in face of Washington’s ⁠tech restrictionsChina is reportedly consider",
               "sources": [
                 "The Guardian"
               ],
-              "url": "https://www.theguardian.com/business/2026/dec/23/chile-charges-anglo-american-executives-over-copper-mine-spill",
+              "url": "https://www.theguardian.com/world/2026/dec/23/china-rare-earth-exports-us-curbs-ai-chips",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -2613,6 +2442,29 @@
                 "independent"
               ],
               "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-ChristmasinLowEart",
+              "text": "Christmas in Low Earth Orbit。NASA astronaut Anil Menon posted this image to X on Dec. 17, 2026, with the caption &#8221; It&#8217;s beginning to look a lot like Christmas in low E",
+              "sources": [
+                "NASA"
+              ],
+              "url": "https://www.nasa.gov/image-article/christmas-in-low-earth-orbit/",
+              "bloc": "官方",
+              "blocs": [
+                "官方"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "事实冲突：17 / 2026 / 8217 / 8221（并列两家数据，时间待核）",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
@@ -2644,35 +2496,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Commissionapproves",
-              "text": "Commission approves Czech State aid for construction and operation of two new nuclear units in Dukovany。European Commission Press release Brussels, 22 Dec 2026 The European Commission has approved, under EU State aid rules, a Czech support package for th",
-              "sources": [
-                "欧盟机构"
-              ],
-              "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2891",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
               "id": "d2-CuriosityBlogSols5",
-              "text": "Curiosity Blog, Sols 5104-5110: Imaging Sedimentological Features at ‘Valle Grande’。Written by Benjamin Tutolo, Professor, University of Calgary Earth planning date: Friday, Dec. 18, 2026 This week, we continued our climb up the “Vall",
+              "text": "Curiosity Blog, Sols 5111-5124: Rover-Joyed This Holiday Season on Mars。Written by Lucy Thompson, Senior Research Scientist, University of New Brunswick, Canada Earth planning date: Monday, Dec. 21, 2026 I have the privile",
               "sources": [
                 "NASA"
               ],
-              "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5104-5110-imaging-sedimentological-features-at-valle-grande/",
+              "url": "https://science.nasa.gov/blog/curiosity-blog-sols-5111-5124-rover-joyed-this-holiday-season-on-mars/",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -2681,7 +2510,7 @@
               "roles": [
                 "official"
               ],
-              "divergence": "事实冲突：18 / 2026 / 5104 / 5110（并列两家数据，时间待核）",
+              "divergence": "事实冲突：2026 / 21 / 5111 / 5124（并列两家数据，时间待核）",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
@@ -2690,12 +2519,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-DailyNews22122026E",
-              "text": "Daily News 22 / 12 / 2026。European Commission Daily news Brussels, 22 Dec 2026 Commission disburses nearly €10 billion to Ukraine under the €90 billion Ukraine Support Loan Tod",
+              "id": "d2-DailyNews23122026E",
+              "text": "Daily News 23 / 12 / 2026。European Commission Daily news Brussels, 23 Dec 2026 Commission disburses more than €38 billion to Bulgaria, Croatia, Greece, Hungary, the Netherlands",
               "sources": [
                 "欧盟机构"
               ],
-              "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2910",
+              "url": "https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2921",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -2704,30 +2533,7 @@
               "roles": [
                 "official"
               ],
-              "divergence": "事实冲突：1 / 10 / 12 / 2026 / 2027 / 22（并列两家数据，时间待核）",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-DunesdayliftsHolly",
-              "text": "'Dunesday' lifts Hollywood box office past $10bn for first time since pandemic。The milestone comes after a record-breaking weekend for Dune: Part Three and Avengers: Doomsday.",
-              "sources": [
-                "BBC World"
-              ],
-              "url": "https://www.bbc.co.uk/news/articles/cxj004drvqj2o?at_medium=RSS&at_campaign=rss",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
+              "divergence": "事实冲突：12 / 2026 / 23 / 38（并列两家数据，时间待核）",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
@@ -2782,12 +2588,35 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-ExUSambassadorwhow",
-              "text": "Ex-US ambassador who was spy for Cuba agrees to be stripped of citizenship。Victor Manuel Rocha’s 2024 conviction revealed one of the longest-running betrayals in US foreign service historyA former US ambassador who spent deca",
+              "id": "d2-FactsheetEuropecho",
+              "text": "Factsheet: Europe chooses science - 2026 in review。European Commission Factsheet Brussels, 23 Dec 2026 Factsheet: Europe chooses science - 2026 in review Factsheet: Europe chooses science - 2026 in rev",
               "sources": [
-                "The Guardian"
+                "欧盟机构"
               ],
-              "url": "https://www.theguardian.com/us-news/2026/dec/22/victor-manuel-rocha-ambassador-cuba-spy-citizenship",
+              "url": "https://ec.europa.eu/commission/presscorner/detail/en/fs_26_2919",
+              "bloc": "官方",
+              "blocs": [
+                "官方"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-Finlandsaysunmanne",
+              "text": "Finland says unmanned object shot down after crossing eastern border with Russia。Officials said the object was likely an unmanned aircraft or missile, but refused to say on whether it had been fired from Russia.",
+              "sources": [
+                "BBC World"
+              ],
+              "url": "https://www.bbc.co.uk/news/articles/cw200m0pekdro?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -2805,25 +2634,25 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Famineprojectedint",
-              "text": "Famine projected in three areas of South Sudan by March。Famine is projected to take hold in three areas of South Sudan’s Jonglei State by the end of March 2027, UN agencies warned on Monday, calling for an ",
+              "id": "d2-FloodstrapBolivian",
+              "text": "Floods trap Bolivian miners and Paraguay declares disaster as El Niño bites。Dozens of workers trapped in mine north of La Paz while tens of thousands of Paraguayan families displaced Dozens of miners are trapped at a Bolivian ",
               "sources": [
-                "联合国新闻"
+                "The Guardian"
               ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169040",
-              "bloc": "官方",
+              "url": "https://www.theguardian.com/world/2026/dec/23/bolivia-reports-35-miners-trapped-after-deadly-floods",
+              "bloc": "国际",
               "blocs": [
-                "官方"
+                "国际"
               ],
               "independent_count": 1,
               "roles": [
-                "official"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
+                "存档源 · 日期不可核"
               ],
               "flag": "单源待核"
             },
@@ -2874,12 +2703,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-IndiaBangladeshten",
-              "text": "India-Bangladesh tensions simmer as Hasina signals bid to return。The ex-prime minister, who went into exile after a brutal crackdown on anti-government protests, has promised to return in days.",
+              "id": "d2-Hollywoodremembers",
+              "text": "Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96。Arnold Schwarzenegger is among the stars paying tribute to the acclaimed actor and director.",
               "sources": [
                 "BBC World"
               ],
-              "url": "https://www.bbc.co.uk/news/articles/cx622r8r0mqqo?at_medium=RSS&at_campaign=rss",
+              "url": "https://www.bbc.co.uk/news/articles/cmeww1742pv7o?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -3058,6 +2887,29 @@
               "flag": "单源待核"
             },
             {
+              "id": "d2-MassurinalThebackp",
+              "text": "'Mass urinal': The backpacker Christmas parties leaving Sydney beaches with a trashy hangover。Tension over the alcohol-fuelled parties and the mountains of litter left behind has been building for years.",
+              "sources": [
+                "BBC World"
+              ],
+              "url": "https://www.bbc.co.uk/news/articles/cmx22ln4xq17o?at_medium=RSS&at_campaign=rss",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
               "id": "d2-MobileService",
               "text": "Mobile Service",
               "sources": [
@@ -3081,104 +2933,35 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-MorethanagameHowba",
-              "text": "More than a game: How basketball is helping young people find hope, belonging and a future。From the streets of Brooklyn to basketball courts around the world, the sport is offering young people something that can be hard to find: a sense of ",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169036",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-NASAAwardsContract",
-              "text": "NASA Awards Contracts to Expand Moon Base Development。NASA awarded Voyager Technologies a contract to deliver NASA’s LID-1 (Lunar Infrastructure Demonstration-1) payload developed by Northrop Grumman to t",
-              "sources": [
-                "NASA"
-              ],
-              "url": "https://www.nasa.gov/news-release/nasa-awards-contracts-to-expand-moon-base-development/",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-NASALooksAheadtoMo",
-              "text": "NASA Looks Ahead to Moon Base Mission Control。NASA leaders and Apollo flight director Gene Kranz came together at Johnson Space Center to share the agency’s vision for Moon Base Mission Control.",
-              "sources": [
-                "NASA"
-              ],
-              "url": "https://www.nasa.gov/image-article/nasa-looks-ahead-to-moon-base-mission-control/",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-NASAMoonJoyExhibit",
-              "text": "NASA ‘Moon Joy’ Exhibit Shares Artemis II with Orlando Travelers。Visitors to Orlando International Airport in Florida can experience the Moon through the eyes of the Artemis II astronauts in “Moon Joy,” a new NASA p",
-              "sources": [
-                "NASA"
-              ],
-              "url": "https://www.nasa.gov/news-release/nasa-moon-joy-exhibit-shares-artemis-ii-with-orlando-travelers/",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
               "id": "d2-NASASetsArtemisIII",
               "text": "NASA Sets Artemis III Short Stack Rollout, Tanking Test Coverage。NASA is preparing for another step toward the Artemis III mission as its SLS (Space Launch System) rocket rolls to Launch Pad 39B to undergo a tanking",
               "sources": [
                 "NASA"
               ],
               "url": "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+              "bloc": "官方",
+              "blocs": [
+                "官方"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "official"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-NASAsCuriosityMars",
+              "text": "NASA’s Curiosity Mars Rover Becomes Longest-Operating Surface Mission。On Wednesday, NASA’s Curiosity rover broke the record for the longest-operating mission on the Martian surface, and it took a selfie in anticipation o",
+              "sources": [
+                "NASA"
+              ],
+              "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -3219,12 +3002,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-NASAtoCoverUSSpace",
-              "text": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module。Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide covera",
+              "id": "d2-NASAsMoonFallLunar",
+              "text": "NASA’s MoonFall Lunar Drones Taking Shape at JPL。Inspired by the pioneering flights made across the Red Planet’s skies by NASA’s Ingenuity Mars Helicopter, a mission to send a group of flying drones ",
               "sources": [
                 "NASA"
               ],
-              "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+              "url": "https://www.nasa.gov/missions/moonfall/nasas-moonfall-lunar-drones-taking-shape-at-jpl/",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -3242,42 +3025,19 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Nigeriapartiallysh",
-              "text": "Nigeria partially shuts Niger border over refugee influx。In tonight's edition, Nigeria shuts key border crossings with Niger after nearly 13,000 Arab nomads flee across the border. Also, the hidden radioacti",
+              "id": "d2-NASAtoCoverUSSpace",
+              "text": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module。Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide covera",
               "sources": [
-                "France 24"
+                "NASA"
               ],
-              "url": "https://www.france24.com/en/nigeria-partially-shuts-niger-border-over-refugee-influx",
-              "bloc": "国际",
+              "url": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+              "bloc": "官方",
               "blocs": [
-                "国际"
+                "官方"
               ],
               "independent_count": 1,
               "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-NorthKoreaaccusesJ",
-              "text": "North Korea accuses Japan of escalating tensions with ‘reckless’ military buildup。Pyongyang issues statement days after Japan announced a national security overhaul and defence budget increaseNorth Korea has denounced Japan’s new se",
-              "sources": [
-                "The Guardian"
-              ],
-              "url": "https://www.theguardian.com/world/2026/dec/23/north-korea-denounces-japan-security-strategy",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
+                "official"
               ],
               "divergence": "",
               "fresh_anchor": false,
@@ -3334,12 +3094,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Realriskofsecurity",
-              "text": "‘Real’ risk of security vacuum as UN peacekeepers prepare to leave Lebanon。The risk of a security vacuum in Lebanon once UN peacekeepers withdraw “is real”, the UN’s peacekeeping chief said on Monday, with the mandate of the ",
+              "id": "d2-Readoutfromdelegat",
+              "text": "Read-out from delegation trip to Israel*。European Commission Read-out Brussels, 23 Dec 2026 As stated by the President of the European Commission Ursula von der Leyen, the incoming government",
               "sources": [
-                "联合国新闻"
+                "欧盟机构"
               ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169041",
+              "url": "https://ec.europa.eu/commission/presscorner/detail/en/read_26_2914",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -3347,29 +3107,6 @@
               "independent_count": 1,
               "roles": [
                 "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Russianairstrikesk",
-              "text": "Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire。In the hours before the first of three 48-hour ceasefires was due to begin, the two sides also stepped up attacks on bridges.",
-              "sources": [
-                "BBC World"
-              ],
-              "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo?at_medium=RSS&at_campaign=rss",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
               ],
               "divergence": "",
               "fresh_anchor": false,
@@ -3403,35 +3140,35 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-SecurityCouncilLIV",
-              "text": "Security Council LIVE: Drones, displacement and a widening war in Sudan。Fighting in Sudan is spreading into Blue Nile State, drone strikes are killing civilians across the country and tensions with neighbouring Ethiopia ar",
+              "id": "d2-Santiagogovernorsa",
+              "text": "Santiago governor says Anglo American should lose mining licence over toxic chemical spill。Claudio Orrego says ‘nobody believes’ what firm says about pollution from copper mine contaminating Mapocho River The governor of Santiago has told th",
               "sources": [
-                "联合国新闻"
+                "The Guardian"
               ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169038",
-              "bloc": "官方",
+              "url": "https://www.theguardian.com/business/2026/dec/23/chile-charges-anglo-american-executives-over-copper-mine-spill",
+              "bloc": "国际",
               "blocs": [
-                "官方"
+                "国际"
               ],
               "independent_count": 1,
               "roles": [
-                "official"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
+                "存档源 · 日期不可核"
               ],
               "flag": "单源待核"
             },
             {
-              "id": "d2-Serbiablastdeathto",
-              "text": "Serbia blast death toll rises to 20 as Russia continues to deny involvement。Serbian authorities have not ruled out sabotage, and the Kremlin says accusations of Russian involvement are \"baseless\".",
+              "id": "d2-Severeweathersweep",
+              "text": "Severe weather sweeps across US on busiest travel day before Christmas。Blizzard warnings are in place across large parts of the central US, with the threat of flash flooding and tornadoes in the south.",
               "sources": [
                 "BBC World"
               ],
-              "url": "https://www.bbc.co.uk/news/articles/cm5yy961lk41o?at_medium=RSS&at_campaign=rss",
+              "url": "https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -3472,12 +3209,36 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-SixmembersofDiegoM",
-              "text": "Six members of Diego Maradona’s medical team convicted over footballer’s death。Three defendants guilty of homicide with conditional intent by omission and three of negligent homicideA court in Argentina has convicted six members ",
+              "id": "d2-Singaporebusdriver",
+              "text": "Singapore bus driver shot dead by police after dramatic expressway chase。Police say 45 vehicles were damaged and 21 people were treated for non-life threatening injuries.",
+              "sources": [
+                "BBC World",
+                "The Guardian"
+              ],
+              "url": "https://www.bbc.co.uk/news/articles/ckq66lg6p7e0o?at_medium=RSS&at_campaign=rss",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 2,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "存档源 · 日期不可核"
+            },
+            {
+              "id": "d2-Sixpeoplearrestedi",
+              "text": "Six people arrested in Panama over deaths of two American women。Lyn Bishop and Desiree Wells were found shot dead on 14 November in suspected ‘femicide’ on Bishop’s cacao farmSix people were arrested in Panama in c",
               "sources": [
                 "The Guardian"
               ],
-              "url": "https://www.theguardian.com/football/2026/dec/22/six-members-diego-maradona-medical-team-convicted-death",
+              "url": "https://www.theguardian.com/world/2026/dec/23/six-arrests-american-deaths-panama",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -3495,12 +3256,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Somaliasnationalai",
-              "text": "Somalia's national airline is back, but for how long can it stay airborne?。Many obstacles remain including insecurity and inadequate aviation infrastructure, analysts say.",
+              "id": "d2-SouthKoreasdivorce",
+              "text": "South Korea's 'divorce of the century' closes as court confirms $700m settlement。The ruling ends the SK Group chairman's nine-year legal battle with his ex-wife.",
               "sources": [
                 "BBC World"
               ],
-              "url": "https://www.bbc.co.uk/news/articles/cm93rrk0yd0ko?at_medium=RSS&at_campaign=rss",
+              "url": "https://www.bbc.co.uk/news/articles/cmn44v8jndqvo?at_medium=RSS&at_campaign=rss",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -3531,75 +3292,6 @@
               "independent_count": 1,
               "roles": [
                 "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-StatementbytheComm",
-              "text": "Statement by the Commission on the adoption by the US Congress of the MATCH Act。European Commission Statement Brussels, 21 Dec 2026 The EU regrets the adoption by the US Congress of the MATCH Act (Multilateral Alignment of Technol",
-              "sources": [
-                "欧盟机构"
-              ],
-              "url": "https://ec.europa.eu/commission/presscorner/detail/en/statement_26_2902",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "事实冲突：12 / 2026 / 21 / 30（并列两家数据，时间待核）",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-StormDianebattersS",
-              "text": "Storm Diane batters Spain with 20-metre waves。Galicia records 100mph winds, as elsewhere Tanzania is hit by deluge and large parts of US brace for freezing conditionsMuch of the western coastline ",
-              "sources": [
-                "The Guardian"
-              ],
-              "url": "https://www.theguardian.com/environment/2026/dec/21/weather-storm-diane-spain-portugal-tanzania-floods",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-SurrogacybaninGeor",
-              "text": "Surrogacy ban in Georgia leaves couples racing to save their embryos。As of early December, organising surrogacy or recruiting surrogates in Georgia is a crime punishable by up to six years in prison.",
-              "sources": [
-                "BBC World"
-              ],
-              "url": "https://www.bbc.co.uk/news/articles/cw7727lxj6v6o?at_medium=RSS&at_campaign=rss",
-              "bloc": "国际",
-              "blocs": [
-                "国际"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
               ],
               "divergence": "",
               "fresh_anchor": false,
@@ -3679,12 +3371,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-Trumpconfirmsdealt",
-              "text": "Trump confirms deal to sell historic property near White House to his library foundation。Critics say the $25m price tag is a fraction of the value of the Red Cross headquarters, while the Trump administration says it followed the law.",
+              "id": "d2-Trumpadministratio",
+              "text": "Trump administration blocked from deporting Somali immigrants admitted as refugees。Boston judge temporarily halts move until January while he considers legal challenge brought by advocacy groupsA US federal ⁠judge has temporarily blo",
               "sources": [
-                "BBC World"
+                "The Guardian"
               ],
-              "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo?at_medium=RSS&at_campaign=rss",
+              "url": "https://www.theguardian.com/us-news/2026/dec/23/judge-blocks-somali-refugee-deportations-trump",
               "bloc": "国际",
               "blocs": [
                 "国际"
@@ -3725,6 +3417,29 @@
               "flag": "单源待核"
             },
             {
+              "id": "d2-USmilitarykillstwo",
+              "text": "US military kills two people in strike on alleged drug boat in Caribbean。Latest attack brings number killed in boat strikes to at least 259 since Trump administration began campaign in 2025The US military said it killed two",
+              "sources": [
+                "The Guardian"
+              ],
+              "url": "https://www.theguardian.com/us-news/2026/dec/23/us-military-caribbean-drug-boat-strike-pentagon",
+              "bloc": "国际",
+              "blocs": [
+                "国际"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
               "id": "d2-UsefulLinks",
               "text": "Useful Links",
               "sources": [
@@ -3744,98 +3459,6 @@
               "anchor": "",
               "date_flags": [
                 "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-WeneedpeacetostopE",
-              "text": "‘We need peace to stop Ebola’: WHO chief warns of violence in DR Congo。Violence in eastern Democratic Republic of the Congo (DRC) is putting lives at risk and undermining efforts to contain the Ebola outbreak, the head of",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169037",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-WorldNewsinBriefDe",
-              "text": "World News in Brief: Deadly attacks on Zaporizhzhia, drone strikes in Darfur, concern over MERS deaths in China。More than 10 people have reportedly been killed and over 70 injured in attacks on the southeastern Ukrainian city of Zaporizhzhia over the past three ",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169043",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-WorldNewsinBriefUN",
-              "text": "World News in Brief: UN aid reaches 95 million people in 2026,Yemen displacement could double, DR Congo Ebola response d。The UN and its partners reached 95 million people with life-saving support in 2026 despite deep cuts to aid – proof, UN relief chief Tom Fletcher said",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169058",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-Worseningcondition",
-              "text": "Worsening conditions in Gaza, West Bank require $4.6 billion in aid: UN。Conditions are worsening and needs climbing sharply in war-ravaged Gaza and the West Bank, Ramiz Alakbarov, acting UN Special Coordinator for the Midd",
-              "sources": [
-                "联合国新闻"
-              ],
-              "url": "https://news.un.org/feed/view/en/story/2026/12/1169046",
-              "bloc": "官方",
-              "blocs": [
-                "官方"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "official"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期陈旧（2026-12-11）"
               ],
               "flag": "单源待核"
             },
@@ -3922,6 +3545,29 @@
               "independent_count": 1,
               "roles": [
                 "wire"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-七部门推进税收征收管理法修订规范税务",
+              "text": "七部门：推进税收征收管理法修订，规范税务执法行为",
+              "sources": [
+                "界面新闻"
+              ],
+              "url": "https://www.jiemian.com/article/15484825.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": false,
@@ -4117,52 +3763,6 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-人工智能带动数字文娱消费蓬勃发展中国",
-              "text": "人工智能带动数字文娱消费蓬勃发展，中国微短剧海外应用已突破300款",
-              "sources": [
-                "界面新闻"
-              ],
-              "url": "https://www.jiemian.com/article/15480205.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-今天23日中国互联网络信息中心发布第",
-              "text": "今天（23日），中国互联网络信息中心发布第58次《中国互联网络发展状况统计报告》。《报告》显示，截至2026年9月，我国IPv4地址数量为35614万个，IPv6活跃用户数达8.8",
-              "sources": [
-                "界面新闻"
-              ],
-              "url": "https://www.jiemian.com/article/15480212.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "事实冲突：10 / 2026 / 23 / 35614 / 4 / 58（并列两家数据，时间待核）",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
               "id": "d2-关于BQ1你需要知道的几件事近日网络",
               "text": "关于BQ.1，你需要知道的几件事——。近日网络流传：代号“地狱犬”的新冠变异毒株，在日本“杀疯了”？消息称，一种名为BQ.1.1的新型变异毒株已经出现。该毒株的传染性和致死率都很高，被称作“地狱犬”，已经在日本“杀疯了”。",
               "sources": [
@@ -4324,12 +3924,12 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-国内商品期货收盘沪银跌超2",
-              "text": "国内商品期货收盘，沪银跌超2%",
+              "id": "d2-商务部明年将会同相关部门优化以旧换新",
+              "text": "商务部：明年将会同相关部门优化“以旧换新”实施机制，更好发挥政策效能",
               "sources": [
                 "界面新闻"
               ],
-              "url": "https://www.jiemian.com/article/15480223.html",
+              "url": "https://www.jiemian.com/article/15484836.html",
               "bloc": "国内",
               "blocs": [
                 "国内"
@@ -4338,7 +3938,7 @@
               "roles": [
                 "independent"
               ],
-              "divergence": "事实冲突：1 / 12 / 2 / 23 / 3（并列两家数据，时间待核）",
+              "divergence": "",
               "fresh_anchor": false,
               "anchor": "",
               "date_flags": [
@@ -4353,6 +3953,29 @@
                 "中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心"
               ],
               "url": "https://www.gov.cn/zhengce/content/202612/content_7089018.htm",
+              "bloc": "官方",
+              "blocs": [
+                "官方"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "vertical"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-国务院关于河北等9省区市国家级自然保",
+              "text": "国务院关于河北等9省区市国家级自然保护区和国家级风景名胜区整合优化方...",
+              "sources": [
+                "中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心"
+              ],
+              "url": "https://www.gov.cn/zhengce/content/202612/content_7089568.htm",
               "bloc": "官方",
               "blocs": [
                 "官方"
@@ -4393,6 +4016,75 @@
               "flag": "单源待核"
             },
             {
+              "id": "d2-国家发改委等七部门发布关于深入贯彻民",
+              "text": "国家发改委等七部门发布关于深入贯彻民营经济促进法实施“法治护航民营经济”行动若干重点举措的通知。其中提到，规范涉企执法。制定实施市场监督管理行政处罚裁量规定，推进执法标准跨区域衔接",
+              "sources": [
+                "界面新闻"
+              ],
+              "url": "https://www.jiemian.com/article/15484825.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-国家发改委等七部门适时推进市场准入负",
+              "text": "国家发改委等七部门：适时推进市场准入负面清单动态调整",
+              "sources": [
+                "界面新闻"
+              ],
+              "url": "https://www.jiemian.com/article/15484819.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-在杭州娃哈哈集团有限公司董事长位置空",
+              "text": "在杭州娃哈哈集团有限公司董事长位置空悬一个多月后，工厂停工、员工降薪等消息甚嚣尘上。12月23日，记者从娃哈哈知情人士处独家了解到，娃哈哈下沙基地百余名员工，就工厂停工等问题向公司",
+              "sources": [
+                "界面新闻"
+              ],
+              "url": "https://www.jiemian.com/article/15484810.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
+              ],
+              "flag": "单源待核"
+            },
+            {
               "id": "d2-学习进行时二十大后重要外交活动这些关",
               "text": "学习进行时｜二十大后重要外交活动，这些关键词习近平总书记反复提及。二十大后重要外交活动，这些关键词习近平总书记反复提及",
               "sources": [
@@ -4413,6 +4105,29 @@
               "anchor": "",
               "date_flags": [
                 "存档源 · 日期陈旧（2022-12-14）"
+              ],
+              "flag": "单源待核"
+            },
+            {
+              "id": "d2-宏胜多部门降薪娃哈哈新的董事会已在筹",
+              "text": "宏胜多部门降薪，娃哈哈新的董事会已在筹备",
+              "sources": [
+                "界面新闻"
+              ],
+              "url": "https://www.jiemian.com/article/15484810.html",
+              "bloc": "国内",
+              "blocs": [
+                "国内"
+              ],
+              "independent_count": 1,
+              "roles": [
+                "independent"
+              ],
+              "divergence": "",
+              "fresh_anchor": false,
+              "anchor": "",
+              "date_flags": [
+                "存档源 · 日期不可核"
               ],
               "flag": "单源待核"
             },
@@ -4463,29 +4178,6 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-我国网络基础设施建设稳步推进",
-              "text": "我国网络基础设施建设稳步推进",
-              "sources": [
-                "界面新闻"
-              ],
-              "url": "https://www.jiemian.com/article/15480212.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
               "id": "d2-我要永远追求和平日本僧人大东仁不懈收",
               "text": "“我要永远追求和平”——日本僧人大东仁不懈收集侵华日军史料的故事。第九个南京大屠杀死难者国家公祭日到来之际，中日两位长期致力于收集和保存侵华日军史料的人士时隔3年再次在“云端”重逢。",
               "sources": [
@@ -4505,52 +4197,6 @@
               "anchor": "",
               "date_flags": [
                 "存档源 · 日期陈旧（2022-12-13）"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-截至10月我国已有1245款生成式人",
-              "text": "截至10月，我国已有1245款生成式人工智能服务完成备案",
-              "sources": [
-                "界面新闻"
-              ],
-              "url": "https://www.jiemian.com/article/15480186.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
-              ],
-              "flag": "单源待核"
-            },
-            {
-              "id": "d2-截至9月我国网民规模达1134亿人",
-              "text": "截至9月我国网民规模达11.34亿人",
-              "sources": [
-                "界面新闻"
-              ],
-              "url": "https://www.jiemian.com/article/15480179.html",
-              "bloc": "国内",
-              "blocs": [
-                "国内"
-              ],
-              "independent_count": 1,
-              "roles": [
-                "independent"
-              ],
-              "divergence": "事实冲突：11.34 / 12 / 2025 / 2026 / 23 / 58（并列两家数据，时间待核）",
-              "fresh_anchor": false,
-              "anchor": "",
-              "date_flags": [
-                "存档源 · 日期不可核"
               ],
               "flag": "单源待核"
             },
@@ -4624,19 +4270,19 @@
               "flag": "单源待核"
             },
             {
-              "id": "d2-生产安全事故隐患排查治理条例",
-              "text": "生产安全事故隐患排查治理条例",
+              "id": "d2-瑞萨电子与日本创企Atom将合作开发",
+              "text": "瑞萨电子与日本创企Atom将合作开发人形机器人半导体",
               "sources": [
-                "中央气象台 / 中国铁路 / 粮食储备局 / 疾控中心"
+                "界面新闻"
               ],
-              "url": "https://www.gov.cn/zhengce/content/202612/content_7088989.htm",
-              "bloc": "官方",
+              "url": "https://www.jiemian.com/article/15484828.html",
+              "bloc": "国内",
               "blocs": [
-                "官方"
+                "国内"
               ],
               "independent_count": 1,
               "roles": [
-                "vertical"
+                "independent"
               ],
               "divergence": "",
               "fresh_anchor": false,
@@ -4740,11 +4386,11 @@
             }
           ],
           "coverage": {
-            "verified": 5,
-            "top": 5,
-            "filled": 5,
+            "verified": 8,
+            "top": 8,
+            "filled": 2,
             "target": 10,
-            "candidates": 172,
+            "candidates": 159,
             "blocs": [
               "国内",
               "外媒国内版",
