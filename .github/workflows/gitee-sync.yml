@@ -1,0 +1,52 @@
+name: Gitee 同步
+
+# 把 GitHub 上已验证的《朝进》日报页面搬到 Gitee，并触发 Gitee Pages 重建。
+# 数据不在这里抓：只用 trending.yml 已落盘的官方日榜产物，绝不联网取替代源。
+on:
+  workflow_run:
+    workflows: ["GitHub 日榜采集"]     # 采集成功后再同步，保证推过去的是当天数据
+    types: [completed]
+  workflow_dispatch:                   # 允许手动补推
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gitee-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # 未配置 Gitee 密钥时自动跳过，不让仓库里多出一条刺眼的红灯
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success') }}
+    steps:
+      - name: 检查密钥是否已配置
+        id: guard
+        shell: bash
+        env:
+          T: ${{ secrets.GITEE_TOKEN }}
+          R: ${{ secrets.GITEE_REPO }}
+        run: |
+          if [ -n "$T" ] && [ -n "$R" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::未配置 GITEE_TOKEN / GITEE_REPO，跳过 Gitee 同步。"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.guard.outputs.ready == 'true'
+
+      - name: 同步到 Gitee
+        if: steps.guard.outputs.ready == 'true'
+        env:
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+          GITEE_REPO: ${{ secrets.GITEE_REPO }}
+          GITEE_BRANCH: ${{ secrets.GITEE_BRANCH }}
+        run: python3 gitee_sync.py
+
+      - name: 同步失败不阻断主流程
+        if: steps.guard.outputs.ready == 'true' && failure()
+        run: echo "::warning::Gitee 同步失败，GitHub 侧数据与页面不受影响。"
