@@ -1,0 +1,59 @@
+[
+  {
+    "date": "2026-12-26",
+    "count": 10,
+    "source": "https://github.com/trending?since=daily",
+    "top": [
+      {
+        "name": "ccch1mneyyy/dsh-Go",
+        "star": "+2.4k",
+        "language": "Dart"
+      },
+      {
+        "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+        "star": "+2.0k",
+        "language": "Python"
+      },
+      {
+        "name": "kalil0321/reverse-api-engineer",
+        "star": "+1.5k",
+        "language": "Python"
+      },
+      {
+        "name": "pingdotgg/t3code",
+        "star": "+1.3k",
+        "language": "TypeScript"
+      },
+      {
+        "name": "Thysrael/Horizon",
+        "star": "+950",
+        "language": "Python"
+      },
+      {
+        "name": "google-gemini/demolab",
+        "star": "+870",
+        "language": "JavaScript"
+      },
+      {
+        "name": "alibaba/open-code-review",
+        "star": "+469",
+        "language": "Go"
+      },
+      {
+        "name": "thesysdev/openui",
+        "star": "+354",
+        "language": "TypeScript"
+      },
+      {
+        "name": "armanlife/arman-vpn-client",
+        "star": "+340",
+        "language": "Go"
+      },
+      {
+        "name": "pydantic/monty",
+        "star": "+294",
+        "language": "Rust"
+      }
+    ]
+  }
+]
