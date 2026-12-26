@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>朝拾 · GitHub 日榜归档</title>
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#fff; --ink:#1c2128; --sub:#57606a; --line:#e3e6ea;
+    --accent:#0969da; --gold:#9a6700; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0d1117;--card:#161b22;--ink:#e6edf3;--sub:#8b949e;--line:#30363d;--accent:#58a6ff;--gold:#d29922;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:16px;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{max-width:820px;margin:0 auto}
+  header{text-align:center;padding:18px 0 10px}
+  h1{margin:0;font-size:19px;letter-spacing:2px}
+  .en{font-family:var(--mono);font-size:10px;color:var(--sub);letter-spacing:2px;margin-top:4px}
+  .meta{font-size:12px;color:var(--sub);text-align:center;margin:6px 0 18px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin-bottom:12px}
+  .day h2{margin:0 0 8px;font-size:14px;font-family:var(--mono);color:var(--accent);
+    display:flex;justify-content:space-between;align-items:baseline}
+  .day h2 span{font-size:11px;color:var(--sub);font-weight:400}
+  ol{margin:0;padding-left:20px}
+  li{margin:5px 0;font-size:13.5px;word-break:break-all}
+  li b{font-family:var(--mono);font-size:12.5px}
+  .star{color:var(--gold);font-family:var(--mono);font-size:12px}
+  .lang{font-size:11px;color:var(--sub);border:1px solid var(--line);
+    border-radius:8px;padding:0 5px;margin-left:4px}
+  .empty{text-align:center;color:var(--sub);font-size:13px;padding:30px 0}
+  footer{text-align:center;font-size:11px;color:var(--sub);padding:16px 0 26px;line-height:1.8}
+  a{color:var(--accent);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>朝拾 · GitHub 日榜归档</h1>
+    <div class="en">ARCHIVE / GITHUB TRENDING DAILY</div>
+  </header>
+  <div class="meta">数据源：GitHub 官方当日日榜 · 仅归档实抓结果</div>
+  <div id="list"><div class="empty">加载中…</div></div>
+  <footer>
+    本页只展示已成功抓取的期次；取数失败的日子不会占位、不会用替代数据补齐。<br>
+    <a href="./index.html">返回今日刊物</a>
+  </footer>
+</div>
+<script>
+fetch('./data/history.json',{cache:'no-store'})
+  .then(r=>r.json())
+  .then(hist=>{
+    const box=document.getElementById('list');
+    if(!Array.isArray(hist)||!hist.length){box.innerHTML='<div class="empty">暂无归档</div>';return;}
+    box.innerHTML=hist.map(d=>{
+      const items=(d.top||[]).map(i=>`<li><b>${i.name||''}</b> <span class="star">${i.star||''}</span>${i.language?`<span class="lang">${i.language}</span>`:''}</li>`).join('');
+      return `<div class="day"><h2>${d.date}<span>${d.count||0} 条</span></h2><ol>${items}</ol></div>`;
+    }).join('');
+  })
+  .catch(()=>{document.getElementById('list').innerHTML='<div class="empty">归档读取失败（需通过 HTTP 访问，而非直接打开文件）</div>';});
+</script>
+</body>
+</html>
