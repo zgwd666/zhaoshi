@@ -101,14 +101,21 @@ jobs:
           PY
 
       - name: 归档当日快照并生成历史索引
-        run: python collector/archive.py || echo 'ARCHIVE STEP NON-FATAL'
+        run: python collector/archive.py
+
+      - name: 渲染 Pages 日报页
+        run: |
+          python collector/render_site.py
+          test -f index.html || { echo "FATAL: index.html 未生成"; exit 1; }
+          test "$(grep -c 'class="row"' index.html)" -ge 10 || { echo "FATAL: 页面条目不足10条，拒绝发布"; exit 1; }
+          echo "RENDER OK: index.html $(grep -c 'class="row"' index.html) 条"
 
       - name: 提交并推送
         shell: bash
         run: |
           git config user.name "zhaoshi-bot"
           git config user.email "zhaoshi-bot@users.noreply.github.com"
-          git add data/real.json data/trending.json data/history.json data/trending-*.json 2>/dev/null || true
+          git add data/real.json data/trending.json data/history.json data/trending-*.json index.html archive 2>/dev/null || true
           if git diff --cached --quiet; then echo NO_CHANGES
           else git commit -m "chore: GitHub官方日榜 $(date -u +%Y-%m-%d)（10条）" && git push origin HEAD:main
           fi
