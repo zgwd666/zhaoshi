@@ -4,7 +4,11 @@
 """
 import json, re, html, datetime, pathlib, sys
 
-ROOT = pathlib.Path(__file__).resolve().parent
+# 以「工作目录」为基准（Actions 在仓库根执行），不随脚本所在目录漂移
+ROOT = pathlib.Path.cwd()
+if not (ROOT / "data").is_dir():
+    _p = pathlib.Path(__file__).resolve().parent
+    ROOT = _p.parent if (_p.parent / "data").is_dir() else _p
 DATA = ROOT / "data"
 
 CN = {
