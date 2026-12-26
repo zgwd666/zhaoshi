@@ -1,8 +1,8 @@
 name: 朝拾 · GitHub日榜（轻量）
 
-# 只做一件事：抓 GitHub 官方当日日榜并更新榜单块。
-# 数据在云端生成后提交回仓库，Pages 自动重新部署。
+# 只做一件事：抓 GitHub 官方当日日榜并回写仓库，Pages 自动重新部署。
 # 硬门槛：不足10条则整条失败、不提交、不动旧数据，绝不用任何替代源凑数。
+# 注：仓库默认 workflow 权限为 read，故此处必须显式声明 contents: write。
 on:
   schedule:
     - cron: '0 1 * * *'
@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: zhaoshi-trending
@@ -21,6 +22,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
 
       - uses: actions/setup-python@v5
         with:
@@ -28,7 +31,7 @@ jobs:
 
       - run: pip install --quiet beautifulsoup4
 
-      - name: 直连官方日榜自检（先确认网络与页面可达）
+      - name: 直连官方日榜自检
         run: |
           python - <<'PY'
           import urllib.request
@@ -41,8 +44,7 @@ jobs:
                   print("MISS",u,str(e)[:100])
           PY
 
-      - name: 解析官方日榜（不足10条则失败退出）
-        id: parse
+      - name: 解析官方日榜（不足10条即失败）
         run: |
           python - <<'PY' > trending_items.json
           import sys,json
@@ -52,33 +54,29 @@ jobs:
           print(json.dumps({"source":url,"count":len(items),"items":items},ensure_ascii=False))
           PY
 
-      - name: 写入 data/trending.json
-        run: cp trending_items.json data/trending.json
-
-      - name: 合并进 data/real.json 的榜单块（无匹配块则只保留独立文件）
+      - name: 合并进 data/real.json 榜单块
         run: |
           python - <<'PY'
-          import json,pathlib
+          import json,pathlib,datetime
           p=pathlib.Path('data/real.json')
-          if not p.exists():
-              print('no real.json, keep data/trending.json only'); raise SystemExit
-          d=json.loads(p.read_text(encoding='utf-8'))
-          t=json.loads(pathlib.Path('data/trending.json').read_text(encoding='utf-8'))
+          t=json.loads(pathlib.Path('trending_items.json').read_text(encoding='utf-8'))
           items=[{"id":i["id"],"name":i["name"],"desc":i["desc"]+"；今日榜上变化，来源为 GitHub Trending。",
                   "star":i["star"],"url":i["url"]} for i in t["items"]]
-          if len(items)<10:
-              raise SystemExit(f"硬门槛不足：仅{len(items)}条，拒绝写入")
+          if len(items)<10: raise SystemExit("hard gate: only %d items"%len(items))
           hit=0
-          for col in d.get('columns',[]):
-              for blk in col.get('blocks',[]):
-                  if isinstance(blk,dict) and isinstance(blk.get('items'),list)                      and any(str(x.get('url','')).startswith('https://github.com/') for x in blk['items'] if isinstance(x,dict)):
-                      blk['items']=items; blk['threshold']='官方当日页前10条全量保留；star增量仅作排序加权'
-                      blk['source']=t['source']; hit+=1
-          d['generatedAt']=__import__('datetime').datetime.utcnow().strftime('%Y-%m-%dT%H:%M')
-          p.write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8')
-          print(f'merged into {hit} rank block(s), items={len(items)}')
-          if hit==0: print('无榜单块，已保留 data/trending.json 供页面直读')
-          else: pathlib.Path('data/trending.json').unlink(missing_ok=True)
+          if p.exists():
+              d=json.loads(p.read_text(encoding='utf-8'))
+              for col in d.get('columns',[]):
+                  for blk in col.get('blocks',[]):
+                      if isinstance(blk,dict) and isinstance(blk.get('items'),list) and any(str(x.get('url','')).startswith('https://github.com/') for x in blk['items'] if isinstance(x,dict)):
+                          blk['items']=items
+                          blk['threshold']='官方当日页前10条全量保留；star增量仅作排序加权'
+                          blk['source']=t['source']; hit+=1
+              if hit:
+                  d['generatedAt']=datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M')
+                  p.write_text(json.dumps(d,ensure_ascii=False,indent=2),encoding='utf-8')
+          pathlib.Path('data/trending.json').write_text(json.dumps(t,ensure_ascii=False,indent=2),encoding='utf-8')
+          print('merged into %d block(s); trending.json items=%d'%(hit,len(items)))
           PY
 
       - name: 校验闸门（不足10条不提交）
@@ -86,6 +84,8 @@ jobs:
           python - <<'PY'
           import json,pathlib,sys
           n=0
+          t=pathlib.Path('data/trending.json')
+          if t.exists(): n=len(json.loads(t.read_text(encoding='utf-8'))['items'])
           p=pathlib.Path('data/real.json')
           if p.exists():
               d=json.loads(p.read_text(encoding='utf-8'))
@@ -94,12 +94,9 @@ jobs:
                       if isinstance(b,dict):
                           g=[i for i in (b.get('items') or []) if isinstance(i,dict) and str(i.get('url','')).startswith('https://github.com/')]
                           if g: n=max(n,len(g))
-          t=pathlib.Path('data/trending.json')
-          if t.exists():
-              n=max(n,len(json.loads(t.read_text(encoding='utf-8'))['items']))
-          print('GitHub条目数:',n)
+          print('GitHub items:',n)
           if n<10:
-              print('FAIL: 不足10条，拒绝提交'); sys.exit(1)
+              print('FAIL: less than 10, refuse to commit'); sys.exit(1)
           print('VALID OK')
           PY
 
@@ -108,7 +105,7 @@ jobs:
         run: |
           git config user.name "zhaoshi-bot"
           git config user.email "zhaoshi-bot@users.noreply.github.com"
-          git add data/real.json data/trending.json 2>/dev/null
+          git add data/real.json data/trending.json 2>/dev/null || true
           if git diff --cached --quiet; then echo NO_CHANGES
           else git commit -m "chore: GitHub官方日榜 $(date -u +%Y-%m-%d)（10条）" && git push origin HEAD:main
           fi
