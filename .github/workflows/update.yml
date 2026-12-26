@@ -1,10 +1,10 @@
 name: 朝拾 · 每日采集
 
-# 定时：01:00 UTC = 北京时间 09:00。GitHub Actions 排队延迟通常数分钟，
+# 定时：01:10 UTC = 北京时间 09:10（GitHub 日榜由 trending.yml 09:05 负责）。GitHub Actions 排队延迟通常数分钟，
 # 九点后如未刷新可在 Actions 页手动 workflow_dispatch 重跑。
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '10 1 * * *'
   workflow_dispatch:
 
 permissions:
