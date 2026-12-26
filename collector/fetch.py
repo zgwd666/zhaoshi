@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "config" / "sources.json").read_text(encoding="utf-8"))
 STATIC_POOLS = json.loads((ROOT / "config" / "static_pools.json").read_text(encoding="utf-8"))
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; zhaoshi-collector/0.4; personal digest)"}
-MIN_STAR_INCREMENT = 200
+MIN_STAR_INCREMENT = 200  # 仅用于排序加权，绝不用于削减条目
+TRENDING_MIN_ITEMS = 10     # 官方日榜硬门槛：不足则本栏失败，不做任何替代
 INDEPENDENCE_THRESHOLD = CONFIG["independence"]["threshold"]
 FRESH_DAYS = int(CONFIG["deployment"].get("freshDays", 7))
 TOP_N = 10
@@ -116,31 +117,21 @@ def date_flags(anchor: str, pubdate: str = "") -> tuple[bool, str, str]:
 
 # ---------- 解析 ----------
 def parse_trending(raw: bytes):
-    soup = BeautifulSoup(raw.decode("utf-8", "replace"), "html.parser")
-    out = []
-    for art in soup.select("article.Box-row")[:10]:
-        a = art.select_one("h2 a")
-        if not a:
-            continue
-        name = normalize(a.get_text(" ", strip=True), 80).replace(" / ", "/")
-        href = a.get("href", "")
-        url = "https://github.com" + href if href.startswith("/") else href
-        p = art.select_one("p")
-        desc = normalize(p.get_text(" ", strip=True)) if p else "（页面未提供一句话描述）"
-        star_el = art.select_one("span.d-inline-block.float-sm-right")
-        star_txt = normalize(star_el.get_text(" ", strip=True), 40) if star_el else ""
-        m = re.search(r"([\d,]+)\s*stars", star_txt)
-        stars = int(m.group(1).replace(",", "")) if m else 0
-        if stars < MIN_STAR_INCREMENT:
-            continue
-        out.append({
-            "id": "gh-" + re.sub(r"[^A-Za-z0-9]", "-", name).lower()[:36],
-            "name": name,
-            "desc": desc + "；今日榜上变化，来源为 GitHub Trending。",
-            "star": f"+{stars / 1000:.1f}k" if stars >= 1000 else f"+{stars}",
-            "url": safe_url(url),
-        })
-    return out
+    """委托 collector.trending 的硬门槛解析器。
+    阈值只加权不过滤；不足 10 条由 trending.get_daily_top 抛错。
+    返回的 dict 结构与历史保持一致，供下游 columns/D1 直接消费。"""
+    from collector.trending import get_daily_top
+    items, _url = get_daily_top()
+    return [
+        {
+            "id": it["id"],
+            "name": it["name"],
+            "desc": it["desc"] + "；今日榜上变化，来源为 GitHub Trending。",
+            "star": it["star"],
+            "url": it["url"],
+        }
+        for it in items
+    ]
 
 
 def _base_item(src: dict, title: str, link: str, desc: str, anchor: str,
@@ -401,7 +392,14 @@ def main():
         time.sleep(CONFIG["deployment"]["intervalSec"])
 
     # D1
-    rank = parse_trending(trending_raw) if trending_raw else []
+    try:
+        rank = parse_trending(trending_raw) if trending_raw else []
+    except Exception as _te:  # noqa: BLE001  硬门槛失败：不替代、不凑数
+        rank = []
+        health.append({"id": "github-trending", "name": "GitHub Trending",
+                       "column": "D1", "role": "rank", "tier": "official",
+                       "status": "fail", "attempts": 3,
+                       "note": f"官方日榜未达硬门槛，按约定不做替代取数：{str(_te)[:160]}"})
     judgment_items = []
     for name, url in JUDGMENT_FEEDS.items():
         try:
@@ -422,7 +420,7 @@ def main():
     if rank:
         ai_blocks.append({"layer": "scan", "kind": "rank", "title": "GitHub Trending · TOP 10",
                           "source": "GitHub Trending",
-                          "threshold": f"阈值 ≥ {MIN_STAR_INCREMENT} star/日，连续上榜天数加权", "items": rank})
+                          "threshold": "官方当日页前10条全量保留；star增量仅作排序加权，不削减条目", "items": rank})
     else:
         ai_blocks.append({"layer": "scan", "kind": "empty", "title": "GitHub Trending · TOP 10（源不可达）", "items": []})
     if judgment_items:
