@@ -1,0 +1,126 @@
+{
+  "source": "https://github.com/trending?since=daily",
+  "count": 10,
+  "items": [
+    {
+      "rank": 1,
+      "id": "gh-ccch1mneyyy-dsh-go",
+      "name": "ccch1mneyyy/dsh-Go",
+      "desc": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "star": "+2.4k",
+      "starsToday": 2375,
+      "starsTotal": 2375,
+      "language": "Dart",
+      "languageColor": "background-color: #00B4AB",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go"
+    },
+    {
+      "rank": 2,
+      "id": "gh-nextlevelbuilder-ui-ux-pro-max-skill",
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "desc": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "star": "+2.0k",
+      "starsToday": 1962,
+      "starsTotal": 1962,
+      "language": "Python",
+      "languageColor": "background-color: #3572A5",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
+    },
+    {
+      "rank": 3,
+      "id": "gh-kalil0321-reverse-api-engineer",
+      "name": "kalil0321/reverse-api-engineer",
+      "desc": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "star": "+1.5k",
+      "starsToday": 1504,
+      "starsTotal": 1504,
+      "language": "Python",
+      "languageColor": "background-color: #3572A5",
+      "url": "https://github.com/kalil0321/reverse-api-engineer"
+    },
+    {
+      "rank": 4,
+      "id": "gh-pingdotgg-t3code",
+      "name": "pingdotgg/t3code",
+      "desc": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "star": "+1.3k",
+      "starsToday": 1281,
+      "starsTotal": 1281,
+      "language": "TypeScript",
+      "languageColor": "background-color: #3178c6",
+      "url": "https://github.com/pingdotgg/t3code"
+    },
+    {
+      "rank": 5,
+      "id": "gh-thysrael-horizon",
+      "name": "Thysrael/Horizon",
+      "desc": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "star": "+950",
+      "starsToday": 950,
+      "starsTotal": 950,
+      "language": "Python",
+      "languageColor": "background-color: #3572A5",
+      "url": "https://github.com/Thysrael/Horizon"
+    },
+    {
+      "rank": 6,
+      "id": "gh-google-gemini-demolab",
+      "name": "google-gemini/demolab",
+      "desc": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "star": "+870",
+      "starsToday": 870,
+      "starsTotal": 870,
+      "language": "JavaScript",
+      "languageColor": "background-color: #f1e05a",
+      "url": "https://github.com/google-gemini/demolab"
+    },
+    {
+      "rank": 7,
+      "id": "gh-alibaba-open-code-review",
+      "name": "alibaba/open-code-review",
+      "desc": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "star": "+469",
+      "starsToday": 469,
+      "starsTotal": 469,
+      "language": "Go",
+      "languageColor": "background-color: #00ADD8",
+      "url": "https://github.com/alibaba/open-code-review"
+    },
+    {
+      "rank": 8,
+      "id": "gh-thesysdev-openui",
+      "name": "thesysdev/openui",
+      "desc": "The Open Standard for Generative UI",
+      "star": "+354",
+      "starsToday": 354,
+      "starsTotal": 354,
+      "language": "TypeScript",
+      "languageColor": "background-color: #3178c6",
+      "url": "https://github.com/thesysdev/openui"
+    },
+    {
+      "rank": 9,
+      "id": "gh-armanlife-arman-vpn-client",
+      "name": "armanlife/arman-vpn-client",
+      "desc": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.",
+      "star": "+340",
+      "starsToday": 340,
+      "starsTotal": 340,
+      "language": "Go",
+      "languageColor": "background-color: #00ADD8",
+      "url": "https://github.com/armanlife/arman-vpn-client"
+    },
+    {
+      "rank": 10,
+      "id": "gh-pydantic-monty",
+      "name": "pydantic/monty",
+      "desc": "A secure Python sandbox, written in Rust, for code written by AI.",
+      "star": "+294",
+      "starsToday": 294,
+      "starsTotal": 294,
+      "language": "Rust",
+      "languageColor": "background-color: #dea584",
+      "url": "https://github.com/pydantic/monty"
+    }
+  ]
+}

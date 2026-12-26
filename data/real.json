@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25 07:36",
+  "generatedAt": "2026-12-26T02:19",
   "mode": "real",
   "configVersion": "zhaoshi-sources/4",
   "metricsFields": [
@@ -518,71 +518,78 @@
           "layer": "scan",
           "kind": "rank",
           "title": "GitHub Trending · TOP 10",
-          "source": "GitHub Trending",
-          "threshold": "阈值 ≥ 200 star/日，连续上榜天数加权",
+          "source": "https://github.com/trending?since=daily",
+          "threshold": "官方当日页前10条全量保留；star增量仅作排序加权",
           "items": [
+            {
+              "id": "gh-ccch1mneyyy-dsh-go",
+              "name": "ccch1mneyyy/dsh-Go",
+              "desc": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+2.4k",
+              "url": "https://github.com/ccch1mneyyy/dsh-Go"
+            },
             {
               "id": "gh-nextlevelbuilder-ui-ux-pro-max-skill",
               "name": "nextlevelbuilder/ui-ux-pro-max-skill",
               "desc": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+1.3k",
+              "star": "+2.0k",
               "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"
-            },
-            {
-              "id": "gh-google-gemini-demolab",
-              "name": "google-gemini/demolab",
-              "desc": "Skills, prompts, and scripts used to build and reproduce Gemini model demos；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+560",
-              "url": "https://github.com/google-gemini/demolab"
-            },
-            {
-              "id": "gh-google-skills",
-              "name": "google/skills",
-              "desc": "Agent Skills for Google products and technologies；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+267",
-              "url": "https://github.com/google/skills"
-            },
-            {
-              "id": "gh-nvidia-noca",
-              "name": "NVIDIA/NOCA",
-              "desc": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+1.7k",
-              "url": "https://github.com/NVIDIA/NOCA"
-            },
-            {
-              "id": "gh-earendil-works-pi",
-              "name": "earendil-works/pi",
-              "desc": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+422",
-              "url": "https://github.com/earendil-works/pi"
-            },
-            {
-              "id": "gh-stablyai-orca",
-              "name": "stablyai/orca",
-              "desc": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+3.0k",
-              "url": "https://github.com/stablyai/orca"
             },
             {
               "id": "gh-kalil0321-reverse-api-engineer",
               "name": "kalil0321/reverse-api-engineer",
               "desc": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+986",
+              "star": "+1.5k",
               "url": "https://github.com/kalil0321/reverse-api-engineer"
             },
             {
-              "id": "gh-hacksider-deep-live-cam",
-              "name": "hacksider/Deep-Live-Cam",
-              "desc": "real time face swap and one-click video deepfake with only a single image；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+450",
-              "url": "https://github.com/hacksider/Deep-Live-Cam"
+              "id": "gh-pingdotgg-t3code",
+              "name": "pingdotgg/t3code",
+              "desc": "The best way to control Claude Code, Codex and more from any computer or phone；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+1.3k",
+              "url": "https://github.com/pingdotgg/t3code"
+            },
+            {
+              "id": "gh-thysrael-horizon",
+              "name": "Thysrael/Horizon",
+              "desc": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+950",
+              "url": "https://github.com/Thysrael/Horizon"
+            },
+            {
+              "id": "gh-google-gemini-demolab",
+              "name": "google-gemini/demolab",
+              "desc": "Skills, prompts, and scripts used to build and reproduce Gemini model demos；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+870",
+              "url": "https://github.com/google-gemini/demolab"
             },
             {
               "id": "gh-alibaba-open-code-review",
               "name": "alibaba/open-code-review",
-              "desc": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-i；今日榜上变化，来源为 GitHub Trending。",
-              "star": "+444",
+              "desc": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+469",
               "url": "https://github.com/alibaba/open-code-review"
+            },
+            {
+              "id": "gh-thesysdev-openui",
+              "name": "thesysdev/openui",
+              "desc": "The Open Standard for Generative UI；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+354",
+              "url": "https://github.com/thesysdev/openui"
+            },
+            {
+              "id": "gh-armanlife-arman-vpn-client",
+              "name": "armanlife/arman-vpn-client",
+              "desc": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+340",
+              "url": "https://github.com/armanlife/arman-vpn-client"
+            },
+            {
+              "id": "gh-pydantic-monty",
+              "name": "pydantic/monty",
+              "desc": "A secure Python sandbox, written in Rust, for code written by AI.；今日榜上变化，来源为 GitHub Trending。",
+              "star": "+294",
+              "url": "https://github.com/pydantic/monty"
             }
           ]
         },
