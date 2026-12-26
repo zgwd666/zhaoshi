@@ -5,7 +5,7 @@ name: 朝拾 · GitHub日榜（轻量）
 # 注：仓库默认 workflow 权限为 read，故此处必须显式声明 contents: write。
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '5 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -99,6 +99,9 @@ jobs:
               print('FAIL: less than 10, refuse to commit'); sys.exit(1)
           print('VALID OK')
           PY
+
+      - name: 归档当日快照并生成历史索引
+        run: python collector/archive.py
 
       - name: 提交并推送
         shell: bash
